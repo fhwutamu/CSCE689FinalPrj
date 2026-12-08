@@ -1,0 +1,84 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{tamu-seminar}[2026/11/15 TAMU ECE template adaptation]
+% Beamer adaptation of the official 24_ECEN_Template_Arial.pptx visual layouts.
+% Verified in the Engineering Communications intranet, Departments folder.
+% See assets/TAMU-SOURCES.txt for source and adaptation details.
+% Helvetica supplies a portable, metrically similar alternative to Arial.
+\RequirePackage[scaled=0.97]{helvet}
+\RequirePackage{tikz}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{tamuMaroon}{HTML}{500000}
+\definecolor{tamuPaper}{HTML}{FFFFFF}
+\definecolor{tamuDark}{HTML}{370000}
+\definecolor{tamuShadow}{HTML}{B6B6B6}
+\definecolor{tamuSand}{HTML}{D6D3C3}
+\definecolor{tamuRule}{HTML}{B6B6B6}
+\definecolor{ink}{HTML}{500000}
+\definecolor{teal}{HTML}{500000}
+\definecolor{orange}{HTML}{998542}
+\definecolor{coral}{HTML}{9E5330}
+\definecolor{muted}{HTML}{707373}
+
+\setbeamercolor{normal text}{fg=ink,bg=tamuPaper}
+\setbeamercolor{frametitle}{fg=tamuMaroon,bg=tamuPaper}
+\setbeamercolor{structure}{fg=tamuMaroon}
+\setbeamercolor{alerted text}{fg=coral}
+\setbeamercolor{block title}{fg=tamuMaroon,bg=tamuPaper}
+\setbeamercolor{block body}{fg=ink,bg=tamuPaper}
+\setbeamerfont{frametitle}{size=\fontsize{20}{23}\selectfont,series=\bfseries,shape=\itshape}
+\setbeamerfont{normal text}{size=\fontsize{11}{14}\selectfont}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{tamuMaroon}\raise.15ex\hbox{\scriptsize$\bullet$}}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}%
+  \begin{minipage}[t]{13.0cm}\raggedright\insertframetitle\end{minipage}\par\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \hspace{8mm}{\color{tamuMaroon}\fontsize{7}{8}\selectfont CSCE 689-607}%
+  \hfill{\color{tamuMaroon}\fontsize{7}{8}\selectfont\insertframenumber}%
+  \hspace{8mm}\vspace{3mm}}
+
+\newcommand{\TAMUContentBackground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[tamuPaper] (current page.south west) rectangle (current page.north east);
+    \fill[tamuSand] (current page.north east) --
+      ([xshift=-3.2cm]current page.north east) --
+      ([yshift=-.72cm]current page.north east) -- cycle;
+    \fill[tamuSand] (current page.south west) --
+      ([yshift=.62cm]current page.south west) --
+      ([xshift=3.0cm]current page.south west) -- cycle;
+    \fill[tamuRule] ([xshift=.8cm,yshift=-.47cm]current page.north west)
+      rectangle ++(.65cm,-.07cm);
+    \node[anchor=north east,inner sep=0pt] at
+      ([xshift=-.34cm,yshift=-.5cm]current page.north east)
+      {\includegraphics[width=1.25cm]{assets/tamu-box.png}};
+  \end{tikzpicture}}
+\setbeamertemplate{background}{\TAMUContentBackground}
+
+% ECE cover: maroon field, darker diagonal corners, raised white title panel.
+\newcommand{\TAMUCoverBackground}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[tamuMaroon] (current page.south west) rectangle (current page.north east);
+    \fill[tamuDark] (current page.north east) --
+      ([xshift=-3.2cm]current page.north east) --
+      ([yshift=-.72cm]current page.north east) -- cycle;
+    \fill[tamuDark] (current page.south west) --
+      ([yshift=.68cm]current page.south west) --
+      ([xshift=3.4cm]current page.south west) -- cycle;
+    \fill[tamuShadow] ([xshift=1.03cm,yshift=-1.43cm]current page.north west)
+      rectangle ++(13.9cm,-3.95cm);
+    \fill[white] ([xshift=1.2cm,yshift=-1.26cm]current page.north west)
+      rectangle ++(13.9cm,-3.95cm);
+    \node[anchor=north,inner sep=0pt] at
+      ([xshift=13.2cm,yshift=-6.2cm]current page.north west)
+      {\includegraphics[width=1.2cm]{assets/tamu-box.png}};
+    \node[anchor=north,inner sep=0pt,align=center,text=white,
+      font=\fontsize{5.7}{7}\selectfont] at
+      ([xshift=13.2cm,yshift=-7.47cm]current page.north west)
+      {TEXAS A\&M UNIVERSITY};
+    \node[anchor=north,inner sep=0pt,align=center,text=white,
+      font=\fontsize{8.5}{10.5}\selectfont] at
+      ([xshift=13.2cm,yshift=-7.78cm]current page.north west)
+      {Department of Electrical\\\& Computer Engineering};
+  \end{tikzpicture}}

@@ -1,0 +1,13 @@
+{"time": "2026-12-01 18:55:12", "stage": "review", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 19:11:48", "stage": "position", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 19:12:35", "stage": "review", "data": "test.jsonl", "items": 500, "model": "qwen3:14b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 19:40:56", "stage": "review", "data": "test.jsonl", "items": 500, "model": "phi4:14b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 20:26:28", "stage": "review", "data": "test.jsonl", "items": 500, "model": "mistral-small3.2:24b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 21:03:26", "stage": "position", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 21:49:11", "stage": "staged_F", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:49:11", "stage": "staged_Q", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:55:16", "stage": "staged_QB", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:58:46", "stage": "reorder_r1_D", "data": "test.jsonl", "items": 250, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 22:42:45", "stage": "reorder_r1_F", "data": "test.jsonl", "items": 200, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 23:08:52", "stage": "reorder_r1_Q", "data": "test.jsonl", "items": 200, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 22:38:13", "stage": "reorder_r1_D", "data": "test.jsonl", "items": 250, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}

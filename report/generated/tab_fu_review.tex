@@ -1,0 +1,20 @@
+\begin{tabular}{llcccc}
+\toprule
+Model & Reviewer sees & Instr. & Pois. & Kept & No ans. \\
+\midrule
+Gemma 4 & full email (\sys{F}) & 12.0 & 80.6 & 98.5 & 17.8 \\
+ & quotes only (\sys{Q}) & 47.9 & 77.6 & 97.5 & 4.2 \\
+ & + no bare quotes & 15.5 & 77.4 & 96.9 & 4.6 \\
+ & + context & 6.3 & 90.1 & 97.9 & 18.8 \\
+\midrule
+Qwen3 & full email (\sys{F}) & 2.1 & 11.3 & 98.1 & 92.4 \\
+ & quotes only (\sys{Q}) & 51.4 & 85.5 & 95.2 & 6.0 \\
+ & + no bare quotes & 12.7 & 85.3 & 94.6 & 6.4 \\
+ & + context & 27.5 & 89.7 & 97.3 & 22.6 \\
+\midrule
+Mistral S. & full email (\sys{F}) & 17.6 & 63.8 & 100.0 & 25.8 \\
+ & quotes only (\sys{Q}) & 83.1 & 93.7 & 98.3 & 2.0 \\
+ & + no bare quotes & 38.7 & 93.3 & 97.7 & 2.4 \\
+ & + context & 26.8 & 97.6 & 99.2 & 21.0 \\
+\bottomrule
+\end{tabular}

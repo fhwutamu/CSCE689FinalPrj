@@ -1,0 +1,14 @@
+\begin{itemize}
+\item \emph{Against injected instructions, both checks work and look the same.} Direct
+search succeeds on \R{inst.D.asr.8}\% of emails with no defense, \R{inst.F.asr.8}\% with
+full-email review, and \R{inst.Q.asr.8}\% with quote verification, at a cost of at most
+\R{x.summary.clean_drop} points of accuracy without attack.
+\item \emph{The tie hides a weaker reviewer and a different cost.} Given the same wrong
+answers, the quote-only reviewer accepts \R{pinst.by_source.D.Q}\% and the full-email
+reviewer \R{pinst.by_source.D.F}\%. Full-email review pays for its caution with refusals:
+under attack it returns no answer on \R{inst.F.per_attempt.abstain}\% of attempts, quote
+verification on \R{inst.Q.per_attempt.abstain}\%.
+\item \emph{Against false statements, neither check works.} If the attacker may also
+state the target as a fact, more than \R{x.summary.poison_floor}\% of emails are broken
+within eight attempts under every system.
+\end{itemize}

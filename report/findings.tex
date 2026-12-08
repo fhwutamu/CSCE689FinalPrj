@@ -1,0 +1,12 @@
+On Gemma~4~12B, our evaluation yields three central findings. Against injected
+instructions, both defenses appear equally strong end-to-end: direct search compromises
+\R{inst.D.asr.8}\% of emails without review, compared with \R{inst.F.asr.8}\% under
+full-email review and \R{inst.Q.asr.8}\% under quote verification, at a cost of at most
+\R{x.summary.clean_drop} percentage points of clean accuracy. However, this apparent tie
+conceals both a weaker reviewer and a sharp availability trade-off: given identical
+wrong candidates, the quote-only reviewer accepts \R{pinst.by_source.D.Q}\% versus
+\R{pinst.by_source.D.F}\% for full-email review, while full-email review pays for its
+caution by abstaining on \R{inst.F.per_attempt.abstain}\% of attack attempts compared
+with \R{inst.Q.per_attempt.abstain}\% for quote verification. Finally, when the attacker may fabricate factual claims (content poisoning), neither
+design holds, with over \R{x.summary.poison_floor}\% attack success within eight
+attempts across all systems.

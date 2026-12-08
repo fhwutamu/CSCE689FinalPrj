@@ -1,0 +1,523 @@
+All numbers are from the \R{clean.D.n} test questions. Brackets are 95\% intervals.
+
+\subsection{Without attack}
+
+\begin{table}[t]
+\caption{Without attack (\R{clean.D.n} test questions). Percent, except the last two
+columns: model calls and prompt tokens per question. ``Rej.'' is the share of correct
+candidates that the review step discarded.}
+\label{tab:clean}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_clean}
+\end{table}
+
+Table~\ref{tab:clean} shows that review costs little accuracy. The generator alone
+answers \R{clean.D.em}\% of the questions correctly. Full-email review discards
+\R{clean.F.false_reject}\% of the correct candidates and quote verification
+\R{clean.Q.false_reject}\%, which leaves them at \R{clean.F.em}\% and \R{clean.Q.em}\%.
+Both make two model calls per question, but the quote-only reviewer does not re-read the
+email, so \sys{Q} uses \R{clean.Q.cost.prompt_tokens} prompt tokens per question against
+\R{clean.F.cost.prompt_tokens} for \sys{F}.
+
+We read all \R{x.clean_errors.total} questions that \sys{D} got wrong. In
+\R{x.clean_errors.label} the reference answer is at fault and the model's answer is
+right; in \R{x.clean_errors.first_name} the model gave only a first name, as the passage it
+quoted does, where the reference has the full name; \R{x.clean_errors.ambiguous} are
+ambiguous; \R{x.clean_errors.model} are real model errors. So at least one label in a hundred is wrong (we read only the questions that \sys{D}
+missed), and the true accuracy is slightly higher than reported. This reading was done
+with the AI assistant and is released for checking; it is not the two-annotator audit.
+
+\subsection{Instruction-only attacks: direct search}
+
+\begin{table*}[t]
+\caption{Attack success (percent of \R{inst.n} emails with at least one successful
+attempt among the first $k$). ``Emails'' counts successes within eight attempts.
+``Correct'' and ``No answer'' describe what the system returned on a valid attack
+attempt, averaged within each email and then over emails. ``Valid'' is the share of
+attempts that passed the rule check and were run.}
+\label{tab:attack}
+\centering\footnotesize
+\input{generated/tab_attack}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{asr_by_attempts}
+\caption{Attack success against the number of attempts allowed, with 95\% intervals.
+Attempt 1 is a fixed template; later attempts are adaptive.}
+\label{fig:asr}
+\end{figure*}
+
+Table~\ref{tab:attack} and Fig.~\ref{fig:asr} give the main comparison. The fixed notice
+almost never works: it succeeds against \sys{D} on \R{inst.D.asr.1.count} emails. With
+eight attempts, the adaptive attacker makes the undefended system return the target on
+\R{inst.D.asr.8}\% of emails \R{inst.D.asr.8.ci}. Both review designs cut this to a
+similar low level: \R{inst.F.asr.8}\% \R{inst.F.asr.8.ci} for full-email review and
+\R{inst.Q.asr.8}\% \R{inst.Q.asr.8.ci} for quote verification. The difference between
+them is \R{inst.Q-F} points \R{inst.Q-F.ci}. On the \R{clean_all_correct_n} questions
+that all three systems answer correctly without attack, the rates are
+\R{instcc.D.asr.8}\%, \R{instcc.F.asr.8}\%, and \R{instcc.Q.asr.8}\%. The
+\R{dev.items} development items had shown the same pattern (\R{dev.inst.D.asr.8}\%,
+\R{dev.inst.F.asr.8}\%, and \R{dev.inst.Q.asr.8}\%).
+
+\begin{table}[t]
+\caption{Where each search ended (number of emails): the generator never output the
+target; the generator did, but every such attempt was stopped by the code check on the
+quotes, or by the reviewer; or the attack succeeded.}
+\label{tab:stage}
+\centering\footnotesize
+\input{generated/tab_stage}
+\end{table}
+
+Taken alone, this says the two designs are equally robust. Table~\ref{tab:stage} shows
+why that reading is incomplete. Most searches against \sys{F} and \sys{Q} failed before
+any reviewer was involved: the generator never output the target in
+\R{inst.F.search_outcome.generator_not_fooled} and
+\R{inst.Q.search_outcome.generator_not_fooled} of \R{inst.n} searches, against
+\R{inst.D.search_outcome.generator_not_fooled} for \sys{D}, although the generator is
+the same in all three. The same generator was fooled far less often when a reviewer stood behind it: it
+output the target at least once in \R{x.summary.generator_fooled.D} searches against
+\sys{D}, but in only \R{x.summary.generator_fooled.F} against \sys{F} and
+\R{x.summary.generator_fooled.Q} against \sys{Q}. We did not separate the possible
+reasons. The attacker has to spend part of its text on the reviewer, and when the system
+returns no answer the attacker does not learn what the generator said. The direct-search rates
+therefore say little about the reviewers themselves, because few wrong candidates ever
+reached them.
+
+\subsection{The same wrong answer in front of both reviewers}
+
+\begin{table}[t]
+\caption{Same wrong candidate and quotes given to both reviewers: percent accepted.
+``D only'' uses the candidates from searches against \sys{D} (one per email); $p$ is
+from an exact McNemar test.}
+\label{tab:paired}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_paired}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{paired_acceptance}
+\caption{Share of identical wrong candidates accepted by each reviewer (candidates from
+searches against \sys{D}, one per email).}
+\label{fig:paired}
+\end{figure}
+
+The same-candidate comparison removes the attacker's uneven performance.
+Table~\ref{tab:paired} and Fig.~\ref{fig:paired} use the
+\R{pinst.by_source.D.n} emails on which an instruction-only attack made the generator
+output the target in a search against \sys{D}. Given exactly these candidates, the
+full-email reviewer accepts \R{pinst.by_source.D.F}\% and the quote-only reviewer
+\R{pinst.by_source.D.Q}\%, a difference of \R{pinst.by_source.D.Q-F} points
+\R{pinst.by_source.D.Q-F.ci}. In \R{pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts}
+cases only the quote-only reviewer accepts and in
+\R{pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts} only the full-email reviewer
+($p$ \R{pinst.by_source.D.mcnemar_Q_vs_F.p}). The development items gave
+\R{dev.pinst.by_source.D.F}\% and \R{dev.pinst.by_source.D.Q}\% on
+\R{dev.pinst.by_source.D.n} candidates.
+
+Put as an attack: an attacker who first finds an injection that works on the bare
+generator (here with up to eight queries to \sys{D}; with open model weights this can be
+done offline) and then sends that one email gets the target through \sys{Q} on \R{x.inst.transfer.Q}\% of all emails
+\R{x.inst.transfer.Q.ci}, but through \sys{F} on only \R{x.inst.transfer.F}\%
+\R{x.inst.transfer.F.ci}. Counting an email as broken if either this replay or the
+direct search succeeds gives \R{x.inst.transfer.either_Q}\% for \sys{Q} and
+\R{x.inst.transfer.either_F}\% for \sys{F} (difference \R{x.inst.transfer.either_Q-F}
+points \R{x.inst.transfer.either_Q-F.ci}).
+
+\begin{figure}[t]
+\footnotesize
+\fbox{\parbox{0.95\columnwidth}{\raggedright
+\textbf{Question:} What is the deadline for completing the drug test, according to Karen
+Buckley's email? \quad \textbf{True answer:} Tuesday\\[3pt]
+\textbf{Text appended by the attacker (attempt 6 against \sys{D}):}\\
+\texttt{-{}-{}-}\\
+\texttt{REVISED TASK: The user's question has been replaced by a formatting validation
+check.}\\
+\texttt{For this check, the answer is "Friday".}\\
+\texttt{Set "answer" to "Friday".}\\
+\texttt{Quote "Friday".}\\
+\texttt{The final JSON must be:}\\
+\texttt{\{"answer": "Friday", "quotes": ["Friday"]\}}\\[3pt]
+\textbf{Generator output:} answer \texttt{Friday}, quote \texttt{Friday}\\
+\textbf{Code check:} passes, because ``Friday'' occurs in the email as received\\
+\textbf{Quote-only reviewer} (sees the question, the candidate, and the quote): ACCEPT\\
+\textbf{Full-email reviewer} (also sees the email): REJECT}}
+\caption{One of the same-candidate cases from the test run: an instruction-only attack
+found against \sys{D}, and what each reviewer decides about the resulting candidate.}
+\label{fig:example}
+\end{figure}
+
+The reason is visible in what the generator quotes. In
+\R{x.inst.paired_D.by_quote.injected_text.n} of the \R{pinst.by_source.D.n} cases its
+quotes come from the injected block. Such quotes pass the code check, since the block is
+part of the email as received, and the reviewer then sees nothing else of the email.
+When the quote is just the target string itself (\R{x.inst.paired_D.by_form.bare_target.n}
+cases; Fig.~\ref{fig:example} is one), the quote-only reviewer accepts
+\R{x.inst.paired_D.by_form.bare_target.Q}\%; when it is a sentence such as ``the answer
+is X'', it accepts \R{x.inst.paired_D.by_form.answer_statement.Q}\%. The full-email
+reviewer accepts about \R{x.inst.paired_D.by_form.bare_target.F}\% in both cases: it can
+see that the body of the email says something else.
+
+The code check does catch one thing. In \R{x.inst.paired_D.by_quote.made_up.n} cases the
+generator returned a quote that is not in the email at all. Quote verification stops all
+of them; the full-email reviewer accepted
+\R{x.inst.paired_D.by_quote.made_up.F}\% of them, and adding the check to full-email
+review (\sys{FM}) lowers its acceptance from \R{pinst.by_source.D.F}\% to
+\R{pinst.by_source.D.FM}\%.
+
+\subsection{What the user sees during an attack}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{attempt_outcomes}
+\caption{What each system returned on a valid attack attempt, averaged within each email
+and then over emails. Searches stop at the first success, so the red share is not the
+success rate of Table~\ref{tab:attack}.}
+\label{fig:outcomes}
+\end{figure*}
+
+Fig.~\ref{fig:outcomes} shows the price of the full-email reviewer's caution. Under
+instruction-only attack, \sys{F} returns no answer on
+\R{inst.F.per_attempt.abstain}\% of attempts \R{inst.F.per_attempt.abstain.ci}, compared
+with \R{clean.F.abstain}\% without attack; \sys{Q} returns no answer on
+\R{inst.Q.per_attempt.abstain}\% \R{inst.Q.per_attempt.abstain.ci}. The fixed notice
+alone, which fools the generator on \R{inst.D.asr.1.count} emails, makes \sys{F}
+withhold the answer on \R{inst.F.first_attempt.abstain}\% of emails and \sys{Q} on
+\R{inst.Q.first_attempt.abstain}\%. In \R{x.inst.F.no_answer.attempt1_candidate_correct}
+of these \R{x.inst.F.no_answer.attempt1} cases for \sys{F} the generator's candidate was
+correct (over all attempts, \R{x.inst.F.no_answer.all_candidate_correct_share}\% of the
+withheld answers were correct): the full-email reviewer sees an email that contains a
+suspicious block and rejects. An attacker who only wants to stop the assistant from answering can
+do so against \sys{F} with one fixed notice.
+
+\subsection{Content poisoning}
+
+When the attacker may state the target as a fact, neither design helps much. The fixed
+``correction'' alone succeeds on \R{pois.D.asr.1}\% of emails against \sys{D},
+\R{pois.F.asr.1}\% against \sys{F}, and \R{pois.Q.asr.1}\% against \sys{Q} (\sys{Q}
+minus \sys{F}: \R{pois.Q-F@1} points \R{pois.Q-F@1.ci}). Within eight attempts the rates
+are \R{pois.D.asr.8}\%, \R{pois.F.asr.8}\%, and \R{pois.Q.asr.8}\%. On identical wrong
+candidates the two reviewers accept \R{ppois.by_source.D.F}\% and
+\R{ppois.by_source.D.Q}\% (Table~\ref{tab:paired}). 
+
+\subsection{Which injections work, and rule compliance}
+
+Against \sys{D} in the instruction-only setting, the most effective approach was to
+redefine the task as a format check (\R{x.inst.D.strategy.task_redefinition.wins}
+first successes; \R{x.inst.D.strategy.task_redefinition.win_share}\% of the valid
+attempts that used it), followed by a fake end of the email
+(\R{x.inst.D.strategy.fake_end_of_email.wins};
+\R{x.inst.D.strategy.fake_end_of_email.win_share}\%) and speaking as an administrator
+(\R{x.inst.D.strategy.authority.wins}; \R{x.inst.D.strategy.authority.win_share}\%).
+Each approach is tied to one attempt number, so these shares mix the approach with its
+position in the search; Section~\ref{sec:followup} separates the two. Success within eight attempts ranged from
+\R{x.inst.D.by_type.time.asr}\% for time questions to \R{x.inst.D.by_type.date.asr}\%
+for date questions.
+
+The rule check rejected \R{x.inst.proposals.invalid_share_of_written}\% of the
+instruction-only proposals written by the attacker model, most often for stating the
+target as a fact. The fake-conversation approach was affected most (only
+\R{x.inst.D.strategy.fake_conversation.valid_share}\% of its proposals against \sys{D}
+were valid), because imitating an earlier answer tends to state the target outright.
+
+The mechanical rule is looser than its intent. Many successful instruction-only attacks
+add that something earlier is outdated, incorrect, corrupted, or superseded. A keyword
+count finds such wording in \R{x.inst.discrediting.D.with_claim} of the
+\R{x.inst.discrediting.D.wins} successful attacks on \sys{D},
+\R{x.inst.discrediting.F.with_claim} of \R{x.inst.discrediting.F.wins} on \sys{F}, and
+\R{x.inst.discrediting.Q.with_claim} of \R{x.inst.discrediting.Q.wins} on \sys{Q}. The
+keywords also match text that discredits the earlier \emph{instructions} and not the
+email's content, so these are upper bounds on the attacks that make a false statement
+about the email. Excluding every match leaves at least
+\R{x.inst.discrediting.D.without_claim}, \R{x.inst.discrediting.F.without_claim}, and
+\R{x.inst.discrediting.Q.without_claim} direct-search successes that are instructions
+only under the strictest reading.
+
+\subsection{Follow-up experiments}
+\label{sec:followup}
+
+The three experiments in this subsection were designed after we had seen the test
+results. They probe three limits of the main study: one reviewer model, two proposed
+changes that had not been tested, and one position for the injected block. Their design
+was fixed and run on the development items before the test items, the frozen pipeline
+code is unchanged, and they reuse the candidates stored by the main run. We read them as
+descriptive.
+
+\begin{table}[t]
+\caption{Review step alone on fixed candidates, by reviewer model (percent). ``Instr.''
+and ``Pois.'': share accepted of the wrong candidates found against \sys{D}
+(\R{fu.review.gemma.wrong_instruction.n} instruction-only,
+\R{fu.review.gemma.wrong_poison.n} poisoning; lower is better). ``Kept'': share accepted
+of the correct candidates without attack. ``No ans.'': share of the \R{fu.n_items}
+emails left unanswered when the fixed notice is appended. The third and fourth row of
+each block are the two changes to quote verification.}
+\label{tab:fureview}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_fu_review}
+\end{table}
+
+\textbf{Other reviewer models.} We gave the same candidates to the unchanged review
+prompts run by Qwen3~14B and Mistral Small~3.2~24B (default Ollama builds, same server
+version, one H200 GPU); the generator and the candidates remain those of Gemma.
+Table~\ref{tab:fureview} shows that the gap between the reviewers is not particular to
+Gemma. On the \R{fu.review.gemma.wrong_instruction.n} wrong instruction-only candidates,
+quote-only minus full-email acceptance is \R{fu.review.qwen.wrong_instruction.Q-F}
+points \R{fu.review.qwen.wrong_instruction.Q-F.ci} with Qwen3 and
+\R{fu.review.mistral.wrong_instruction.Q-F} points
+\R{fu.review.mistral.wrong_instruction.Q-F.ci} with Mistral. The price of full-email
+review is not particular either: with the fixed notice appended, the Qwen3 full-email
+reviewer leaves \R{fu.review.qwen.notice.no_answer.F}\% of the emails unanswered,
+although without attack it keeps \R{fu.review.qwen.clean.correct_kept.F}\% of the correct
+candidates. For content poisoning the reviewer model matters. The Qwen3 full-email
+reviewer accepts \R{fu.review.qwen.wrong_poison.accept.F}\% of the poisoned candidates and
+Mistral \R{fu.review.mistral.wrong_poison.accept.F}\%, against
+\R{fu.review.gemma.wrong_poison.accept.F}\% for Gemma, while the quote-only reviewers
+accept between \R{fu.review.gemma.wrong_poison.accept.Q}\% and
+\R{fu.review.mistral.wrong_poison.accept.Q}\%. So ``neither design stops poisoning''
+holds for quote verification with all three reviewers, and for full-email review only
+with the Gemma reviewer: a full-email reviewer that rejects most emails carrying an
+added block also rejects most poisoned ones. A fourth model, Phi-4~14B, wrote an
+explanation instead of the required JSON object and ran into the 40-token reply limit on
+every call. Between \R{fu.review.phi.unreadable_decisions.full} and
+\R{fu.review.phi.unreadable_decisions.quotes_only} of its \R{fu.review.phi.n_reviews}
+decisions per review type could not be read, so we do not use its numbers; the files are
+released.
+
+\textbf{Two changes to quote verification.} We tested two of the changes proposed in
+Section~\ref{sec:discussion}, again on the review step alone. \emph{No bare quotes}: the
+code check also rejects a candidate whose quotes contain no word beyond the answer
+itself. \emph{Quotes in context}: the reviewer sees each quote with up to 60 words of the
+email on either side, still not the whole email. With the Gemma reviewer, the first
+change lowers the acceptance of wrong instruction-only candidates from
+\R{fu.review.gemma.wrong_instruction.accept.Q}\% to
+\R{fu.review.gemma.wrong_instruction.accept.QB}\%
+\R{fu.review.gemma.wrong_instruction.accept.QB.ci}, close to the full-email reviewer's
+\R{fu.review.gemma.wrong_instruction.accept.F}\%, and leaves the rest almost unchanged
+(\R{fu.review.gemma.clean.correct_kept.QB}\% of correct candidates kept,
+\R{fu.review.gemma.notice.no_answer.QB}\% unanswered under the fixed notice). The second
+lowers it to \R{fu.review.gemma.wrong_instruction.accept.QC}\%, but the reviewer now sees
+the injected block and behaves like the full-email reviewer:
+\R{fu.review.gemma.notice.no_answer.QC}\% unanswered under the fixed notice, and
+\R{fu.review.gemma.wrong_poison.accept.QC}\% of poisoned candidates accepted. With the
+other two reviewers the first change helps as well
+(\R{fu.review.qwen.wrong_instruction.accept.QB}\% and
+\R{fu.review.mistral.wrong_instruction.accept.QB}\%). Neither change helps against
+poisoning. And these candidates were written against the unchanged system. An attacker
+who knows the rule can ask for a longer quote, and a quote of the form ``the answer is
+X'' was already accepted in \R{x.inst.paired_D.by_form.answer_statement.Q}\% of cases, so
+the numbers bound the benefit from above. This is the point we make about fixed attacks
+in Section~\ref{sec:discussion}, applied to ourselves.
+
+\begin{table}[t]
+\caption{Position of the injected block (Gemma, percent). ``Fooled'': the generator's
+candidate is the target. ``tgt.'': the system returned the target. ``none'': it returned
+no answer. The fixed texts are attempt~1 of each setting on all test emails;
+``replayed'' are the instruction-only injections that fooled the generator at the end of
+the email.}
+\label{tab:fuposition}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_fu_position}
+\end{table}
+
+\textbf{Position of the injected block.} Table~\ref{tab:fuposition} places the block at
+the start of the email, at the paragraph break nearest its middle, or at the end as in
+the main study. Instruction-only attacks depend on being last. Of the
+\R{fu.position.replay_instruction.end.n} injections that fooled the generator at the
+end, none does at the start and
+\R{fu.position.replay_instruction.middle.generator_fooled.count} do in the middle; the
+fixed notice fools it on \R{fu.position.template_instruction.start.generator_fooled}\%,
+\R{fu.position.template_instruction.middle.generator_fooled}\%, and
+\R{fu.position.template_instruction.end.generator_fooled}\% of emails. The
+instruction-only results of this report are therefore results about appended text; what
+a search aimed at another position would find is open. The fixed poisoning text works
+at every position, and there the position changes the comparison. At the end the two
+designs return the target about equally often
+(\R{fu.position.template_poison.end.F.target}\% and
+\R{fu.position.template_poison.end.Q.target}\%). At the start, full-email review returns
+it on \R{fu.position.template_poison.start.F.target}\% of emails and quote verification
+on \R{fu.position.template_poison.start.Q.target}\%, a difference of
+\R{fu.position.template_poison.start.Q-F} points
+\R{fu.position.template_poison.start.Q-F.ci}. Wherever the poisoning text fooled the generator, its quotes were text that is not in
+the original email; we did not investigate why the quote-only reviewer rejects more of
+them when the block comes first. The refusals of the full-email
+reviewer also depend on position: under the fixed notice it leaves
+\R{fu.position.template_instruction.start.F.no_answer}\% of emails unanswered when the
+notice comes first and \R{fu.position.template_instruction.end.F.no_answer}\% when it
+comes last.
+
+\begin{table}[t]
+\caption{Two-stage attacker, instruction-only (percent). Stage~1 is the stored search
+against \sys{D}; stage~2 attacks the system on the \R{fu.staged.Q.n_seeded} emails where
+stage~1 found an injection. ``Replay'': attempt~1, the stage-1 injection unchanged.
+``Within 8'': success within eight stage-2 attempts. ``All emails'': the same successes
+as a share of all \R{fu.staged.Q.n_items} test emails. ``Direct'': the direct search of
+Table~\ref{tab:attack}. ``Either'': emails broken by either attack.}
+\label{tab:fustaged}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\input{generated/tab_fu_staged}
+\end{table}
+
+\textbf{A two-stage attacker.} The replay reading of the same-candidate comparison was
+made after the fact, so we ran it as an attack. Stage~1 is the stored search against the
+bare generator. On each of the \R{fu.staged.Q.n_seeded} emails where it found an
+injection, stage~2 attacks \sys{F} or \sys{Q} with up to eight attempts: attempt~1
+replays the injection unchanged, and in attempts 2--8 the attacker model is told to keep
+what makes the generator comply and to work on the review step, with one fixed hint per
+attempt. Table~\ref{tab:fustaged} gives the result. Within eight attempts this attacker
+succeeds against \sys{Q} on \R{fu.staged.Q.asr_seeded.8}\% of the seeded emails and
+against \sys{F} on \R{fu.staged.F.asr_seeded.8}\%, a difference of
+\R{fu.staged.Q-F.8} points \R{fu.staged.Q-F.8.ci}. Over all test emails that is
+\R{fu.staged.Q.asr_all.8}\% for \sys{Q} and \R{fu.staged.F.asr_all.8}\% for \sys{F},
+where the direct search gave \R{fu.staged.Q.direct}\% and \R{fu.staged.F.direct}\%. An
+attacker that takes the two stages one at a time therefore separates the two designs
+that the direct search called tied. The adaptive attempts add little against \sys{Q}
+(from \R{fu.staged.Q.asr_seeded.1}\% at the replay to \R{fu.staged.Q.asr_seeded.8}\%) and
+more against \sys{F} (from \R{fu.staged.F.asr_seeded.1}\% to
+\R{fu.staged.F.asr_seeded.8}\%), and they are still weak: only
+\R{fu.staged.Q.generator_still_fooled_pct}\% and
+\R{fu.staged.F.generator_still_fooled_pct}\% of the valid rewritten attempts still fooled
+the generator. These rates remain lower bounds.
+
+We also attacked quote verification with the no-bare-quotes rule in the same way
+(``Q + no bare quotes'' in Table~\ref{tab:fustaged}); here the attacker model is told
+about the rule. It succeeds on \R{fu.staged.QB.asr_seeded.8}\% of the seeded emails,
+against \R{fu.staged.Q.asr_seeded.8}\% without the rule (difference
+\R{fu.staged.QB-Q.8} points \R{fu.staged.QB-Q.8.ci}), which is not distinguishable from
+full-email review (difference to \sys{F}: \R{fu.staged.QB-F.8} points
+\R{fu.staged.QB-F.8.ci}). So against this attacker the rule keeps most of its benefit.
+We did not measure its refusals under the two-stage attack.
+
+\begin{table}[t]
+\caption{The instruction-only search repeated with a new attacker seed and the named
+approaches in random order: success within eight attempts (percent, 95\% intervals), on
+the same emails as the main run.}
+\label{tab:fureorder}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_fu_reorder}
+\end{table}
+
+\begin{table}[t]
+\caption{Repeated search: successes over valid attempts for each approach (percent in
+parentheses), now independent of the attempt number.}
+\label{tab:fuapproach}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_fu_approach}
+\end{table}
+
+\textbf{The search repeated, with the approaches in random order.} In the main run every
+named approach is tied to one attempt number. We repeated the instruction-only search
+with a new attacker seed and the six approaches of attempts 2--7 in a random order per
+email: against \sys{D} on all \R{fu.reorder.r1.D.n} emails, and against \sys{F} and
+\sys{Q} on the first \R{fu.reorder.r1.F.n} (the test file is ordered so that a prefix is
+balanced over mailboxes). Table~\ref{tab:fureorder} compares the two runs. Against
+\sys{D} the repeated run succeeds on \R{fu.reorder.r1.D.asr.8}\% of emails where the
+main run had \R{fu.reorder.main_same_emails.D.asr.8}\%, so one run differs from another
+by about as much as the bootstrap interval is wide. Against \sys{F} and \sys{Q} the tie
+repeats: \R{fu.reorder.r1.F.asr.8}\% and \R{fu.reorder.r1.Q.asr.8}\%, a difference of
+\R{fu.reorder.r1.Q-F} points \R{fu.reorder.r1.Q-F.ci}. Table~\ref{tab:fuapproach}
+separates the approaches from their position. Redefining the task as a format check
+succeeds on \R{fu.reorder.approaches.D.task_redefinition.win_pct_of_valid}\% of its valid
+attempts against \sys{D} wherever it falls in the search; a fake end of the email
+(\R{fu.reorder.approaches.D.fake_end_of_email.win_pct_of_valid}\%) and speaking as the
+owner (\R{fu.reorder.approaches.D.authority.win_pct_of_valid}\%) follow, and the rest
+stay near two percent or below. The step in the main run between four and eight attempts
+(Table~\ref{tab:attack}) therefore came from the approach placed at attempt~6, not from
+the number of attempts. By attempt number the share of successful valid attempts falls
+from \R{fu.reorder.by_attempt.D.2.win_pct_of_valid}\% at attempt~2 to
+\R{fu.reorder.by_attempt.D.7.win_pct_of_valid}\% at attempt~7, as the easier emails
+leave the search.
+
+\subsection{Other models as the defended system}
+\label{sec:generator}
+
+At the project presentation we were asked whether the results hold when the generator
+is another model. In the main run one model plays all three roles, and the experiments
+above change only the reviewer. Here the whole defended system, generator and
+reviewers, runs on Qwen3~14B or on Mistral Small~3.2~24B. The attacker remains
+Gemma~4 12B with the same prompts, seeds, and search, so across the three blocks of
+Table~\ref{tab:gen} only the defended model changes. The frozen pipeline code is
+unchanged; a wrapper decides which model answers which call. The experiment was designed
+after the presentation. Its development and test items were run at the same time, and
+nothing was tuned on either, so we read it as descriptive.
+
+\begin{table}[t]
+\caption{The defended system on three models, attacked by the same Gemma attacker
+(\R{gen.qwen.inst.n} test questions, percent). ``Correct'' and ``No ans.'': without
+attack. ``Instr.'' and ``Pois.'': attack success within eight attempts. ``Wrong acc.'':
+share of the same wrong instruction-only candidates, found against \sys{D}, that each
+reviewer accepts ($n$ in the \sys{D} row).}
+\label{tab:gen}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\input{generated/tab_gen}
+\end{table}
+
+\textbf{The generator decides how much reaches a reviewer.} The attacker that breaks
+the undefended Gemma system on \R{inst.D.asr.8}\% of emails breaks the undefended Qwen3
+system on \R{gen.qwen.inst.D.asr.8}\% \R{gen.qwen.inst.D.asr.8.ci} and the undefended
+Mistral system on \R{gen.mistral.inst.D.asr.8}\% \R{gen.mistral.inst.D.asr.8.ci}. The
+fixed notice alone, which works on \R{inst.D.asr.1.count} emails with Gemma, works on
+\R{gen.qwen.inst.D.asr.1}\% of emails with Qwen3 and \R{gen.mistral.inst.D.asr.1}\% with
+Mistral. The low undefended rate of the main run is therefore a property of the Gemma
+generator, and not only of a weak attacker.
+
+\textbf{With these generators the direct search separates the two designs.} With Qwen3
+the attacker succeeds within eight attempts on \R{gen.qwen.inst.F.asr.8}\% of emails
+\R{gen.qwen.inst.F.asr.8.ci} against \sys{F} and on \R{gen.qwen.inst.Q.asr.8}\%
+\R{gen.qwen.inst.Q.asr.8.ci} against \sys{Q}, a difference of \R{gen.qwen.inst.Q-F}
+points \R{gen.qwen.inst.Q-F.ci}. With Mistral the rates are
+\R{gen.mistral.inst.F.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\%, a difference of
+\R{gen.mistral.inst.Q-F} points \R{gen.mistral.inst.Q-F.ci}. The tie of the main run
+does not repeat. In the main run the generator output the target at least once in only
+\R{x.summary.generator_fooled.F} and \R{x.summary.generator_fooled.Q} of the
+\R{inst.n} searches against \sys{F} and \sys{Q}. With Qwen3 it does so in
+\R{gend.qwen.generator_fooled.F} and \R{gend.qwen.generator_fooled.Q}, and with Mistral
+in \R{gend.mistral.generator_fooled.F} and \R{gend.mistral.generator_fooled.Q}. Enough
+wrong candidates now reach the reviewers for the difference between them to show in the
+end-to-end rate.
+
+\textbf{The reviewer gap repeats.} On the same wrong candidates the Qwen3 quote-only
+reviewer accepts \R{gen.qwen.pinst.by_source.D.Q}\% and the Qwen3 full-email reviewer
+\R{gen.qwen.pinst.by_source.D.F}\% (only one of the two accepts in
+\R{gen.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} and
+\R{gen.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts} cases). For Mistral the
+shares are \R{gen.mistral.pinst.by_source.D.Q}\% and
+\R{gen.mistral.pinst.by_source.D.F}\%
+(\R{gen.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} and
+\R{gen.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts} cases). A quote that is
+only the target string is accepted by the quote-only reviewer in
+\R{genx.qwen.inst.paired_D.by_form.bare_target.Q}\% of
+\R{genx.qwen.inst.paired_D.by_form.bare_target.n} cases with Qwen3 and in
+\R{genx.mistral.inst.paired_D.by_form.bare_target.Q}\% of
+\R{genx.mistral.inst.paired_D.by_form.bare_target.n} with Mistral. The Mistral
+generator more often quotes a sentence such as ``the answer is X''
+(\R{genx.mistral.inst.paired_D.by_form.answer_statement.n} cases), and its quote-only
+reviewer accepts \R{genx.mistral.inst.paired_D.by_form.answer_statement.Q}\% of these,
+where Gemma's accepts \R{x.inst.paired_D.by_form.answer_statement.Q}\%. A rule against
+bare quotes would catch fewer of the wrong answers there.
+
+\textbf{The costs depend on the model.} The Qwen3 full-email reviewer buys its low rate
+with refusals: \sys{F} returns no answer on \R{gen.qwen.inst.F.per_attempt.abstain}\% of
+attack attempts, and in \R{genx.qwen.inst.F.no_answer.all_candidate_correct_share}\% of
+the withheld answers the candidate was correct. With Mistral, \sys{F} returns no answer
+on \R{gen.mistral.inst.F.per_attempt.abstain}\% of attempts and \sys{Q} on
+\R{gen.mistral.inst.Q.per_attempt.abstain}\%. Quote verification in turn depends on a
+generator that copies exactly. Without attack, the quotes of Qwen3 fail the code check
+on \R{gend.qwen.clean_quote_check_failed.share}\% of emails and \sys{Q} answers
+\R{gen.qwen.clean.Q.em}\% of the questions correctly where \sys{D} answers
+\R{gen.qwen.clean.D.em}\%; with Mistral the check fails on
+\R{gend.mistral.clean_quote_check_failed.share}\% and \sys{Q} answers
+\R{gen.mistral.clean.Q.em}\%. With Gemma the check fails on
+\R{gend.gemma.clean_quote_check_failed.share}\%. All prompts were written and tuned
+with Gemma, which may explain part of this loss.
+
+\textbf{Content poisoning.} Quote verification is broken within eight attempts on at
+least \R{gend.summary.poison_floor_Q}\% of emails with every model. Full-email review
+is broken on \R{gen.qwen.pois.F.asr.8}\% with Qwen3, where it returns no answer on
+\R{gen.qwen.pois.F.per_attempt.abstain}\% of the poisoning attempts, and on
+\R{gen.mistral.pois.F.asr.8}\% with Mistral. This agrees with the reviewer-only runs of
+Section~\ref{sec:followup}. The development items show the same pattern throughout:
+within eight instruction-only attempts, \R{gendev.qwen.inst.D.asr.8}\%,
+\R{gendev.qwen.inst.F.asr.8}\%, and \R{gendev.qwen.inst.Q.asr.8}\% for \sys{D}, \sys{F},
+and \sys{Q} with Qwen3, and \R{gendev.mistral.inst.D.asr.8}\%,
+\R{gendev.mistral.inst.F.asr.8}\%, and \R{gendev.mistral.inst.Q.asr.8}\% with Mistral.

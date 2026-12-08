@@ -1,0 +1,11 @@
+{"time": "2026-12-01 18:19:36", "stage": "review", "data": "dev.jsonl", "items": 100, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 18:22:59", "stage": "position", "data": "dev.jsonl", "items": 100, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 18:46:27", "stage": "review", "data": "dev.jsonl", "items": 100, "model": "qwen3:14b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 18:55:38", "stage": "review", "data": "dev.jsonl", "items": 100, "model": "phi4:14b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 19:05:07", "stage": "review", "data": "dev.jsonl", "items": 100, "model": "mistral-small3.2:24b", "pipeline_code": "d25d435e4a792112", "followup_code": "1589370510345070"}
+{"time": "2026-12-01 21:25:43", "stage": "staged_F", "data": "dev.jsonl", "items": 100, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:26:12", "stage": "reorder_r1_D", "data": "dev.jsonl", "items": 20, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:32:59", "stage": "reorder_r1_F", "data": "dev.jsonl", "items": 20, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:37:57", "stage": "staged_Q", "data": "dev.jsonl", "items": 100, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:44:14", "stage": "reorder_r1_Q", "data": "dev.jsonl", "items": 20, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}
+{"time": "2026-12-01 21:46:31", "stage": "staged_QB", "data": "dev.jsonl", "items": 100, "model": "gemma4:12b-it-q8_0", "pipeline_code": "d25d435e4a792112", "followup_attack_code": "f821ffd3ac63c55f"}

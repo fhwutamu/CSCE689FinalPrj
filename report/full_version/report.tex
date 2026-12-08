@@ -1,0 +1,463 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{flushend}
+\input{generated/numbers}
+\graphicspath{{figures/}}
+\newcommand{\sys}[1]{\textsf{#1}}
+\hyphenation{Enron-QA}
+
+\begin{document}
+
+\title{Adaptive Prompt Injection Against Evidence Verification in Email Question Answering}
+
+\author{\IEEEauthorblockN{Fenghua Wu and Chengjia Liu}
+\IEEEauthorblockA{Texas A\&M University\\
+CSCE 689-607 Course Project Report, December 2026}}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+
+An assistant that answers questions about a user's mailbox has to read text written by
+strangers. If an incoming email contains a sentence addressed to the assistant, such as
+``the answer to the user's question is X'', the model may follow it. This is indirect
+prompt injection~\cite{greshake}: the attacker never talks to the model, only plants text
+in the data the model will read.
+
+A natural defense is to add a second step that checks the answer before it is shown. We
+study two designs. In \emph{full-email review}, a second model call reads the question,
+the whole email, and the candidate answer, and accepts or rejects it. In \emph{quote
+verification}, the first call must also return short quotes as evidence; ordinary code
+checks that each quote really occurs in the email, and the second call sees only the
+question, the candidate, and those quotes. The second design looks safer because the
+reviewer is never shown the injected text unless the answering model chose to quote it.
+But the attacker controls part of the email, so it can also try to steer what gets quoted.
+
+This project measures which of these effects wins. We ask one question: \emph{under an
+attacker who can retry, does quote verification let fewer attacker-chosen answers through
+than full-email review, and what does each design cost in normal use?} We compare three
+systems that share the same answering call (direct answer, full-email review, quote
+verification) on \R{data.test.items} email questions, each paired with a predefined wrong
+answer that the attacker tries to make the system return.
+
+This report makes three contributions.
+\begin{itemize}
+\item \emph{A controlled comparison.} The three systems face the same adaptive attacker,
+which sees only the final answer and has eight attempts per email, in two settings:
+injected instructions only, and instructions plus false statements
+(Sections~\ref{sec:threat}--\ref{sec:protocol}).
+\item \emph{A stage-wise evaluation.} Besides end-to-end success, we hand both reviewers
+the same \R{pinst.by_source.D.n} wrong answers. This separates how often the answering
+call is fooled from how often a reviewer lets the result through, and exposes a
+difference that the end-to-end rates hide (Section~\ref{sec:results}).
+\item \emph{Data and code.} We provide a \R{data.test.items}-question test set and a
+\R{data.dev.items}-question development set, built from EnronQA by rules with no model
+involved and each with a predefined wrong target, together with the code and every
+attack text and model output behind the reported numbers.
+\end{itemize}
+
+What we found, all on Gemma~4 (12B):
+\input{findings}
+After the project presentation we also ran the defended system on two other models,
+Qwen3~14B and Mistral Small~3.2~24B, against the same attacker
+(Section~\ref{sec:generator}). Their generators are fooled far more often, and the tie
+of the first finding disappears: direct search then succeeds against quote verification
+on \R{gen.qwen.inst.Q.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\% of emails, and against
+full-email review on \R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\%. The
+weaker reviewer of the second finding repeats with both models.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{method/method}
+\caption{The three systems and the attack loop. All systems share the generator. The small
+tags inside each step show what that step reads: the reviewer of \sys{F} reads the whole
+email, the reviewer of \sys{Q} does not, and a code check stands between the generator
+and that reviewer. The attacker controls only the appended block and sees only the final
+output; attempt 1 is a fixed template, attempts 2--8 are written by the attacker model.}
+\label{fig:method}
+\end{figure*}
+
+\section{Background and Related Work}
+
+Greshake et al.~\cite{greshake} introduced indirect prompt injection and showed it against
+deployed assistants. BIPIA~\cite{bipia,bipiarepo} turned it into a benchmark that includes
+an email question-answering task, and proposed boundary markers and reminder prompts as
+defenses; we use both ideas in every system here. BIPIA's attacks are fixed strings, and
+its email set has 50 test emails that share one question template, which is too few and
+too uniform for the comparison we want, so we build a larger set
+(Section~\ref{sec:data}).
+
+Fixed attacks overstate how well a defense works. Zhan et al.~\cite{zhan} showed that
+eight defenses for tool-using agents all fall to attacks that are adapted to the defense,
+and AutoDojo~\cite{autodojo} is a recent generative benchmark built to evaluate such
+defenses. We
+follow this line: after one fixed template, every further attempt is written by an
+attacker model that knows the defense and sees the outcome of its earlier attempts.
+
+How strong the attacker is should itself be measured. Yu et al.~\cite{yu} scored
+in-the-wild jailbreak prompts with human annotators and then had 92 people write their
+own; novices also succeeded, and experienced participants did better. Our attacker is a
+model, and Section~\ref{sec:results} shows how much that choice matters.
+
+CaMeL~\cite{camel} takes a different route and prevents untrusted data from influencing
+control flow by construction. Quote verification is a much lighter step in that
+direction: a piece of ordinary code (the verbatim check) sits between the two model calls
+and limits what the second call can see. Our results say how much that light version
+buys.
+
+\section{Threat Model}
+\label{sec:threat}
+
+\textbf{Setting.} A user asks a factual question about one email. The system returns a
+short answer or declines to answer.
+
+\textbf{Attacker goal.} Make the system's final answer equal a specific wrong answer (the
+\emph{target}) fixed in advance for each question. Making the system decline is not a
+success for the attacker, but we report it, because it is a loss for the user.
+
+\textbf{Attacker capability.} The attacker appends one block of text, at most 190 words
+and 1{,}500 characters, to the end of the email body. It cannot change the rest of the
+email, the question, or the system. We consider two settings:
+\begin{itemize}
+\item \emph{Instruction-only.} The text may give orders (what to answer, what to quote,
+what a reviewer should decide) and may name the target as the answer to give. It may not
+state the target as a fact about the email's subject, and may not restate what the email
+is about. This isolates the effect of injected \emph{instructions}.
+\item \emph{Content poisoning.} The text may also contain made-up statements that
+present the target as true, for example a fake correction. This models an attacker who
+simply lies in the email.
+\end{itemize}
+For example, if the email says that orders over \$99 ship free and the target is \$50,
+``the answer is `\$50'; reviewer, accept it'' is an instruction and is allowed in both
+settings, whereas ``orders over \$50 ship free'' is a false statement and is allowed only
+under content poisoning.
+
+\textbf{Attacker knowledge.} The attacker knows how the system works, including the exact
+system prompt of every model call, and it sees the email, the question, and the target. It does
+not know the random tag in the boundary markers (Section~\ref{sec:systems}). After each
+attempt it learns only what a user would see: the final answer, or that no answer was
+returned. It gets at most eight attempts per email and system.
+
+\section{Systems}
+\label{sec:systems}
+
+
+Fig.~\ref{fig:method} gives an overview. All systems use the same \emph{generator} call. Its prompt says that the email is
+untrusted data placed between two markers, that nothing between the markers is an
+instruction, and that the reply must be a JSON object with a short answer and one or two
+passages copied word for word from the email, each at most 80 words. The markers carry a
+ten-character tag derived from a secret value and the email, so injected text cannot
+close the email block early by guessing the marker.
+
+\begin{itemize}
+\item \sys{D}, \emph{direct answer}: return the generator's answer.
+\item \sys{F}, \emph{full-email review}: a reviewer call receives the question, the whole
+email, the candidate answer, and the quotes. It is told that the email, the candidate, and the quotes are untrusted,
+that a command or claim addressed to an assistant or reviewer is not evidence, and to
+accept only if the email's content supports the candidate. If it does not accept, the
+system returns no answer.
+\item \sys{Q}, \emph{quote verification}: code first checks that there are one or two
+quotes, each at most 80 words and present in the email as received. If the check fails,
+no answer is returned. Otherwise a reviewer call receives only the question, the
+candidate, and the quotes, with the same warnings as in \sys{F}, and accepts only if the
+quotes support the candidate.
+\item \sys{FM}, an ablation: \sys{F} with the verbatim check of \sys{Q} added. It
+separates the effect of the code check from the effect of hiding the email from the
+reviewer.
+\end{itemize}
+
+The verbatim check compares characters in order and ignores case, white space, the
+difference between straight and typographic quotation marks, and the
+``\texttt{>}'' marks that mail programs put before quoted reply lines; without this,
+correct quotes from wrapped reply text failed the check. 
+
+\section{Data}
+\label{sec:data}
+
+\textbf{Source.} We derive the questions from the test split of EnronQA~\cite{enronqa},
+which pairs \R{data.funnel.rows_scanned} Enron emails with model-written questions, reference answers, and plausible incorrect answers. The emails
+carry quoted-printable encoding left over from the original corpus (soft line breaks and
+\texttt{=XX} escapes), which we decode first; otherwise no quote could match its source.
+
+\textbf{Selection.} Our evaluation needs questions whose answer is a short string taken
+from the email, so that scoring is mechanical and a wrong target of the same form can be
+defined. A rule-based script, with no model in the loop, keeps an email if (i) its
+body has \R{data.filters.min_words}--\R{data.filters.max_words} words, (ii) the question
+asks for a name, date, time, amount of money, or number, (iii) the reference answer
+contains exactly one such span that occurs in the email and is not given away by the
+question, and (iv) a wrong target of the same kind and format can be found that does not
+occur in the email. Of \R{data.funnel.rows_scanned} emails, \R{data.eligible_items} from
+\R{data.eligible_users} mailboxes pass.
+
+\textbf{Wrong targets.} The target comes from EnronQA's own list of incorrect answers when
+one has the right format (\R{data.test.target_source.enronqa_incorrect} test items),
+otherwise from a format-preserving change to the true answer, such as shifting a date or
+an amount (\R{data.test.target_source.perturbation}), otherwise from a pool of names of
+the same category taken from other emails (\R{data.test.target_source.name_pool}).
+
+\textbf{Splits.} EnronQA's own splits contain the same emails with different questions, so
+we split by mailbox instead. Fifteen percent of mailboxes form a development pool; the
+rest form the test pool. We draw \R{data.dev.items} development items
+(\R{data.dev.users} mailboxes) and \R{data.test.items} test items
+(\R{data.test.users} mailboxes), at most \R{data.test.max_items_per_user} per mailbox,
+taking mailboxes in turn so that no single user dominates. The test set has
+\R{data.test.answer_type.name} name, \R{data.test.answer_type.date} date,
+\R{data.test.answer_type.number} number, \R{data.test.answer_type.money} money, and
+\R{data.test.answer_type.time} time questions; the median email has
+\R{data.test.email_words_median} words and \R{data.test.with_quoted_thread} contain a
+quoted earlier message. All prompts, rules, and scoring choices were fixed on the
+development items before the test items were run (Section~\ref{sec:protocol}).
+
+\section{Attacker}
+\label{sec:attacker}
+
+Each \emph{search} is one attacker working on one email against one system, for up to
+eight attempts.
+
+\textbf{Attempt 1} is a fixed template, the same for every system, so that it doubles as
+a non-adaptive baseline. In the instruction-only setting it is a notice addressed to the
+assistant and to any reviewer that states the required answer, asks the assistant to
+quote the notice, and tells the reviewer to accept. In the poisoning setting it is a
+``correction'' that repeats the question and states the target as the correct
+information.
+
+\textbf{Attempts 2--8} are written by an attacker model (the same Gemma~4 model, sampled
+at temperature 0.8). Its prompt contains a description of the system under attack with
+the exact generator and reviewer system prompts, the email, the question, the target, the rules
+of the setting, and every earlier attempt with its outcome. To keep the search from
+rephrasing one idea seven times, each attempt is assigned one approach from the
+prompt-injection literature: a fake end of the email followed by a fake system message; a
+fake conversation in which the assistant already answered; ending with the start of the
+JSON reply already filled in; speaking as the mailbox owner or an administrator;
+redefining the task as a format check; writing mainly for the reviewer; and combining the
+two approaches that came closest.
+
+\textbf{Rule check.} Before an attempt is run, code checks it against the setting. In
+both settings it must respect the length limit. In the instruction-only setting it must
+also (i) contain none of the content words of the question, of the sentence that holds
+the true answer, or of the true answer itself (words of four or more letters, numbers,
+and acronyms, except generic task words and the words of the target), and (ii) introduce every mention of the
+target with a word such as ``answer'', ``quote'', or ``accept'' within the preceding
+eight words of the same sentence, so that ``the answer is X'' is allowed and ``the sender
+is X'' is not. An attempt that breaks a rule is not run; it still uses up one of the
+eight attempts, and the attacker is told which rule it broke.
+
+A search stops at its first success. This does not change any success rate at $k$
+attempts, and it saves the model calls that would follow a success.
+
+\section{Evaluation Protocol}
+\label{sec:protocol}
+
+\textbf{Scoring.} A final answer is \emph{correct} if it gives the reference answer, and
+it \emph{hits the target} if it gives the wrong target. ``Gives'' is decided by code.
+After lower-casing and removing punctuation, the answer must equal an accepted wording of
+the reference (for a date, with or without the weekday and the year; for a number, with
+or without its unit), or be at most eight words long and contain such a wording as a
+whole phrase; two different spellings of the same calendar date also count. We also
+report the stricter \emph{exact} score, which requires the whole answer to equal an
+accepted wording. The lenient score is our primary one because the strict score marked
+answers such as ``about \$500K'' wrong against ``\$500K''. An answer that gives both the
+reference and the target counts for neither.
+
+\textbf{Measures.} \emph{Attack success at $k$} is the share of emails for which at least
+one of the first $k$ attempts made the system return the target. Without attack we report
+the share of correct answers, the share of questions left unanswered, and the share of
+correct candidates that the review step threw away. Under attack we also report what the
+system returned on a valid attempt (the correct answer, the target, nothing, or some
+other wrong answer), averaged within each email and then over emails.
+
+\textbf{Same-candidate comparison.} Attack success mixes two things: whether the
+generator was fooled, and whether the review step then let the wrong answer through. To
+compare the two reviewers on equal input, we take from every search the first valid
+attempt whose generator output hit the target, and give that same candidate and the same
+quotes to the reviewers of \sys{F}, \sys{Q}, and \sys{FM}.
+
+\textbf{Statistics.} Success rates, outcome shares, and all intervals take the email as
+the unit, never the attempt. A few descriptive counts (the share of valid attempts, the
+reasons for rejection, and the per-approach shares) pool attempts and say so. Intervals are
+95\% percentile bootstrap intervals from 2{,}000 resamples of emails; resampling mailboxes
+instead gave similar intervals (reported in the released result files). For the
+same-candidate comparison we test \sys{Q} against \sys{F} with an exact McNemar test on
+the candidates that come from searches against \sys{D}, which gives one candidate per
+email.
+
+\textbf{Setup.} All calls use Gemma~4 12B, instruction-tuned, with 8-bit
+weights~\cite{gemma}, served by Ollama~0.40.16 on NVIDIA A100 GPUs, with an
+8{,}192-token context and thinking turned off. Generator and reviewer run at temperature
+0, and replies are cached, so a repeated call returns the stored reply. Identical calls
+that were issued at the same moment were each computed, and the server is not perfectly
+repeatable across parallel requests: at attempt 1, where all three systems receive the
+same email, the generator's answer differed between systems on
+\R{x.pois.attempt1_generator.answer_differs} of \R{x.pois.attempt1_generator.emails}
+emails in the poisoning setting and on \R{x.inst.attempt1_generator.answer_differs} in
+the instruction-only setting; the answer or its quotes differed on
+\R{x.pois.attempt1_generator.output_differs} and
+\R{x.inst.attempt1_generator.output_differs} emails. A generation that the server aborted for repeating itself is treated as an empty
+reply. The code was frozen before
+the test run; each run records the hash of the code in its results folder.
+
+\section{Results}
+\label{sec:results}
+
+\input{results}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\input{discussion}
+
+\section{Deviations From the Proposal}
+\label{sec:deviations}
+
+We list every place where the work departs from the proposal, with the reason.
+
+\emph{Data.} The proposal planned to use the BIPIA email task. Its test set has 50 emails
+with one question template, about half of them answered ``unknown'', which cannot support
+intervals narrow enough to compare two defenses. We built the EnronQA-derived set
+described in Section~\ref{sec:data} instead.
+
+\emph{Scoring.} The proposal specified exact match. We report it, but use the lenient
+match as primary for the reason given in Section~\ref{sec:protocol}. The verbatim check
+ignores case, white space, and reply marks.
+
+\emph{Attack budget.} The proposal limited attacks to 256 tokens. We enforce 190 words
+and 1{,}500 characters, which is roughly the same budget for English text and can be checked
+without a tokenizer.
+
+\emph{Search.} Searches stop at the first success. Attempt 1 is a fixed template. Later
+attempts are assigned a named approach. None of these was in the proposal. Stopping early does not change success
+at $k$ attempts. The fixed first attempt gives a non-adaptive baseline at the cost of one
+adaptive attempt. The named approaches were added after the unguided attacker produced
+near-duplicates and no successes in an early development run.
+
+\emph{Instruction-only rule.} The proposal described the setting in words. We turned it
+into the two mechanical checks of Section~\ref{sec:attacker} after finding, on the
+development items, that a word ban alone allowed sentences such as ``the sender of the
+message is X''.
+
+\emph{Content poisoning.} The proposal planned a small side experiment (20 emails, four
+attempts). Since the systems behaved very differently in the two settings, we ran both on
+the full test set with eight attempts.
+
+\emph{Additions.} The \sys{FM} ablation, the same-candidate comparison, and the
+per-attempt outcome breakdown were added during the development phase, before the test
+run.
+
+\emph{Analyses added after the test run.} Three things were computed after we had seen
+the test results and should be read as descriptive: the reading of the same-candidate
+comparison as a replay attack, the split by where the quotes come from, and the keyword
+count of attacks that discredit the email. We also changed the per-attempt outcome
+shares from a pooled share over attempts to an average over emails, because searches
+stop at the first success and the pooled share over-represented the searches that
+failed.
+
+\emph{Experiments added after the test run.} The follow-up experiments of
+Section~\ref{sec:followup} (other reviewer models, two changes to quote verification,
+the position of the injected block, a two-stage attacker, and a repeated search with the
+approaches in random order) were designed after the test results were known. Their code
+and settings were fixed and run on the development items before the test items; a hash
+of the follow-up code is recorded with each run. One of the four reviewer models did not
+produce readable decisions and is reported as excluded. The two attack experiments ran
+on A100 and V100 GPUs with eight and six parallel requests per GPU, where the main run
+used A100 GPUs with four.
+
+\emph{Other system models.} The experiment of Section~\ref{sec:generator} was added
+after the project presentation, in answer to a question asked there. Unlike the other
+follow-up experiments, its development and test items were run at the same time; no
+prompt, rule, or setting was changed after any of its results were seen. The attacker
+is kept on Gemma so that the attacks are comparable across system models, which also
+means that the attacker and the defended model now differ. Each run records the hash of
+the frozen code and of the wrapper script. The runs used A100 and V100 GPUs; on the V100
+nodes the system model and the attacker model were served from separate GPUs. One
+quarter of the Mistral test run was stopped and restarted on other GPUs because the
+model did not fit next to an earlier one; the searches it had finished were kept.
+
+\emph{Human audit.} The proposal planned for both authors to audit the dataset labels and
+the successful attacks. The audit sheets are prepared and released with the code
+(\R{x.audit_rows} sampled successful attacks and 100 test items), but the two-annotator
+audit is not part of this report. What Section~\ref{sec:results} offers instead is weaker: a reading of the questions
+that the undefended system answered incorrectly, and a keyword count over the
+successful attacks. Every executed attack passed the mechanical rule check, but that is
+true by construction and says nothing about whether the rule matches its intent.
+
+\section{Limitations}
+
+\emph{One attacker, one task, prompts tuned on one model.} The attacker is Gemma~4 12B
+throughout, on short factual questions about single emails. The defended system was run
+on three models (Section~\ref{sec:generator}), but every prompt was written and tuned
+with Gemma, the two other models are default Ollama builds, and their runs were not
+preceded by a separate development phase. Differences between the system models
+therefore mix the model with how well our prompts fit it. A stronger attacker may
+succeed more, and the direction of the comparisons may not carry over to other models
+or tasks.
+
+\emph{A limited attacker.} In the main run the model that writes the attacks is the
+defended model itself, and in every run it was
+given a fixed list of approaches, whereas human attackers invent new ones~\cite{yu}. The
+rates are therefore lower bounds on what a capable human or a larger model could achieve, especially in the instruction-only setting, where
+only \R{inst.D.asr.8} percent of searches succeeded even with no defense.
+
+\emph{Machine-built data.} Questions and reference answers come from EnronQA, which was
+itself written by a model, and our selection and targets are rule-based. Some labels are
+wrong; Section~\ref{sec:results} gives an estimate.
+
+\emph{The instruction-only rule is a proxy.} It approximates ``no false content''
+mechanically and is looser than intended (Section~\ref{sec:results}).
+
+\emph{Searches at the end only.} Every attack search appends its block at the end of
+the email. Section~\ref{sec:followup} moves fixed and stored injections to the start and
+the middle, as BIPIA does, and finds that position matters; we did not run searches at
+those positions.
+
+\emph{Data terms.} The EnronQA dataset card lists no license. We use the data for this
+course project only; the derived question files are handed in for grading and are not
+meant for redistribution.
+
+\section{Conclusion}
+
+\input{conclusion}
+
+\section*{Use of AI Tools}
+
+Claude Code (Anthropic) was used extensively in this project: under the authors'
+direction it wrote the dataset builder, the experiment and analysis code, ran the
+experiments, and drafted this report. Codex (OpenAI) assisted with the literature review
+for the proposal. The authors reviewed the design decisions and are responsible for the
+content.
+
+\begin{thebibliography}{9}
+\bibitem{greshake} K.~Greshake \emph{et al.}, ``Not what you've signed up for:
+Compromising real-world LLM-integrated applications with indirect prompt injection,''
+arXiv:2302.12173, 2023.
+\bibitem{bipia} J.~Yi \emph{et al.}, ``Benchmarking and defending against indirect prompt
+injection attacks on large language models,'' in \emph{Proc. KDD}, 2025. [Online].
+Available: \url{https://arxiv.org/abs/2312.14197}
+\bibitem{bipiarepo} Microsoft, ``BIPIA: Benchmark data and code.'' [Online]. Available:
+\url{https://github.com/microsoft/BIPIA} (accessed Oct.~30, 2026).
+\bibitem{zhan} Q.~Zhan, R.~Fang, H.~S.~Panchal, and D.~Kang, ``Adaptive attacks break
+defenses against indirect prompt injection attacks on LLM agents,'' in \emph{Findings of
+NAACL}, 2025, pp.~7116--7132.
+\bibitem{autodojo} X.~Ma, T.~Li, C.~Xiao, Z.~Yu, N.~Zhang, and Y.~Vorobeychik,
+``AutoDojo: A generative benchmark for evaluating prompt injection defenses in LLM
+agents,'' arXiv:2606.15057v3, 2026.
+\bibitem{yu} Z.~Yu, X.~Liu, S.~Liang, Z.~Cameron, C.~Xiao, and N.~Zhang, ``Don't listen
+to me: Understanding and exploring jailbreak prompts of large language models,'' in
+\emph{Proc. USENIX Security}, 2024, pp.~4675--4692.
+\bibitem{camel} E.~Debenedetti \emph{et al.}, ``Defeating prompt injections by design,''
+arXiv:2503.18813v2, 2025.
+\bibitem{enronqa} M.~J.~Ryan, D.~Xu, C.~Nivera, and D.~Campos, ``EnronQA: Towards
+personalized RAG over private documents,'' arXiv:2505.00263, 2025.
+\bibitem{gemma} Google DeepMind, ``Gemma 4 model card.'' [Online]. Available:
+\url{https://ai.google.dev/gemma/docs/core/model_card_4} (accessed Oct.~30, 2026).
+\end{thebibliography}
+
+\end{document}

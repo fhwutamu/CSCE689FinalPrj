@@ -1,0 +1,28 @@
+An email assistant can be made to return an attacker's answer by text planted in the
+email. We compare two ways of checking the answer before it is shown: a second model
+call that re-reads the whole email, and quote verification, in which code confirms that
+quoted evidence occurs in the email and a second call sees only those quotes. On
+\R{data.test.items} questions built from EnronQA, with Gemma~4 (12B) as answerer,
+reviewer, and adaptive attacker, an attacker limited to injected instructions succeeds
+within eight attempts on \R{inst.D.asr.8}\% of emails with no check,
+\R{inst.F.asr.8}\% with full-email review, and \R{inst.Q.asr.8}\% with quote
+verification. The near-tie hides a real difference: given the same wrong answers, the
+quote-only reviewer accepts \R{pinst.by_source.D.Q}\% and the full-email reviewer
+\R{pinst.by_source.D.F}\%, because the answerer quotes the injected text, which passes
+the code check. Full-email review instead loses availability, withholding an answer on
+\R{inst.F.per_attempt.abstain}\% of attack attempts against
+\R{inst.Q.per_attempt.abstain}\%. When the attacker may also state falsehoods, both
+checks fail on more than \R{x.summary.poison_floor}\% of emails. In this setting quote
+verification did not reduce targeted attack success relative to full-email review; it
+is cheaper and keeps answering under instruction-only attack, but its code check proves only that a quote is in the
+email, not that the quote can be trusted. Follow-up runs made after the test show the
+same reviewer gap with two other reviewer models. With the whole defended system on
+Qwen3 or Mistral Small~3.2 and the attacker unchanged, the answerer is fooled far more
+often and the tie disappears: direct search gets through quote verification on
+\R{gen.qwen.inst.Q.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\% of emails and through
+full-email review on \R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\%.
+On Gemma, a two-stage attacker, which first
+fools the answerer alone and then works on the reviewer, gets through quote verification
+on \R{fu.staged.Q.asr_all.8}\% of all emails and through full-email review on
+\R{fu.staged.F.asr_all.8}\%; rejecting quotes that only repeat the answer brings quote
+verification down to \R{fu.staged.QB.asr_all.8}\%.

@@ -1,0 +1,69 @@
+\section{Critical discussion}
+% assumptions and threats
+\begin{frame}[t]{Assumptions and threats to validity}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.45\textwidth}\begin{block}{Assumptions}
+\begin{itemize}\small
+\item One block, appended at the end of the email
+\item The attacker knows all prompts and sees only final answers
+\item One factual question about one email
+\end{itemize}
+\end{block}\end{column}
+\begin{column}{.51\textwidth}\begin{block}{Threats to validity}
+\begin{itemize}\small
+\item \textbf{Internal:} the attacker is the defended 12B model, so the rates are lower bounds
+\item \textbf{Construct:} ``instruction-only'' is a simple code rule; the manual check is not yet done
+\item \textbf{External:} one generator, one task, one position
+\end{itemize}
+\end{block}\end{column}
+\end{columns}
+\end{frame}
+
+% follow-up and future work
+\begin{frame}[t]{Further checks and future work}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}\begin{block}{Further checks after the test run}
+\begin{itemize}\small
+\item Repeated search with a new seed: the tie between F and Q repeats
+\item Development set: the same pattern on \R{data.dev.items} separate questions
+\end{itemize}
+\end{block}\end{column}
+\begin{column}{.46\textwidth}\begin{block}{Future work}
+\begin{itemize}\small
+\item Stronger attackers: larger models, attacks found by optimization, human attackers
+\item Other generators, tasks, and injection positions
+\item Review that knows which text is original, against content poisoning
+\end{itemize}
+\end{block}\end{column}
+\end{columns}
+\end{frame}
+
+\section{Conclusion}
+% 18
+\begin{frame}[t]{Conclusion}
+\begin{enumerate}\setlength{\itemsep}{4mm}
+\item \textbf{Both checks stop most injected instructions, and neither stops false statements.}\\
+End-to-end attack success falls from \R{inst.D.asr.8}\% to about 4\% for injected instructions and stays above \R{x.summary.poison_floor}\% for false statements.
+\item \textbf{Quote verification is not more robust than full-email review.}\\
+On the same wrong answers its reviewer accepts \R{pinst.by_source.D.Q}\% and the full-email reviewer \R{pinst.by_source.D.F}\%. It is cheaper and keeps answering, while full-email review returns no answer on \R{inst.F.per_attempt.abstain}\% of attack attempts.
+\item \textbf{An end-to-end comparison with a limited attacker can hide this difference.}\\
+Each step of a defense should be tested on the same inputs.
+\end{enumerate}
+\end{frame}
+
+\appendix
+\AtBeginSection{}
+\section{References}
+
+% B: references
+\begin{frame}[t]{References}
+\fontsize{8.2}{10.4}\selectfont
+\begin{enumerate}[{[1]}]\setlength{\itemsep}{1mm}
+\item K. Greshake et al., ``Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection,'' arXiv:2302.12173, 2023.
+\item J. Yi et al., ``Benchmarking and defending against indirect prompt injection attacks on large language models,'' Proc. KDD, 2025.
+\item Q. Zhan, R. Fang, H. S. Panchal, and D. Kang, ``Adaptive attacks break defenses against indirect prompt injection attacks on LLM agents,'' Findings of NAACL, 2025.
+\item X. Ma, T. Li, C. Xiao, Z. Yu, N. Zhang, and Y. Vorobeychik, ``AutoDojo: A generative benchmark for evaluating prompt injection defenses in LLM agents,'' arXiv:2606.15057, 2026.
+\item E. Debenedetti et al., ``Defeating prompt injections by design,'' arXiv:2503.18813, 2025.
+\item M. J. Ryan, D. Xu, C. Nivera, and D. Campos, ``EnronQA: Towards personalized RAG over private documents,'' arXiv:2505.00263, 2025.
+\end{enumerate}
+\end{frame}

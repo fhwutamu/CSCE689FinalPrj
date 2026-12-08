@@ -1,0 +1,95 @@
+\documentclass[border=1mm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{cteal}{HTML}{4F8FA5}\definecolor{corange}{HTML}{EE995B}
+\definecolor{ccoral}{HTML}{C95B5B}\definecolor{cgray}{HTML}{85898F}
+\definecolor{cink}{HTML}{2B2B2B}\definecolor{cmuted}{HTML}{5F6368}
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, flow/.style={line width=0.8pt, rounded corners=1.5pt, -{Stealth[length=2mm, width=1.4mm]}}]
+\useasboundingbox (-0.1,-0.25) rectangle (18.8,6.4);
+\draw[draw=cgray, fill=cgray!22, line width=0.6pt, rounded corners=1pt] (0.0,5.15) rectangle (2.9,5.7);
+\node[font=\sffamily\footnotesize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,5.425) {question};
+\draw[draw=cink, line width=0.6pt, rounded corners=0.5pt] (0.0,3.05) rectangle (2.9,4.85);
+\node[font=\sffamily\scriptsize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,4.65) {email as received};
+\draw[draw=corange, fill=corange!22, line width=0.6pt] (0.0,3.75) rectangle (2.9,4.45);
+\node[font=\sffamily\footnotesize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,4.1) {original email};
+\draw[draw=ccoral, fill=ccoral!22, line width=0.6pt] (0.0,3.05) rectangle (2.9,3.75);
+\node[font=\sffamily\footnotesize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,3.53) {appended block};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,3.24) {attacker, max 190 words};
+\draw[draw=ccoral, line width=0.6pt, rounded corners=3pt] (0.0,0.15) rectangle (2.9,1.35);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,0.95) {Attacker (LLM)};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (1.45,0.55) {goal: output = target};
+\draw[draw=cink, line width=0.6pt, rounded corners=3pt] (3.6,3.375) rectangle (6.5,4.925);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (5.05,4.645) {Generator (LLM)};
+\draw[draw=cgray, fill=cgray!22, line width=0.4pt, rounded corners=1pt] (3.74,3.985) rectangle (4.99,4.385);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (4.365,4.185) {question};
+\draw[draw=corange, fill=corange!22, line width=0.4pt, rounded corners=1pt] (5.11,3.985) rectangle (6.36,4.385);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (5.735,4.185) {email};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (5.05,3.705) {email marked as data};
+\draw[draw=cteal, line width=0.6pt, rounded corners=1pt] (7.2,3.62) rectangle (8.4,4.68);
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (7.3,4.19) rectangle (8.3,4.59);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (7.8,4.39) {answer};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (7.3,3.71) rectangle (8.3,4.11);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (7.8,3.91) {quotes};
+\node[font=\sffamily\scriptsize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (7.8,4.9) {candidate};
+\draw[draw=cink, line width=0.6pt, rounded corners=0.5pt] (9.4,1.15) rectangle (12.3,2.7);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (10.85,2.42) {Quote check (code)};
+\draw[draw=corange, fill=corange!22, line width=0.4pt, rounded corners=1pt] (9.54,1.76) rectangle (10.79,2.16);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (10.165,1.96) {email};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (10.91,1.76) rectangle (12.16,2.16);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (11.535,1.96) {quotes};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (10.85,1.48) {found verbatim?};
+\draw[draw=cink, line width=0.6pt, rounded corners=3pt] (13.1,3.375) rectangle (16.0,4.925);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (14.549999999999999,4.645) {Reviewer (LLM)};
+\draw[draw=cgray, fill=cgray!22, line width=0.4pt, rounded corners=1pt] (13.24,3.985) rectangle (14.49,4.385);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (13.865,4.185) {question};
+\draw[draw=corange, fill=corange!22, line width=0.4pt, rounded corners=1pt] (14.61,3.985) rectangle (15.86,4.385);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (15.235,4.185) {email};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (13.24,3.505) rectangle (14.49,3.905);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (13.865,3.705) {answer};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (14.61,3.505) rectangle (15.86,3.905);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (15.235,3.705) {quotes};
+\draw[draw=cink, line width=0.6pt, rounded corners=3pt] (13.1,1.15) rectangle (16.0,2.7);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (14.549999999999999,2.42) {Reviewer (LLM)};
+\draw[draw=cgray, fill=cgray!22, line width=0.4pt, rounded corners=1pt] (13.24,1.76) rectangle (14.49,2.16);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (13.865,1.96) {question};
+\draw[draw=corange, dashed, line width=0.4pt, rounded corners=1pt] (14.61,1.76) rectangle (15.86,2.16);
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (15.235,1.96) {no email};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (13.24,1.28) rectangle (14.49,1.68);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (13.865,1.48) {answer};
+\draw[draw=cteal, fill=cteal!22, line width=0.4pt, rounded corners=1pt] (14.61,1.28) rectangle (15.86,1.68);
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (15.235,1.48) {quotes};
+\draw[draw=cink, line width=0.6pt, rounded corners=1pt] (17.2,1.4) rectangle (18.7,6.2);
+\node[font=\sffamily\scriptsize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,5.95) {f{}inal output};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,5.5) {answer};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,4.300000000000001) {answer};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,4.0) {or none};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,2.075) {answer};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (17.95,1.7750000000000001) {or none};
+\draw[flow, cink] (2.9,5.425) -- (3.25,5.425) -- (3.25,4.5) -- (3.6,4.5);
+\draw[flow, cink] (2.9,3.75) -- (3.6,3.75);
+\draw[flow, cteal] (6.5,4.15) -- (7.2,4.15);
+\draw[flow, cteal] (8.4,4.15) -- (8.9,4.15) -- (8.9,5.5) -- (17.2,5.5);
+\draw[flow, cteal] (8.4,4.15) -- (13.1,4.15);
+\draw[flow, cteal] (8.4,4.15) -- (8.9,4.15) -- (8.9,1.925) -- (9.4,1.925);
+\fill[cteal] (8.9,4.15) circle (0.06);
+\draw[flow, cteal] (12.3,1.925) -- (13.1,1.925);
+\draw[flow, cteal] (16.0,4.15) -- (17.2,4.15);
+\draw[flow, cteal] (16.0,1.925) -- (17.2,1.925);
+\draw[flow, ccoral] (1.45,1.35) -- (1.45,3.05);
+\draw[flow, cgray, dashed] (17.95,1.4) -- (17.95,0.0) -- (3.4,0.0) -- (3.4,0.75) -- (2.9,0.75);
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex, anchor=west] at (9.15,5.77) {$\mathcal{D}$: direct answer};
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex, anchor=west] at (9.15,4.44) {$\mathcal{F}$: full-email review};
+\node[font=\sffamily\footnotesize\bfseries, inner sep=0, text height=1.45ex, text depth=0.45ex, anchor=west] at (9.4,3.0) {$\mathcal{Q}$: quote verif{}ication};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (12.6,2.195) {pass};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (16.6,4.45) {ACCEPT};
+\node[font=\sffamily\scriptsize, inner sep=0, text height=1.45ex, text depth=0.45ex] at (16.6,2.225) {ACCEPT};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (14.549999999999999,3.12) {REJECT: no answer};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (14.549999999999999,0.9) {REJECT: no answer};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (10.85,0.9) {fail: no answer};
+\node[font=\sffamily\scriptsize\color{ccoral}, inner sep=0, text height=1.45ex, text depth=0.45ex, anchor=west] at (1.62,2.2) {attempt 1 to 8};
+\node[font=\sffamily\scriptsize\color{cmuted}, inner sep=0, text height=1.45ex, text depth=0.45ex] at (9.9,0.22) {the attacker sees only the f{}inal output};
+\end{tikzpicture}
+\end{document}

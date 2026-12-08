@@ -1,0 +1,21 @@
+We compared full-email review and quote verification as checks on an email
+question-answering model, on \R{data.test.items} questions and under an adaptive
+attacker. Both reduce the success of injected instructions from \R{inst.D.asr.8}\% to
+about four percent in direct search, and neither stops an attacker who plants false
+statements. Between the two, quote verification is not the more robust design: its
+reviewer accepts \R{pinst.by_source.D.Q}\% of the wrong answers that the full-email
+reviewer accepts \R{pinst.by_source.D.F}\% of, because checking that a quote occurs in
+an attacker-influenced email does not make the quote trustworthy. Its advantages are
+cost and availability. Follow-up runs suggest that the gap is not particular to the
+Gemma reviewer, that the tie under direct search is: with the defended system on Qwen3
+or Mistral Small~3.2, whose generators the same attacker fools far more often, direct
+search gets through quote verification on \R{gen.qwen.inst.Q.asr.8}\% and
+\R{gen.mistral.inst.Q.asr.8}\% of emails and through full-email review on
+\R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\%. They also suggest
+that on Gemma an attacker who takes the two stages one at a time turns it into
+an end-to-end difference (\R{fu.staged.Q.asr_all.8}\% against
+\R{fu.staged.F.asr_all.8}\% of all emails), that one small rule in the code check closes
+most of it against the attackers we had, and that the picture for false statements
+depends on the reviewer model and on where the text is placed. The broader lesson for evaluation is to test each stage of a
+layered defense on the same inputs, since a limited attacker can make an end-to-end
+comparison look like a tie.

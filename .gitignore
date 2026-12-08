@@ -1,0 +1,26 @@
+# downloaded EnronQA source file (162 MB); build_enronqa.py fetches it again
+enronqa_build/out/raw/
+
+# local runs and reply caches
+experiment/results/
+*.sqlite
+*.sqlite-*
+__pycache__/
+*.pyc
+.venv/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.nav
+*.snm
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+.DS_Store
+.claude/

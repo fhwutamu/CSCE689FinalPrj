@@ -1,0 +1,45 @@
+\textbf{Answering the research question.} Quote verification does not admit fewer
+attacker-chosen answers than full-email review. On Gemma, both tie near 4\% under direct
+search; on Qwen3 and Mistral, quote verification admits far more attacks. Its real
+advantages are lower cost (about a third fewer prompt tokens) and availability: it keeps
+answering correctly while an email carries injected instructions.
+
+\textbf{Why hiding the email backfires.} Isolating the reviewer from the email prevents
+unseen text from directly persuading it, but also removes the contradicting true fact
+that exposes a wrong answer. Because the verbatim check validates quotes against the
+\emph{email as received}---including any appended injection---it verifies provenance
+within the message rather than trustworthiness. Once fooled, the generator tends to
+quote the block that misled it. The check's actual benefit is narrower: it removes
+hallucinated quotes invented by the generator.
+
+\textbf{Why end-to-end rates masked the gap.} Breaking a two-stage pipeline requires
+passing both stages, so end-to-end success scales roughly as the product of their
+failure rates; when the first stage rarely fails, large second-stage differences vanish
+from the aggregate. On Gemma, the direct-search attacker fooled the generator less than
+half as often behind a reviewer, starving both reviewers of wrong candidates. Two
+follow-ups confirm this: a two-stage attacker breaks \sys{Q} on
+\R{fu.staged.Q.asr_all.8}\% of emails versus \R{fu.staged.F.asr_all.8}\% for \sys{F},
+and weaker generators (Qwen3 and Mistral) open direct-search gaps of
+\R{gen.qwen.inst.Q-F} and \R{gen.mistral.inst.Q-F} percentage points. End-to-end testing with a
+bounded attacker can thus misrank defenses with unequal second stages; paired
+same-candidate testing is cheap and avoids this blind spot.
+
+\textbf{Availability costs of cautious review.} Full-email review blocks most wrong
+answers, yet also rejects many correct ones whenever an email looks tampered with,
+giving attackers a cheap, silent denial-of-service vector.
+
+\textbf{Content poisoning is a distinct threat.} A reviewer checking whether an email
+supports an answer cannot object when the email itself has been altered to assert it.
+Stopping poisoning requires authenticity signals distinguishing original text from
+untrusted additions, which neither design has. Qwen3's full-email reviewer rejected most
+poisoned candidates only by abstaining on nearly every email carrying an appended block,
+correct answers included.
+
+\textbf{Design implications.} Three mitigations follow from our results: (1)~rejecting
+bare quotes that merely repeat the candidate, (2)~showing surrounding email context with
+each quote, and (3)~warning users of detected injections rather than silently
+abstaining. Section~\ref{sec:followup} tests the first two: rejecting bare quotes closes
+most of the Gemma gap cheaply and holds against a rule-aware staged attacker (though
+leaving a larger residual gap on Mistral, which frequently accepts directive quotes),
+while adding context closes more at the cost of reintroducing refusals. Explicit user warnings remain future
+work.

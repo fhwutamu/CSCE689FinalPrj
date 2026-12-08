@@ -1,0 +1,5 @@
+Test run: SLURM job 782915 on the TAMU Olympus cluster, node ng12-ares, 4 x NVIDIA A100 80GB.
+From the Ollama server log of that job (logs/ollama-782915-gpu0.log on the cluster):
+  Listening on 127.0.0.1:22915 (version 0.40.16)
+  OLLAMA_CONTEXT_LENGTH:8192  OLLAMA_NUM_PARALLEL:4  OLLAMA_KEEP_ALIVE:24h
+Model tag: gemma4:12b-it-q8_0. One server per GPU, 16 worker threads in total.

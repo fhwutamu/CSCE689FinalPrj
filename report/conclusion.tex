@@ -1,0 +1,13 @@
+On Gemma~4~12B, full-email review and quote verification both cut direct-search
+instruction-injection success from \R{inst.D.asr.8}\% to roughly 4\%, while neither
+stops content poisoning. Yet quote verification is not more robust: on identical
+compromised candidates, its reviewer accepts \R{pinst.by_source.D.Q}\% versus
+\R{pinst.by_source.D.F}\% for full-email review, because verifying that a quote appears
+verbatim in an untrusted email proves location, not trustworthiness. Its strengths are
+instead lower token cost and higher availability under attack. Moreover, the
+direct-search tie on Gemma does not generalize: on Qwen3~14B and Mistral Small~3.2~24B,
+whose generators fail far more often, direct search compromises quote verification on
+\R{gen.qwen.inst.Q.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\% of emails versus
+\R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\% for full-email review.
+For evaluation, layered defenses should be tested stage by stage on controlled inputs,
+since a bounded attacker can make unequal second stages appear tied end-to-end.

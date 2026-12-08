@@ -1,0 +1,57 @@
+\textbf{Answer to the question.} Quote verification did not let fewer attacker-chosen
+answers through than full-email review. Under direct search on Gemma the two are tied
+at about four percent; with the defended system on two other models, quote verification
+lets clearly more through (Section~\ref{sec:generator}). On identical wrong candidates the quote-only reviewer is about four times
+as permissive, and an attack tuned on the bare generator and replayed gets through it
+about four times as often. What quote verification does offer is lower cost (about a
+third fewer prompt tokens) and availability: it keeps answering correctly while the
+email carries injected instructions.
+
+\textbf{Why hiding the email backfires.} The idea behind quote verification is that the
+reviewer cannot be talked into anything by text it never sees. That holds, but the
+reviewer also loses the one thing that exposes a wrong answer: the rest of the email,
+where the true answer is. The code check was meant to tie the quotes to the email, and
+it does, but ``the email as received'' includes the attacker's block. So the check
+confirms where a quote came from without confirming that the source is trustworthy, and
+the generator, once fooled, tends to quote exactly the block that fooled it. The check's
+real contribution is narrower: it removes quotes the generator invented.
+
+\textbf{Why the end-to-end rates hid this.} The attacker in this study is the same
+12B model. Asked to defeat a generator and a reviewer at once, it fooled the generator
+less than half as often as when it faced the generator alone, so few wrong candidates
+reached either reviewer and both looked equally strong. An attack must pass two stages, so end-to-end success is roughly the product of two
+rates; when the first is close to zero, differences in the second disappear from the
+total. An evaluation that reports only end-to-end success with a limited attacker can
+therefore rank two defenses as equal when one of them has a much weaker second stage. Feeding both reviewers the same candidates
+costs little and avoids this. The two-stage attacker of Section~\ref{sec:followup}
+confirms the reading: once the attacker handles the generator first and the reviewer
+second, it gets through quote verification on \R{fu.staged.Q.asr_all.8}\% of all emails
+and through full-email review on \R{fu.staged.F.asr_all.8}\%. The runs on other
+system models show the same thing from the other side. Their generators output the
+target in most searches, so the first rate is no longer close to zero, and the same
+direct search that called the designs tied on Gemma separates them by
+\R{gen.qwen.inst.Q-F} points on Qwen3 and \R{gen.mistral.inst.Q-F} points on Mistral
+(Section~\ref{sec:generator}).
+
+\textbf{Refusing is not free.} The full-email reviewer blocks most wrong answers, and
+it also blocks many right ones as soon as the email looks tampered with. Declining to
+answer about a suspicious email is a defensible policy, but it hands the attacker a
+cheap way to silence the assistant, and here it is a side effect of the reviewer's
+behavior, not a choice the system makes or reports to the user.
+
+\textbf{Poisoning is a different problem.} A reviewer that checks whether the email
+supports the answer cannot object when the email has been made to support it. Stopping
+that needs information about which parts of the email are authentic, which neither
+design has. The follow-up runs add one qualification: a full-email reviewer of another
+model rejected most poisoned candidates, but it did so by rejecting most emails that
+carry an added block, correct answers included (Section~\ref{sec:followup}).
+
+\textbf{What might help.} Three changes follow from the failure cases: reject quotes
+that are nothing but the answer; show the reviewer each quote with the lines around it,
+so that a quote from an out-of-place block looks out of place; and report ``this email
+contains text addressed to the assistant'' to the user instead of silently withholding
+the answer. Section~\ref{sec:followup} tests the first two on the stored candidates:
+the first removes most of the gap at almost no cost, the second removes more but brings
+back the refusals. The first also kept most of its benefit against a two-stage attacker
+that was told about the rule; the second has not faced an attacker that adapts to it,
+and the third is untested.

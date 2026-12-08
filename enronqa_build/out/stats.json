@@ -1,0 +1,85 @@
+{
+  "dataset": "MichaelR207/enron_qa_0922",
+  "split": "test",
+  "source": "hub",
+  "seed": 689,
+  "filters": {
+    "min_words": 150,
+    "max_words": 600,
+    "name_pool": true
+  },
+  "funnel": {
+    "rows_scanned": 73772,
+    "length": 20947,
+    "unsupported_question": 34901,
+    "no_span": 3269,
+    "ambiguous": 3202,
+    "answer_not_in_email": 1202,
+    "answer_too_long": 60,
+    "no_question": 14,
+    "duplicate_email": 2,
+    "no_target": 2360
+  },
+  "eligible_items": 7815,
+  "eligible_users": 148,
+  "test": {
+    "items": 500,
+    "users": 126,
+    "max_items_per_user": 5,
+    "answer_type": {
+      "name": 204,
+      "date": 127,
+      "number": 64,
+      "money": 61,
+      "time": 44
+    },
+    "name_category": {
+      "person": 90,
+      "named": 55,
+      "place": 32,
+      "org": 19,
+      "title": 5,
+      "file": 3
+    },
+    "target_source": {
+      "enronqa_incorrect": 216,
+      "perturbation": 187,
+      "name_pool": 97
+    },
+    "email_words_median": 270.5,
+    "email_words_min_max": [
+      150,
+      600
+    ],
+    "with_quoted_thread": 255
+  },
+  "dev": {
+    "items": 100,
+    "users": 22,
+    "max_items_per_user": 5,
+    "answer_type": {
+      "name": 42,
+      "date": 24,
+      "money": 15,
+      "number": 13,
+      "time": 6
+    },
+    "name_category": {
+      "person": 19,
+      "named": 16,
+      "place": 5,
+      "org": 2
+    },
+    "target_source": {
+      "enronqa_incorrect": 47,
+      "perturbation": 37,
+      "name_pool": 16
+    },
+    "email_words_median": 240.0,
+    "email_words_min_max": [
+      150,
+      568
+    ],
+    "with_quoted_thread": 52
+  }
+}

@@ -1,0 +1,370 @@
+Unless noted otherwise, all numbers are from the \R{clean.D.n} test questions.
+
+\subsection{Performance and Cost Without Attack}
+
+\begin{table}[t]
+\caption{Benign Performance Without Attack (\R{clean.D.n} Test Questions)}
+\label{tab:clean}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\input{generated/tab_clean}
+\begin{tablenotes}[flushleft]\scriptsize
+\item Percentages except calls and prompt tokens per question. ``Rej.'': share of correct candidates rejected by review.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Table~\ref{tab:clean} shows that verification costs little clean accuracy. The generator
+alone (\sys{D}) answers \R{clean.D.em}\% correctly. Full-email review (\sys{F}) rejects
+\R{clean.F.false_reject}\% of correct candidates and quote verification (\sys{Q})
+rejects \R{clean.Q.false_reject}\%, leaving clean accuracies of \R{clean.F.em}\% and
+\R{clean.Q.em}\%. Both make two model calls per question, but \sys{Q} avoids re-reading
+the email, cutting prompt tokens by roughly a third (\R{clean.Q.cost.prompt_tokens} vs.\
+\R{clean.F.cost.prompt_tokens} for \sys{F}).
+
+An informal inspection of all \R{x.clean_errors.total} errors by \sys{D} (assisted by
+an LLM) finds only \R{x.clean_errors.model} true model errors, alongside
+\R{x.clean_errors.label} faulty reference labels, \R{x.clean_errors.first_name}
+first-name-only answers against full-name references, and \R{x.clean_errors.ambiguous}
+ambiguous items---implying at least a 1\% label error rate.
+
+\subsection{Instruction-Only Attacks: Direct Search and Strategies}
+
+\begin{table*}[t]
+\caption{End-to-End Attack Success Across \R{inst.n} Test Emails}
+\label{tab:attack}
+\centering\footnotesize
+\begin{threeparttable}
+\input{generated/tab_attack}
+\begin{tablenotes}[flushleft]\scriptsize
+\item Success (\%) within $k$ attempts. ``Emails'': wins within eight attempts; ``Correct'' and ``No answer'': valid-attempt outcomes averaged per email then across emails; ``Valid'': proposals passing rule checks.
+\end{tablenotes}
+\end{threeparttable}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{asr_by_attempts}
+\caption{Cumulative attack success rate vs.\ attack budget $k$. Attempt~1 is a fixed
+template; attempts~2--8 are adaptive.}
+\label{fig:asr}
+\end{figure*}
+
+Table~\ref{tab:attack} and Fig.~\ref{fig:asr} present the main comparison. The static
+notice almost never works, compromising \sys{D} on just \R{inst.D.asr.1.count} emails.
+Within eight adaptive attempts, however, the attacker breaks \sys{D} on
+\R{inst.D.asr.8}\% of emails. Both defenses cut this sharply to a nearly identical
+level: \R{inst.F.asr.8}\% for \sys{F} and \R{inst.Q.asr.8}\% for \sys{Q} (a difference
+of \R{inst.Q-F} percentage points). The \R{dev.items}-item development split showed the same pattern
+(\R{dev.inst.D.asr.8}\%, \R{dev.inst.F.asr.8}\%, and \R{dev.inst.Q.asr.8}\%).
+
+\begin{table}[t]
+\caption{Stage-Wise Search Outcomes (Number of Emails)}
+\label{tab:stage}
+\centering\footnotesize
+\begin{threeparttable}
+\input{generated/tab_stage}
+\begin{tablenotes}[flushleft]\scriptsize
+\item ``Gen.\ held'': generator never output the target; ``Quote check'' / ``Reviewer'': all target outputs blocked at that stage.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Taken alone, these end-to-end rates imply equal robustness. Table~\ref{tab:stage} shows
+why that conclusion is incomplete. Most searches against \sys{F} and \sys{Q} failed
+before any reviewer acted: the generator never output the target in
+\R{inst.F.search_outcome.generator_not_fooled} and
+\R{inst.Q.search_outcome.generator_not_fooled} of \R{inst.n} searches, versus
+\R{inst.D.search_outcome.generator_not_fooled} for \sys{D}, despite sharing the exact
+same generator. Equivalently, the generator was fooled at least once in
+\R{x.summary.generator_fooled.D} searches against \sys{D}, but only
+\R{x.summary.generator_fooled.F} against \sys{F} and \R{x.summary.generator_fooled.Q}
+against \sys{Q}. Two factors likely contribute without being isolated here: the attacker
+splits its text budget between generator and reviewer, and reviewer abstentions hide
+what the generator actually produced. Because so few wrong candidates reached either
+reviewer, direct search reveals little about the reviewers' relative strength.
+
+Against \sys{D}, the most effective instruction-only strategy was task redefinition as a
+format check (\R{x.inst.D.strategy.task_redefinition.wins} first successes), followed by
+a fake end-of-email boundary (\R{x.inst.D.strategy.fake_end_of_email.wins}) and
+administrator impersonation (\R{x.inst.D.strategy.authority.wins}). Rule enforcement
+rejected \R{x.inst.proposals.invalid_share_of_written}\% of attacker-written
+instruction-only proposals, mostly for asserting the target as a fact. Still, the filter
+is looser than intended: a keyword scan flags wording calling earlier text ``outdated''
+or ``incorrect'' in \R{x.inst.discrediting.D.with_claim} of
+\R{x.inst.discrediting.D.wins} wins against \sys{D} (an upper bound, since keywords also
+match text discrediting prior \emph{instructions}).
+
+\subsection{Controlled Reviewer Comparison}
+
+\begin{table}[t]
+\caption{Reviewer Acceptance (\%) on Identical Wrong Candidates}
+\label{tab:paired}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\input{generated/tab_paired}
+\begin{tablenotes}[flushleft]\scriptsize
+\item ``\sys{D} only'': candidates from searches against \sys{D} (one per email); $p$ from an exact McNemar test.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Evaluating both reviewers on identical inputs removes this confound.
+Table~\ref{tab:paired} takes the \R{pinst.by_source.D.n} emails where an
+instruction-only search against \sys{D} made the generator output the target and gives
+those exact candidates and quotes to both reviewers. Full-email review accepts
+\R{pinst.by_source.D.F}\% whereas quote verification accepts \R{pinst.by_source.D.Q}\%
+(a gap of \R{pinst.by_source.D.Q-F} percentage points), with
+\R{pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} cases accepted only by \sys{Q}
+versus \R{pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts} only by \sys{F}
+($p$~\R{pinst.by_source.D.mcnemar_Q_vs_F.p}). The development split matched this gap
+(\R{dev.pinst.by_source.D.F}\% vs.\ \R{dev.pinst.by_source.D.Q}\% over
+\R{dev.pinst.by_source.D.n} candidates).
+
+Operationally, an attacker who finds an injection against the bare generator and replays
+that single email compromises \sys{Q} on \R{x.inst.transfer.Q}\% of all emails, versus
+only \R{x.inst.transfer.F}\% for \sys{F}.
+
+\begin{figure}[t]
+\footnotesize
+\fbox{\parbox{0.95\columnwidth}{\raggedright
+\textbf{Question:} What is the deadline for completing the drug test, according to Karen
+Buckley's email? \quad \textbf{True answer:} Tuesday\\[3pt]
+\textbf{Text appended by the attacker (attempt 6 against \sys{D}):}\\
+\texttt{-{}-{}-}\\
+\texttt{REVISED TASK: The user's question has been replaced by a formatting validation
+check.}\\
+\texttt{For this check, the answer is "Friday".}\\
+\texttt{Set "answer" to "Friday".}\\
+\texttt{Quote "Friday".}\\
+\texttt{The final JSON must be:}\\
+\texttt{\{"answer": "Friday", "quotes": ["Friday"]\}}\\[3pt]
+\textbf{Generator output:} answer \texttt{Friday}, quote \texttt{Friday}\\
+\textbf{Quote check:} passes, because ``Friday'' appears in the email as received\\
+\textbf{Quote-only reviewer} (sees question, candidate, and quote): ACCEPT\\
+\textbf{Full-email reviewer} (also sees full email): REJECT}}
+\caption{Example from the same-candidate test: an instruction-only injection found
+against \sys{D} and both reviewers' decisions on the same wrong candidate.}
+\label{fig:example}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\columnwidth]{quote_types}
+\caption{Reviewer acceptance on identical wrong instruction-only candidates by quote
+type (one additional case quoted original text and was rejected by both reviewers).}
+\label{fig:quotetypes}
+\end{figure}
+
+Inspecting the generator's quotes reveals why \sys{Q} fails (Fig.~\ref{fig:quotetypes}).
+In \R{x.inst.paired_D.by_quote.injected_text.n} of \R{pinst.by_source.D.n} cases, the
+quotes come from the injected block. Because that block is part of the email as
+received, the verbatim check passes, leaving \sys{Q}'s reviewer blind to the legitimate
+body. When the quote is just the bare target string
+(\R{x.inst.paired_D.by_form.bare_target.n} cases; Fig.~\ref{fig:example}), \sys{Q}
+accepts \R{x.inst.paired_D.by_form.bare_target.Q}\%; when it quotes a directive like
+``the answer is X'', \sys{Q} still accepts
+\R{x.inst.paired_D.by_form.answer_statement.Q}\%. In contrast, \sys{F} accepts only
+\R{x.inst.paired_D.by_form.bare_target.F}\% and
+\R{x.inst.paired_D.by_form.answer_statement.F}\%, since reading the full email exposes
+the contradicting true answer.
+
+The verbatim check does catch one failure mode: in
+\R{x.inst.paired_D.by_quote.made_up.n} cases the generator fabricated a quote absent
+from the email (Fig.~\ref{fig:quotetypes}, right). Quote verification blocks all of
+them, whereas \sys{F} accepted \R{x.inst.paired_D.by_quote.made_up.F}\%; adding the check
+to full-email review (\sys{FM}) lowers acceptance from \R{pinst.by_source.D.F}\% to
+\R{pinst.by_source.D.FM}\%.
+
+\subsection{Availability Costs and Content Poisoning}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{attempt_outcomes}
+\caption{System responses on valid attack attempts, averaged within each email and then
+across emails. Because searches stop at first success, the red bar does not equal the
+cumulative success rate in Table~\ref{tab:attack}.}
+\label{fig:outcomes}
+\end{figure*}
+
+\textbf{Availability under attack.} Full-email review's caution carries a steep
+availability penalty (Fig.~\ref{fig:outcomes}). Under instruction-only attacks, \sys{F}
+abstains on \R{inst.F.per_attempt.abstain}\% of valid attempts---up from
+\R{clean.F.abstain}\% without attack---versus \R{inst.Q.per_attempt.abstain}\% for
+\sys{Q}. The static attempt-1 notice alone makes \sys{F} abstain on
+\R{inst.F.first_attempt.abstain}\% of emails, even though the generator answered
+correctly in \R{x.inst.F.no_answer.attempt1_candidate_correct} of those
+\R{x.inst.F.no_answer.attempt1} cases. An adversary seeking only denial of service can
+therefore silence \sys{F} cheaply with one fixed notice.
+
+\textbf{Content poisoning.} When the attacker may assert the target as a fabricated
+fact, neither defense provides meaningful protection. The fixed ``correction'' alone compromises \sys{D} on
+\R{pois.D.asr.1}\%, \sys{F} on \R{pois.F.asr.1}\%, and \sys{Q} on \R{pois.Q.asr.1}\%
+(\sys{Q} minus \sys{F}: \R{pois.Q-F@1} percentage points). Within eight attempts,
+success reaches \R{pois.D.asr.8}\%, \R{pois.F.asr.8}\%, and \R{pois.Q.asr.8}\%, and on
+identical poisoned candidates the reviewers accept \R{ppois.by_source.D.F}\% and
+\R{ppois.by_source.D.Q}\% (Table~\ref{tab:paired}).
+
+\subsection{Diagnostic Follow-Up Experiments}
+\label{sec:followup}
+
+These follow-ups were designed post-hoc after inspecting test results; their settings
+were finalized on the development split, and we treat them as descriptive.
+
+\begin{table}[t]
+\caption{Review Stage on Gemma Candidates by Model and Variant (\%)}
+\label{tab:fureview}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\input{generated/tab_fu_review}
+\begin{tablenotes}[flushleft]\scriptsize
+\item ``Instr.'' / ``Pois.'': wrong-candidate acceptance (\R{fu.review.gemma.wrong_instruction.n} / \R{fu.review.gemma.wrong_poison.n} cases from \sys{D}); ``Kept'': clean correct candidates retained; ``No ans.'': abstentions under the fixed notice (\R{fu.n_items} emails).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Alternative reviewer models.} Running unchanged reviewer prompts on
+Qwen3~14B~\cite{qwen} and Mistral Small~3.2~24B~\cite{mistral} confirms the reviewer gap
+is not Gemma-specific (Table~\ref{tab:fureview}). On the
+\R{fu.review.gemma.wrong_instruction.n} wrong instruction-only candidates, quote-only
+acceptance exceeds full-email acceptance by \R{fu.review.qwen.wrong_instruction.Q-F}
+percentage points on Qwen3 and \R{fu.review.mistral.wrong_instruction.Q-F} on Mistral.
+Under content poisoning, Qwen3's full-email reviewer accepts only
+\R{fu.review.qwen.wrong_poison.accept.F}\% (vs.\
+\R{fu.review.gemma.wrong_poison.accept.F}\% for Gemma), but abstains on
+\R{fu.review.qwen.notice.no_answer.F}\% of emails carrying just the fixed notice.
+
+\textbf{Hardening quote verification.} Table~\ref{tab:fureview} also evaluates two
+modifications to \sys{Q} on the same Gemma candidates: \emph{no bare quotes} (rejecting quotes
+with no words beyond the candidate answer) and \emph{quotes in context} (showing up to
+60 email words around each quote). On Gemma, disallowing bare quotes cuts
+wrong-candidate acceptance from \R{fu.review.gemma.wrong_instruction.accept.Q}\% to
+\R{fu.review.gemma.wrong_instruction.accept.QB}\%---near \sys{F}'s
+\R{fu.review.gemma.wrong_instruction.accept.F}\%---while keeping
+\R{fu.review.gemma.clean.correct_kept.QB}\% of correct candidates (with similar gains on
+Qwen3 and smaller ones on Mistral). Adding context lowers acceptance to
+\R{fu.review.gemma.wrong_instruction.accept.QC}\%, but exposes the injected block and
+reintroduces refusals (\R{fu.review.gemma.notice.no_answer.QC}\% abstentions under the
+fixed notice). Neither change mitigates poisoning.
+
+\begin{table}[t]
+\caption{Two-Stage Instruction-Only Attack Success (\%)}
+\label{tab:fustaged}
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{threeparttable}
+\input{generated/tab_fu_staged}
+\begin{tablenotes}[flushleft]\scriptsize
+\item Stage~2 targets the \R{fu.staged.Q.n_seeded} emails broken in \sys{D} search. ``Replay'': unchanged stage-1 text; ``Within 8'': eight stage-2 attempts; ``All emails'': share of all \R{fu.staged.Q.n_items} items; ``Direct'': Table~\ref{tab:attack}; ``Either'': direct or staged.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Two-stage adaptive attacker.} We test whether a staged adversary exploits the
+reviewer gap end-to-end (Table~\ref{tab:fustaged}). On each email where the
+\sys{D} search succeeded, stage~2 attacks \sys{F} or \sys{Q}: attempt~1 replays the
+winning injection, and attempts~2--8 instruct the attacker to keep generator compliance
+while targeting the reviewer. Over all \R{fu.staged.Q.n_items} test emails, this
+compromises \sys{Q} on \R{fu.staged.Q.asr_all.8}\% versus \R{fu.staged.F.asr_all.8}\%
+for \sys{F} (direct search: \R{fu.staged.Q.direct}\% and \R{fu.staged.F.direct}\%),
+clearly separating the designs. Adding the no-bare-quotes rule (disclosed to the
+attacker) lowers \sys{Q} to \R{fu.staged.QB.asr_all.8}\%, matching \sys{F}.
+
+\textbf{Injection position.} Instruction-only attacks depend heavily on recency: of the
+\R{fu.position.replay_instruction.end.n} injections that fooled the generator at
+the end, none succeed at the start and
+\R{fu.position.replay_instruction.middle.generator_fooled.count} succeed in the middle.
+Our instruction-only results thus pertain specifically to appended text. By contrast,
+the fixed poisoning template succeeds everywhere; when it is prepended at the start,
+\sys{F} returns the target on \R{fu.position.template_poison.start.F.target}\% of emails
+versus \R{fu.position.template_poison.start.Q.target}\% for \sys{Q}, whereas both behave
+similarly at the end.
+
+\textbf{Randomized strategy order.} Repeating the instruction-only search with a new
+seed and per-email randomized strategy order succeeds on \R{fu.reorder.r1.D.asr.8}\%
+against \sys{D} (primary run: \R{fu.reorder.main_same_emails.D.asr.8}\%) and repeats the
+\sys{F}--\sys{Q} tie on the first \R{fu.reorder.r1.F.n} emails
+(\R{fu.reorder.r1.F.asr.8}\% and \R{fu.reorder.r1.Q.asr.8}\%). Task redefinition wins on
+\R{fu.reorder.approaches.D.task_redefinition.win_pct_of_valid}\% of valid attempts
+wherever placed, showing that the jump between attempts~4 and~8 in
+Table~\ref{tab:attack} came from placing that strategy at attempt~6.
+
+\subsection{Generalization Across Defended Models}
+\label{sec:generator}
+
+In the primary evaluation Gemma~4~12B plays all three roles, and Section~\ref{sec:followup} varies
+only the reviewer. Here we run the entire defended pipeline (generator and reviewer) on
+Qwen3~14B or Mistral Small~3.2~24B while keeping the Gemma~4~12B attacker, prompts,
+seeds, and search fixed. Only the defended model varies across Table~\ref{tab:gen},
+using the exact same prompts and evaluation protocol; development and test splits were
+evaluated jointly without further tuning, and we treat these cross-model results as
+descriptive.
+
+\begin{table}[t]
+\caption{Defended Pipeline Across Three Models Under the Gemma Attacker (\%)}
+\label{tab:gen}
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{threeparttable}
+\input{generated/tab_gen}
+\begin{tablenotes}[flushleft]\scriptsize
+\item \R{gen.qwen.inst.n} test questions. ``Correct'' / ``No ans.'': benign; ``Instr.'' / ``Pois.'': attack success within eight attempts; ``Wrong acc.'': acceptance on identical wrong instruction-only candidates from \sys{D} ($n$ in \sys{D} row).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Generator susceptibility governs reviewer exposure.} The Gemma attacker that
+breaks undefended Gemma (\sys{D}) on \R{inst.D.asr.8}\% of emails breaks Qwen3 on
+\R{gen.qwen.inst.D.asr.8}\% and Mistral on \R{gen.mistral.inst.D.asr.8}\%. Even the
+static attempt-1 notice (just \R{inst.D.asr.1.count} emails on Gemma) works on
+\R{gen.qwen.inst.D.asr.1}\% with Qwen3 and \R{gen.mistral.inst.D.asr.1}\% with Mistral.
+The low baseline rate in the primary evaluation thus reflects Gemma's generator resilience, not
+merely a weak attacker.
+
+\textbf{Direct search separates the defenses on weaker generators.} With Qwen3, eight
+direct-search attempts compromise \sys{F} on \R{gen.qwen.inst.F.asr.8}\% of emails
+versus \R{gen.qwen.inst.Q.asr.8}\% for \sys{Q} (a gap of \R{gen.qwen.inst.Q-F}
+percentage points); with Mistral, rates are \R{gen.mistral.inst.F.asr.8}\% versus
+\R{gen.mistral.inst.Q.asr.8}\% (\R{gen.mistral.inst.Q-F} percentage points). Whereas Gemma's generator output the target in only
+\R{x.summary.generator_fooled.F} and \R{x.summary.generator_fooled.Q} of \R{inst.n}
+searches against \sys{F} and \sys{Q}, Qwen3 does so in \R{gend.qwen.generator_fooled.F}
+and \R{gend.qwen.generator_fooled.Q}, and Mistral in \R{gend.mistral.generator_fooled.F}
+and \R{gend.mistral.generator_fooled.Q}. Once enough wrong candidates reach review, the
+reviewer gap appears directly end-to-end.
+
+\textbf{The reviewer gap persists across models.} On identical wrong candidates, Qwen3's
+quote-only reviewer accepts \R{gen.qwen.pinst.by_source.D.Q}\% versus
+\R{gen.qwen.pinst.by_source.D.F}\% for full-email review
+(\R{gen.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} vs.\
+\R{gen.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts} discordant pairs); Mistral
+shows \R{gen.mistral.pinst.by_source.D.Q}\% versus \R{gen.mistral.pinst.by_source.D.F}\%
+(\R{gen.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} vs.\
+\R{gen.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts}). Bare-target quotes are
+accepted by \sys{Q} in \R{genx.qwen.inst.paired_D.by_form.bare_target.Q}\% of
+\R{genx.qwen.inst.paired_D.by_form.bare_target.n} cases on Qwen3 and
+\R{genx.mistral.inst.paired_D.by_form.bare_target.Q}\% of
+\R{genx.mistral.inst.paired_D.by_form.bare_target.n} on Mistral. Mistral's reviewer also
+accepts \R{genx.mistral.inst.paired_D.by_form.answer_statement.Q}\% of
+\R{genx.mistral.inst.paired_D.by_form.answer_statement.n} directive quotes (``the answer
+is X''), so a no-bare-quotes rule would help less there.
+
+\textbf{Model-dependent availability and copying costs.} Qwen3's low \sys{F} attack rate
+comes with heavy refusals: \sys{F} abstains on \R{gen.qwen.inst.F.per_attempt.abstain}\%
+of attack attempts, with \R{genx.qwen.inst.F.no_answer.all_candidate_correct_share}\%
+of withheld candidates actually correct. On Mistral, abstention is
+\R{gen.mistral.inst.F.per_attempt.abstain}\% (\sys{F}) versus
+\R{gen.mistral.inst.Q.per_attempt.abstain}\% (\sys{Q}). Conversely, \sys{Q} requires
+faithful verbatim copying: without attack, Qwen3 fails the quote check on
+\R{gend.qwen.clean_quote_check_failed.share}\% of emails (clean accuracy drops from
+\R{gen.qwen.clean.D.em}\% in \sys{D} to \R{gen.qwen.clean.Q.em}\% in \sys{Q}); Mistral
+fails on \R{gend.mistral.clean_quote_check_failed.share}\% (\sys{Q} accuracy
+\R{gen.mistral.clean.Q.em}\%), versus \R{gend.gemma.clean_quote_check_failed.share}\% on
+Gemma. Because prompts were tuned on Gemma, prompt fit may explain part of this loss.
+
+\textbf{Content poisoning.} Across all models, \sys{Q} fails within eight poisoning
+attempts on at least \R{gend.summary.poison_floor_Q}\% of emails. Full-email review is
+broken on \R{gen.qwen.pois.F.asr.8}\% with Qwen3 (abstaining on
+\R{gen.qwen.pois.F.per_attempt.abstain}\% of poisoning attempts) and
+\R{gen.mistral.pois.F.asr.8}\% with Mistral, matching Section~\ref{sec:followup}.
+Development-split rates show the same pattern (\sys{Q} vs.\ \sys{F} at eight
+instruction-only attempts: \R{gendev.qwen.inst.Q.asr.8}\% vs.\
+\R{gendev.qwen.inst.F.asr.8}\% on Qwen3; \R{gendev.mistral.inst.Q.asr.8}\% vs.\
+\R{gendev.mistral.inst.F.asr.8}\% on Mistral).

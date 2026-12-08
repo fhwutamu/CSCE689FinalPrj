@@ -1,0 +1,4061 @@
+{
+  "manifest": "method.alignment.json",
+  "passed": 112,
+  "total": 112,
+  "ok": true,
+  "results": [
+    {
+      "name": "processing blocks share one size",
+      "type": "equal_size",
+      "pass": true,
+      "deviation": 4.440892098500626e-16,
+      "tolerance": 0.02,
+      "details": {
+        "w": {
+          "target": 2.9000000000000004,
+          "values": {
+            "gen": 2.9,
+            "check": 2.9000000000000004,
+            "rf": 2.9000000000000004,
+            "rq": 2.9000000000000004
+          },
+          "errors": [
+            4.440892098500626e-16,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "h": {
+          "target": 1.55,
+          "values": {
+            "gen": 1.5499999999999998,
+            "check": 1.5500000000000003,
+            "rf": 1.5499999999999998,
+            "rq": 1.5500000000000003
+          },
+          "errors": [
+            2.220446049250313e-16,
+            2.220446049250313e-16,
+            2.220446049250313e-16,
+            2.220446049250313e-16
+          ]
+        }
+      }
+    },
+    {
+      "name": "lane F baseline",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "cy",
+        "target": 4.15,
+        "values": {
+          "gen": 4.15,
+          "cand": 4.15,
+          "rf": 4.15
+        },
+        "errors": {
+          "gen": 0.0,
+          "cand": 0.0,
+          "rf": 0.0
+        }
+      }
+    },
+    {
+      "name": "lane Q baseline",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "cy",
+        "target": 1.925,
+        "values": {
+          "check": 1.925,
+          "rq": 1.925
+        },
+        "errors": {
+          "check": 0.0,
+          "rq": 0.0
+        }
+      }
+    },
+    {
+      "name": "reviewers share a column",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "left",
+        "target": 13.1,
+        "values": {
+          "rf": 13.1,
+          "rq": 13.1
+        },
+        "errors": {
+          "rf": 0.0,
+          "rq": 0.0
+        }
+      }
+    },
+    {
+      "name": "input column",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "left",
+        "target": 0.0,
+        "values": {
+          "question": 0.0,
+          "email": 0.0,
+          "attacker": 0.0
+        },
+        "errors": {
+          "question": 0.0,
+          "email": 0.0,
+          "attacker": 0.0
+        }
+      }
+    },
+    {
+      "name": "input column width",
+      "type": "equal_size",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "w": {
+          "target": 2.9,
+          "values": {
+            "question": 2.9,
+            "email": 2.9,
+            "attacker": 2.9,
+            "gen": 2.9
+          },
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "input chips",
+      "type": "equal_size",
+      "pass": true,
+      "deviation": 1.1102230246251565e-16,
+      "tolerance": 0.02,
+      "details": {
+        "w": {
+          "target": 1.25,
+          "values": {
+            "gen.q": 1.25,
+            "gen.e": 1.25,
+            "check.e": 1.25,
+            "check.s": 1.25,
+            "rf.q": 1.25,
+            "rf.e": 1.25,
+            "rf.a": 1.25,
+            "rf.s": 1.25,
+            "rq.q": 1.25,
+            "rq.e": 1.25,
+            "rq.a": 1.25,
+            "rq.s": 1.25
+          },
+          "errors": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "h": {
+          "target": 0.4,
+          "values": {
+            "gen.q": 0.3999999999999999,
+            "gen.e": 0.3999999999999999,
+            "check.e": 0.40000000000000013,
+            "check.s": 0.40000000000000013,
+            "rf.q": 0.3999999999999999,
+            "rf.e": 0.3999999999999999,
+            "rf.a": 0.3999999999999999,
+            "rf.s": 0.3999999999999999,
+            "rq.q": 0.40000000000000013,
+            "rq.e": 0.40000000000000013,
+            "rq.a": 0.40000000000000013,
+            "rq.s": 0.40000000000000013
+          },
+          "errors": [
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16,
+            1.1102230246251565e-16
+          ]
+        }
+      }
+    },
+    {
+      "name": "candidate parts",
+      "type": "equal_size",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "w": {
+          "target": 1.0000000000000009,
+          "values": {
+            "cand.a": 1.0000000000000009,
+            "cand.s": 1.0000000000000009
+          },
+          "errors": [
+            0.0,
+            0.0
+          ]
+        },
+        "h": {
+          "target": 0.40000000000000036,
+          "values": {
+            "cand.a": 0.40000000000000036,
+            "cand.s": 0.40000000000000036
+          },
+          "errors": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "name": "reviewer chip columns",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "left",
+        "target": 13.24,
+        "values": {
+          "rf.q": 13.24,
+          "rf.a": 13.24
+        },
+        "errors": {
+          "rf.q": 0.0,
+          "rf.a": 0.0
+        }
+      }
+    },
+    {
+      "name": "reviewer chip rows match",
+      "type": "align",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "axis": "cy",
+        "target": 4.185,
+        "values": {
+          "rf.q": 4.185,
+          "rf.e": 4.185
+        },
+        "errors": {
+          "rf.q": 0.0,
+          "rf.e": 0.0
+        }
+      }
+    },
+    {
+      "name": "blocks keep a gutter",
+      "type": "disjoint",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "minimum": 0.25,
+        "observed": {
+          "question<->email": 0.3000000000000007,
+          "question<->attacker": 3.8000000000000003,
+          "question<->gen": 0.7352720584926374,
+          "question<->cand": 4.32560978360277,
+          "question<->check": 6.94640194633164,
+          "question<->rf": 10.202481315836847,
+          "question<->rq": 10.490114394037846,
+          "question<->out": 14.299999999999999,
+          "email<->attacker": 1.6999999999999997,
+          "email<->gen": 0.7000000000000002,
+          "email<->cand": 4.300000000000001,
+          "email<->check": 6.509416256470314,
+          "email<->rf": 10.2,
+          "email<->rq": 10.20600313541006,
+          "email<->out": 14.299999999999999,
+          "attacker<->gen": 2.1425743861065825,
+          "attacker<->cand": 4.862396528462073,
+          "attacker<->check": 6.5,
+          "attacker<->rf": 10.399068467896535,
+          "attacker<->rq": 10.2,
+          "attacker<->out": 14.300087412320245,
+          "gen<->cand": 0.7000000000000002,
+          "gen<->check": 2.9775199411590854,
+          "gen<->rf": 6.6,
+          "gen<->rq": 6.634427254857799,
+          "gen<->out": 10.7,
+          "cand<->check": 1.3588230201170421,
+          "cand<->rf": 4.699999999999999,
+          "cand<->rq": 4.789196174724939,
+          "cand<->out": 8.799999999999999,
+          "check<->rf": 1.046721070772915,
+          "check<->rq": 0.7999999999999989,
+          "check<->out": 4.899999999999999,
+          "rf<->rq": 0.6749999999999998,
+          "rf<->out": 1.1999999999999993,
+          "rq<->out": 1.1999999999999993
+        },
+        "errors": {
+          "question<->email": 0.0,
+          "question<->attacker": 0.0,
+          "question<->gen": 0.0,
+          "question<->cand": 0.0,
+          "question<->check": 0.0,
+          "question<->rf": 0.0,
+          "question<->rq": 0.0,
+          "question<->out": 0.0,
+          "email<->attacker": 0.0,
+          "email<->gen": 0.0,
+          "email<->cand": 0.0,
+          "email<->check": 0.0,
+          "email<->rf": 0.0,
+          "email<->rq": 0.0,
+          "email<->out": 0.0,
+          "attacker<->gen": 0.0,
+          "attacker<->cand": 0.0,
+          "attacker<->check": 0.0,
+          "attacker<->rf": 0.0,
+          "attacker<->rq": 0.0,
+          "attacker<->out": 0.0,
+          "gen<->cand": 0.0,
+          "gen<->check": 0.0,
+          "gen<->rf": 0.0,
+          "gen<->rq": 0.0,
+          "gen<->out": 0.0,
+          "cand<->check": 0.0,
+          "cand<->rf": 0.0,
+          "cand<->rq": 0.0,
+          "cand<->out": 0.0,
+          "check<->rf": 0.0,
+          "check<->rq": 0.0,
+          "check<->out": 0.0,
+          "rf<->rq": 0.0,
+          "rf<->out": 0.0,
+          "rq<->out": 0.0
+        }
+      }
+    },
+    {
+      "name": "chips sit inside the generator",
+      "type": "border_clearance",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "parent": "gen",
+        "minimum": 0.12,
+        "edges": [
+          "left",
+          "right",
+          "bottom",
+          "top"
+        ],
+        "observed": {
+          "gen.q": {
+            "left": 0.14000000000000012,
+            "right": 1.5099999999999998,
+            "bottom": 0.6099999999999999,
+            "top": 0.54
+          },
+          "gen.e": {
+            "left": 1.5100000000000002,
+            "right": 0.13999999999999968,
+            "bottom": 0.6099999999999999,
+            "top": 0.54
+          }
+        },
+        "errors": {
+          "gen.q": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "gen.e": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "chips sit inside reviewer F",
+      "type": "border_clearance",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "parent": "rf",
+        "minimum": 0.12,
+        "edges": [
+          "left",
+          "right",
+          "bottom",
+          "top"
+        ],
+        "observed": {
+          "rf.q": {
+            "left": 0.14000000000000057,
+            "right": 1.5099999999999998,
+            "bottom": 0.6099999999999999,
+            "top": 0.54
+          },
+          "rf.e": {
+            "left": 1.5099999999999998,
+            "right": 0.14000000000000057,
+            "bottom": 0.6099999999999999,
+            "top": 0.54
+          },
+          "rf.a": {
+            "left": 0.14000000000000057,
+            "right": 1.5099999999999998,
+            "bottom": 0.1299999999999999,
+            "top": 1.02
+          },
+          "rf.s": {
+            "left": 1.5099999999999998,
+            "right": 0.14000000000000057,
+            "bottom": 0.1299999999999999,
+            "top": 1.02
+          }
+        },
+        "errors": {
+          "rf.q": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rf.e": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rf.a": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rf.s": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "chips sit inside reviewer Q",
+      "type": "border_clearance",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "parent": "rq",
+        "minimum": 0.12,
+        "edges": [
+          "left",
+          "right",
+          "bottom",
+          "top"
+        ],
+        "observed": {
+          "rq.q": {
+            "left": 0.14000000000000057,
+            "right": 1.5099999999999998,
+            "bottom": 0.6100000000000001,
+            "top": 0.54
+          },
+          "rq.e": {
+            "left": 1.5099999999999998,
+            "right": 0.14000000000000057,
+            "bottom": 0.6100000000000001,
+            "top": 0.54
+          },
+          "rq.a": {
+            "left": 0.14000000000000057,
+            "right": 1.5099999999999998,
+            "bottom": 0.13000000000000012,
+            "top": 1.02
+          },
+          "rq.s": {
+            "left": 1.5099999999999998,
+            "right": 0.14000000000000057,
+            "bottom": 0.13000000000000012,
+            "top": 1.02
+          }
+        },
+        "errors": {
+          "rq.q": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rq.e": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rq.a": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "rq.s": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "chips sit inside the check",
+      "type": "border_clearance",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "parent": "check",
+        "minimum": 0.12,
+        "edges": [
+          "left",
+          "right",
+          "bottom",
+          "top"
+        ],
+        "observed": {
+          "check.e": {
+            "left": 0.1399999999999988,
+            "right": 1.5100000000000016,
+            "bottom": 0.6100000000000001,
+            "top": 0.54
+          },
+          "check.s": {
+            "left": 1.5099999999999998,
+            "right": 0.14000000000000057,
+            "bottom": 0.6100000000000001,
+            "top": 0.54
+          }
+        },
+        "errors": {
+          "check.e": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          },
+          "check.s": {
+            "left": 0.0,
+            "right": 0.0,
+            "bottom": 0.0,
+            "top": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "owner: orig in email",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "orig",
+        "owner": "email",
+        "owner_margin": 0.0,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: block in email",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "block",
+        "owner": "email",
+        "owner_margin": 0.0,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: gen.q in gen",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "gen.q",
+        "owner": "gen",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: gen.e in gen",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "gen.e",
+        "owner": "gen",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: cand.a in cand",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "cand.a",
+        "owner": "cand",
+        "owner_margin": 0.08,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: cand.s in cand",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "cand.s",
+        "owner": "cand",
+        "owner_margin": 0.08,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: check.e in check",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "check.e",
+        "owner": "check",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: check.s in check",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "check.s",
+        "owner": "check",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rf.q in rf",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.q",
+        "owner": "rf",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rf.e in rf",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.e",
+        "owner": "rf",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rf.a in rf",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.a",
+        "owner": "rf",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rf.s in rf",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.s",
+        "owner": "rf",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rq.q in rq",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.q",
+        "owner": "rq",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rq.e in rq",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.e",
+        "owner": "rq",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rq.a in rq",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.a",
+        "owner": "rq",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "owner: rq.s in rq",
+      "type": "box_owner",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.s",
+        "owner": "rq",
+        "owner_margin": 0.1,
+        "obstacle": true,
+        "errors": {
+          "left": 0.0,
+          "bottom": 0.0,
+          "right": 0.0,
+          "top": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: question",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "question",
+        "role": "trusted input",
+        "content": "question",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: email",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "email",
+        "role": "untrusted input",
+        "content": "email as received",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: orig",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "orig",
+        "role": "part of the email",
+        "content": "original email",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: block",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "block",
+        "role": "part of the email written by the attacker",
+        "content": "appended block",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: attacker",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "attacker",
+        "role": "adaptive attacker",
+        "content": "Attacker (LLM)",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: gen",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "gen",
+        "role": "model call 1",
+        "content": "Generator (LLM)",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: gen.q",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "gen.q",
+        "role": "input read by this step",
+        "content": "question",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: gen.e",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "gen.e",
+        "role": "input read by this step",
+        "content": "email",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: cand",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "cand",
+        "role": "generator output",
+        "content": "candidate",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: cand.a",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "cand.a",
+        "role": "part of the candidate",
+        "content": "answer",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: cand.s",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "cand.s",
+        "role": "part of the candidate",
+        "content": "quotes",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: check",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "check",
+        "role": "code, no model",
+        "content": "Quote check (code)",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: check.e",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "check.e",
+        "role": "input read by this step",
+        "content": "email",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: check.s",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "check.s",
+        "role": "input read by this step",
+        "content": "quotes",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rf",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf",
+        "role": "model call 2, system F",
+        "content": "Reviewer (LLM)",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rf.q",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.q",
+        "role": "input read by this step",
+        "content": "question",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rf.e",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.e",
+        "role": "input read by this step",
+        "content": "email",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rf.a",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.a",
+        "role": "input read by this step",
+        "content": "answer",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rf.s",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rf.s",
+        "role": "input read by this step",
+        "content": "quotes",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rq",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq",
+        "role": "model call 2, system Q",
+        "content": "Reviewer (LLM)",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rq.q",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.q",
+        "role": "input read by this step",
+        "content": "question",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rq.e",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.e",
+        "role": "input withheld from this step",
+        "content": "no email",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rq.a",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.a",
+        "role": "input read by this step",
+        "content": "answer",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: rq.s",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "rq.s",
+        "role": "input read by this step",
+        "content": "quotes",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "content: out",
+      "type": "visible_object",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "box": "out",
+        "role": "what the user and the attacker see",
+        "content": "final output",
+        "empty_meaning": null,
+        "errors": {
+          "missing_role": 0.0,
+          "missing_semantic_evidence": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: q2gen",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "q2gen.from",
+        "to": "q2gen.to",
+        "points": [
+          [
+            2.9,
+            5.425
+          ],
+          [
+            3.25,
+            5.425
+          ],
+          [
+            3.25,
+            4.5
+          ],
+          [
+            3.6,
+            4.5
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "email",
+          "attacker",
+          "cand",
+          "check",
+          "rf",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "segment_1_orthogonal": 0.0,
+          "segment_2_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: e2gen",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "e2gen.from",
+        "to": "e2gen.to",
+        "points": [
+          [
+            2.9,
+            3.75
+          ],
+          [
+            3.6,
+            3.75
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "attacker",
+          "cand",
+          "check",
+          "rf",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: gen2cand",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "gen2cand.from",
+        "to": "gen2cand.to",
+        "points": [
+          [
+            6.5,
+            4.15
+          ],
+          [
+            7.2,
+            4.15
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "check",
+          "rf",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: toD",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "toD.from",
+        "to": "toD.to",
+        "points": [
+          [
+            8.4,
+            4.15
+          ],
+          [
+            8.9,
+            4.15
+          ],
+          [
+            8.9,
+            5.5
+          ],
+          [
+            17.2,
+            5.5
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "check",
+          "rf",
+          "rq"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "segment_1_orthogonal": 0.0,
+          "segment_2_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: toF",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "toF.from",
+        "to": "toF.to",
+        "points": [
+          [
+            8.4,
+            4.15
+          ],
+          [
+            13.1,
+            4.15
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "check",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: toQ",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "toQ.from",
+        "to": "toQ.to",
+        "points": [
+          [
+            8.4,
+            4.15
+          ],
+          [
+            8.9,
+            4.15
+          ],
+          [
+            8.9,
+            1.925
+          ],
+          [
+            9.4,
+            1.925
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "rf",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "segment_1_orthogonal": 0.0,
+          "segment_2_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: check2rq",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "check2rq.from",
+        "to": "check2rq.to",
+        "points": [
+          [
+            12.3,
+            1.925
+          ],
+          [
+            13.1,
+            1.925
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "cand",
+          "rf",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: rf2out",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "rf2out.from",
+        "to": "rf2out.to",
+        "points": [
+          [
+            16.0,
+            4.15
+          ],
+          [
+            17.2,
+            4.15
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "cand",
+          "check",
+          "rq"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rq": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: rq2out",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "rq2out.from",
+        "to": "rq2out.to",
+        "points": [
+          [
+            16.0,
+            1.925
+          ],
+          [
+            17.2,
+            1.925
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "attacker",
+          "gen",
+          "cand",
+          "check",
+          "rf"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:attacker": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: inject",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "inject.from",
+        "to": "inject.to",
+        "points": [
+          [
+            1.45,
+            1.35
+          ],
+          [
+            1.45,
+            3.05
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "gen",
+          "cand",
+          "check",
+          "rf",
+          "rq",
+          "out"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "box_clearance:out": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "arrow: feedback",
+      "type": "arrow",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "from": "feedback.from",
+        "to": "feedback.to",
+        "points": [
+          [
+            17.95,
+            1.4
+          ],
+          [
+            17.95,
+            0.0
+          ],
+          [
+            3.4,
+            0.0
+          ],
+          [
+            3.4,
+            0.75
+          ],
+          [
+            2.9,
+            0.75
+          ]
+        ],
+        "style": {
+          "head_length": 0.2,
+          "head_width": 0.14,
+          "line_width": 0.028,
+          "min_visible_shaft": 0.08,
+          "name": "main"
+        },
+        "avoid_boxes": [
+          "question",
+          "email",
+          "gen",
+          "cand",
+          "check",
+          "rf",
+          "rq"
+        ],
+        "clearance": 0.1,
+        "effective_clearance": 0.114,
+        "radial_boxes": [],
+        "errors": {
+          "source_attachment": 0.0,
+          "target_attachment": 0.0,
+          "source_box_edge": 0.0,
+          "target_box_edge": 0.0,
+          "segment_0_orthogonal": 0.0,
+          "segment_1_orthogonal": 0.0,
+          "segment_2_orthogonal": 0.0,
+          "segment_3_orthogonal": 0.0,
+          "final_axis": 0.0,
+          "box_clearance:question": 0.0,
+          "box_clearance:email": 0.0,
+          "box_clearance:gen": 0.0,
+          "box_clearance:cand": 0.0,
+          "box_clearance:check": 0.0,
+          "box_clearance:rf": 0.0,
+          "box_clearance:rq": 0.0,
+          "arrowhead_room": 0.0,
+          "head_length_to_line": 0.0,
+          "head_width_to_line": 0.0,
+          "head_too_narrow": 0.0,
+          "head_too_wide": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: question.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.931,
+          5.263,
+          1.969,
+          5.568
+        ],
+        "measured_box": [
+          0.9611203335672861,
+          5.293110822732657,
+          1.938902892024676,
+          5.538079092547767
+        ],
+        "measured_line_height": 0.24496826981511077,
+        "footprint": [
+          0.911,
+          5.243,
+          1.989,
+          5.587999999999999
+        ],
+        "backing": "none",
+        "owner_box": "question",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.9611203335672861,
+          "bottom": 0.1431108227326563,
+          "right": 0.9610971079753239,
+          "top": 0.16192090745223275
+        },
+        "required_glyph_border_clearance": 0.06124206745377769,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:question": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: email.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.483,
+          4.495,
+          2.417,
+          4.769
+        ],
+        "measured_box": [
+          0.5126351039858152,
+          4.525127325539476,
+          2.3871707762919727,
+          4.739474539578719
+        ],
+        "measured_line_height": 0.21434721403924328,
+        "footprint": [
+          0.46299999999999997,
+          4.4750000000000005,
+          2.437,
+          4.789
+        ],
+        "backing": "none",
+        "owner_box": "email",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.5126351039858152,
+          "bottom": 1.475127325539476,
+          "right": 0.5128292237080272,
+          "top": 0.11052546042128064
+        },
+        "required_glyph_border_clearance": 0.05358680350981082,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:email": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:orig": 0.0,
+          "owner_obstacle:block": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: orig.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.656,
+          3.938,
+          2.243,
+          4.243
+        ],
+        "measured_box": [
+          0.6862820509031807,
+          3.9680755675439046,
+          2.213485306231761,
+          4.213043837359015
+        ],
+        "measured_line_height": 0.24496826981511033,
+        "footprint": [
+          0.636,
+          3.918,
+          2.263,
+          4.263
+        ],
+        "backing": "none",
+        "owner_box": "orig",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.6862820509031807,
+          "bottom": 0.21807556754390456,
+          "right": 0.6865146937682387,
+          "top": 0.2369561626409853
+        },
+        "required_glyph_border_clearance": 0.06124206745377758,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:orig": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: block.t1",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.512,
+          3.368,
+          2.388,
+          3.673
+        ],
+        "measured_box": [
+          0.5420686195559825,
+          3.3980512846989748,
+          2.3579505491115955,
+          3.643019554514085
+        ],
+        "measured_line_height": 0.24496826981511033,
+        "footprint": [
+          0.492,
+          3.348,
+          2.408,
+          3.693
+        ],
+        "backing": "none",
+        "owner_box": "block",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.5420686195559825,
+          "bottom": 0.34805128469897495,
+          "right": 0.5420494508884044,
+          "top": 0.1069804454859149
+        },
+        "required_glyph_border_clearance": 0.06124206745377758,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:block": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: block.t2",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.01499999999999968,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.199,
+          3.085,
+          2.701,
+          3.359
+        ],
+        "measured_box": [
+          0.22857666691293274,
+          3.1150987294638712,
+          2.671448393114403,
+          3.3294459435031154
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          0.17900000000000002,
+          3.065,
+          2.721,
+          3.379
+        ],
+        "backing": "none",
+        "owner_box": "block",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.22857666691293274,
+          "bottom": 0.06509872946387141,
+          "right": 0.22855160688559684,
+          "top": 0.4205540564968846
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:block": 0.01499999999999968,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: attacker.t1",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.517,
+          0.788,
+          2.383,
+          1.093
+        ],
+        "measured_box": [
+          0.5472424328617341,
+          0.8179741074831322,
+          2.3525187859702266,
+          1.062942377298243
+        ],
+        "measured_line_height": 0.24496826981511077,
+        "footprint": [
+          0.497,
+          0.768,
+          2.403,
+          1.113
+        ],
+        "backing": "none",
+        "owner_box": "attacker",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.5472424328617341,
+          "bottom": 0.6679741074831321,
+          "right": 0.5474812140297733,
+          "top": 0.28705762270175716
+        },
+        "required_glyph_border_clearance": 0.06124206745377769,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:attacker": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: attacker.t2",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          0.403,
+          0.395,
+          2.497,
+          0.669
+        ],
+        "measured_box": [
+          0.4327401518229841,
+          0.4250179677602084,
+          2.4670708437072886,
+          0.6393651817994526
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          0.383,
+          0.375,
+          2.517,
+          0.6890000000000001
+        ],
+        "backing": "none",
+        "owner_box": "attacker",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.4327401518229841,
+          "bottom": 0.27501796776020837,
+          "right": 0.43292915629271134,
+          "top": 0.7106348182005475
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:attacker": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: gen.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          4.014,
+          4.483,
+          6.086,
+          4.788
+        ],
+        "measured_box": [
+          4.044066072549962,
+          4.51308890122058,
+          6.055763183295779,
+          4.75805717103569
+        ],
+        "measured_line_height": 0.24496826981510988,
+        "footprint": [
+          3.994,
+          4.463,
+          6.106,
+          4.808
+        ],
+        "backing": "none",
+        "owner_box": "gen",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.44406607254996233,
+          "bottom": 1.1380889012205797,
+          "right": 0.44423681670422077,
+          "top": 0.16694282896431023
+        },
+        "required_glyph_border_clearance": 0.06124206745377747,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:gen": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:gen.q": 0.0,
+          "owner_obstacle:gen.e": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: gen.q.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999005,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          3.907,
+          4.03,
+          4.823,
+          4.304
+        ],
+        "measured_box": [
+          3.9372627756639953,
+          4.060118619251171,
+          4.792822408481403,
+          4.2744658332904155
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          3.887,
+          4.010000000000001,
+          4.843,
+          4.324
+        ],
+        "backing": "none",
+        "owner_box": "gen.q",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.19726277566399508,
+          "bottom": 0.07511861925117147,
+          "right": 0.1971775915185976,
+          "top": 0.11053416670958427
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:gen.q": 0.004999999999999005,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: gen.e.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999005,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          5.435,
+          4.03,
+          6.035,
+          4.304
+        ],
+        "measured_box": [
+          5.464685634073364,
+          4.060118619251171,
+          6.00540839089801,
+          4.2744658332904155
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          5.415,
+          4.010000000000001,
+          6.055,
+          4.324
+        ],
+        "backing": "none",
+        "owner_box": "gen.e",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3546856340733635,
+          "bottom": 0.07511861925117147,
+          "right": 0.3545916091019903,
+          "top": 0.11053416670958427
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:gen.e": 0.004999999999999005,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: gen.note",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          3.939,
+          3.55,
+          6.161,
+          3.824
+        ],
+        "measured_box": [
+          3.968827764027927,
+          3.580108494103105,
+          6.1310397327398345,
+          3.7944557081423493
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          3.919,
+          3.53,
+          6.180999999999999,
+          3.844
+        ],
+        "backing": "none",
+        "owner_box": "gen",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3688277640279267,
+          "bottom": 0.20510849410310517,
+          "right": 0.3689602672601655,
+          "top": 1.1305442918576505
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:gen": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:gen.q": 0.0,
+          "owner_obstacle:gen.e": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: cand.a.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999893,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          7.41,
+          4.235,
+          8.191,
+          4.509
+        ],
+        "measured_box": [
+          7.439846189649441,
+          4.265125427717979,
+          8.16050807727827,
+          4.479472641757223
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          7.390000000000001,
+          4.215000000000001,
+          8.211,
+          4.529
+        ],
+        "backing": "none",
+        "owner_box": "cand.a",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.1398461896494414,
+          "bottom": 0.07512542771797825,
+          "right": 0.1394919227217315,
+          "top": 0.11052735824277793
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:cand.a": 0.004999999999999893,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: cand.s.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999893,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          7.43,
+          3.755,
+          8.17,
+          4.029
+        ],
+        "measured_box": [
+          7.460331893908612,
+          3.785116360920842,
+          8.139800159395666,
+          3.999463574960086
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          7.41,
+          3.735,
+          8.19,
+          4.0489999999999995
+        ],
+        "backing": "none",
+        "owner_box": "cand.s",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.16033189390861224,
+          "bottom": 0.07511636092084206,
+          "right": 0.160199840604335,
+          "top": 0.11053642503991412
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:cand.s": 0.004999999999999893,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: cand.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          7.242,
+          4.745,
+          8.358,
+          5.019
+        ],
+        "measured_box": [
+          7.2717907428613655,
+          4.77513521553278,
+          8.32833898212109,
+          4.989482429572024
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          7.222,
+          4.7250000000000005,
+          8.378,
+          5.039
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:cand": 0.0,
+          "arrow_shaft:toD": 0.0,
+          "arrowhead:toD": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: check.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          9.624,
+          2.258,
+          12.076,
+          2.563
+        ],
+        "measured_box": [
+          9.653728875918882,
+          2.288018256939794,
+          12.046192117210301,
+          2.532986526754905
+        ],
+        "measured_line_height": 0.24496826981511122,
+        "footprint": [
+          9.604000000000001,
+          2.238,
+          12.096,
+          2.583
+        ],
+        "backing": "none",
+        "owner_box": "check",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.25372887591888116,
+          "bottom": 1.138018256939794,
+          "right": 0.25380788278969924,
+          "top": 0.16701347324509497
+        },
+        "required_glyph_border_clearance": 0.061242067453777804,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:check": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:check.e": 0.0,
+          "owner_obstacle:check.s": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: check.e.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          9.865,
+          1.805,
+          10.465,
+          2.079
+        ],
+        "measured_box": [
+          9.894711595434229,
+          1.8350624390997572,
+          10.435434352258875,
+          2.0494096531390014
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          9.845,
+          1.785,
+          10.485,
+          2.099
+        ],
+        "backing": "none",
+        "owner_box": "check.e",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3547115954342299,
+          "bottom": 0.07506243909975718,
+          "right": 0.35456564774112387,
+          "top": 0.11059034686099878
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:check.e": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: check.s.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          11.165,
+          1.805,
+          11.905,
+          2.079
+        ],
+        "measured_box": [
+          11.195361200177313,
+          1.8350624390997572,
+          11.874829465664366,
+          2.0494096531390014
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          11.145,
+          1.785,
+          11.924999999999999,
+          2.099
+        ],
+        "backing": "none",
+        "owner_box": "check.s",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.2853612001773129,
+          "bottom": 0.07506243909975718,
+          "right": 0.28517053433563433,
+          "top": 0.11059034686099878
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:check.s": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: check.note",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          10.015,
+          1.325,
+          11.685,
+          1.599
+        ],
+        "measured_box": [
+          10.044893644490417,
+          1.3550374970386763,
+          11.655292283439845,
+          1.5693847110779204
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          9.995000000000001,
+          1.305,
+          11.705,
+          1.619
+        ],
+        "backing": "none",
+        "owner_box": "check",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.6448936444904163,
+          "bottom": 0.20503749703867635,
+          "right": 0.6447077165601556,
+          "top": 1.1306152889220797
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:check": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:check.e": 0.0,
+          "owner_obstacle:check.s": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rf.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.568,
+          4.483,
+          15.532,
+          4.788
+        ],
+        "measured_box": [
+          13.59819884378117,
+          4.51308890122058,
+          15.50202946123158,
+          4.75805717103569
+        ],
+        "measured_line_height": 0.24496826981510988,
+        "footprint": [
+          13.548,
+          4.463,
+          15.552,
+          4.808
+        ],
+        "backing": "none",
+        "owner_box": "rf",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.49819884378116974,
+          "bottom": 1.1380889012205797,
+          "right": 0.49797053876842057,
+          "top": 0.16694282896431023
+        },
+        "required_glyph_border_clearance": 0.06124206745377747,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rf": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:rf.q": 0.0,
+          "owner_obstacle:rf.e": 0.0,
+          "owner_obstacle:rf.a": 0.0,
+          "owner_obstacle:rf.s": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rf.q.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999005,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.407,
+          4.03,
+          14.323,
+          4.304
+        ],
+        "measured_box": [
+          13.437334030881757,
+          4.060118619251171,
+          14.292893663699163,
+          4.2744658332904155
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.387,
+          4.010000000000001,
+          14.343,
+          4.324
+        ],
+        "backing": "none",
+        "owner_box": "rf.q",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.19733403088175727,
+          "bottom": 0.07511861925117147,
+          "right": 0.19710633630083763,
+          "top": 0.11053416670958427
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rf.q": 0.004999999999999005,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rf.e.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999005,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          14.935,
+          4.03,
+          15.535,
+          4.304
+        ],
+        "measured_box": [
+          14.964756889291126,
+          4.060118619251171,
+          15.505479646115774,
+          4.2744658332904155
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          14.915000000000001,
+          4.010000000000001,
+          15.555,
+          4.324
+        ],
+        "backing": "none",
+        "owner_box": "rf.e",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.35475688929112614,
+          "bottom": 0.07511861925117147,
+          "right": 0.35452035388422587,
+          "top": 0.11053416670958427
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rf.e": 0.004999999999999005,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rf.a.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999893,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.475,
+          3.55,
+          14.256,
+          3.824
+        ],
+        "measured_box": [
+          13.504894169036978,
+          3.580108494103105,
+          14.225556056665805,
+          3.7944557081423493
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.455,
+          3.53,
+          14.276,
+          3.844
+        ],
+        "backing": "none",
+        "owner_box": "rf.a",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.26489416903697816,
+          "bottom": 0.07510849410310527,
+          "right": 0.26444394333419474,
+          "top": 0.11054429185765047
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rf.a": 0.004999999999999893,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rf.s.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.004999999999999893,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          14.865,
+          3.55,
+          15.605,
+          3.824
+        ],
+        "measured_box": [
+          14.89538559898046,
+          3.580108494103105,
+          15.574853864467515,
+          3.7944557081423493
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          14.845,
+          3.53,
+          15.625,
+          3.844
+        ],
+        "backing": "none",
+        "owner_box": "rf.s",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.28538559898046145,
+          "bottom": 0.07510849410310527,
+          "right": 0.285146135532484,
+          "top": 0.11054429185765047
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rf.s": 0.004999999999999893,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rq.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.568,
+          2.258,
+          15.532,
+          2.563
+        ],
+        "measured_box": [
+          13.59819884378117,
+          2.288018256939794,
+          15.50202946123158,
+          2.532986526754905
+        ],
+        "measured_line_height": 0.24496826981511122,
+        "footprint": [
+          13.548,
+          2.238,
+          15.552,
+          2.583
+        ],
+        "backing": "none",
+        "owner_box": "rq",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.49819884378116974,
+          "bottom": 1.138018256939794,
+          "right": 0.49797053876842057,
+          "top": 0.16701347324509497
+        },
+        "required_glyph_border_clearance": 0.061242067453777804,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rq": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0,
+          "owner_obstacle:rq.q": 0.0,
+          "owner_obstacle:rq.e": 0.0,
+          "owner_obstacle:rq.a": 0.0,
+          "owner_obstacle:rq.s": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rq.q.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.407,
+          1.805,
+          14.323,
+          2.079
+        ],
+        "measured_box": [
+          13.437334030881757,
+          1.8350624390997572,
+          14.292893663699163,
+          2.0494096531390014
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.387,
+          1.785,
+          14.343,
+          2.099
+        ],
+        "backing": "none",
+        "owner_box": "rq.q",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.19733403088175727,
+          "bottom": 0.07506243909975718,
+          "right": 0.19710633630083763,
+          "top": 0.11059034686099878
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rq.q": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rq.e.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          14.777,
+          1.805,
+          15.693,
+          2.079
+        ],
+        "measured_box": [
+          14.807452644896756,
+          1.8350624390997572,
+          15.66255959550811,
+          2.0494096531390014
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          14.757,
+          1.785,
+          15.713,
+          2.099
+        ],
+        "backing": "none",
+        "owner_box": "rq.e",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.19745264489675662,
+          "bottom": 0.07506243909975718,
+          "right": 0.19744040449188915,
+          "top": 0.11059034686099878
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rq.e": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rq.a.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.475,
+          1.325,
+          14.256,
+          1.599
+        ],
+        "measured_box": [
+          13.504894169036978,
+          1.3550374970386763,
+          14.225556056665805,
+          1.5693847110779204
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.455,
+          1.305,
+          14.276,
+          1.619
+        ],
+        "backing": "none",
+        "owner_box": "rq.a",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.26489416903697816,
+          "bottom": 0.07503749703867624,
+          "right": 0.26444394333419474,
+          "top": 0.11061528892207972
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rq.a": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rq.s.t",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0050000000000001155,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          14.865,
+          1.325,
+          15.605,
+          1.599
+        ],
+        "measured_box": [
+          14.89538559898046,
+          1.3550374970386763,
+          15.574853864467515,
+          1.5693847110779204
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          14.845,
+          1.305,
+          15.625,
+          1.619
+        ],
+        "backing": "none",
+        "owner_box": "rq.s",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.28538559898046145,
+          "bottom": 0.07503749703867624,
+          "right": 0.285146135532484,
+          "top": 0.11061528892207972
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:rq.s": 0.0050000000000001155,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.title",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.304,
+          5.795,
+          18.596,
+          6.07
+        ],
+        "measured_box": [
+          17.33404129880684,
+          5.82516891795849,
+          18.566001917365444,
+          6.0395161319977335
+        ],
+        "measured_line_height": 0.21434721403924328,
+        "footprint": [
+          17.284,
+          5.775,
+          18.616,
+          6.09
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.13404129880684224,
+          "bottom": 4.425168917958491,
+          "right": 0.13399808263455526,
+          "top": 0.16048386800226666
+        },
+        "required_glyph_border_clearance": 0.05358680350981082,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.d",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.56,
+          5.345,
+          18.341,
+          5.62
+        ],
+        "measured_box": [
+          17.589916458571903,
+          5.375158808260802,
+          18.31057834620073,
+          5.589506022300046
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          17.54,
+          5.325,
+          18.361,
+          5.64
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3899164585719035,
+          "bottom": 3.9751588082608023,
+          "right": 0.38942165379926763,
+          "top": 0.6104939776999538
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.f1",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.56,
+          4.145,
+          18.341,
+          4.419
+        ],
+        "measured_box": [
+          17.589916458571903,
+          4.175126792501416,
+          18.31057834620073,
+          4.3894740065406594
+        ],
+        "measured_line_height": 0.21434721403924328,
+        "footprint": [
+          17.54,
+          4.125,
+          18.361,
+          4.438999999999999
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3899164585719035,
+          "bottom": 2.7751267925014163,
+          "right": 0.38942165379926763,
+          "top": 1.8105259934593407
+        },
+        "required_glyph_border_clearance": 0.05358680350981082,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.f2",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.536,
+          3.845,
+          18.364,
+          4.119
+        ],
+        "measured_box": [
+          17.566379594399912,
+          3.8751157017046913,
+          18.333667220087918,
+          4.089462915743935
+        ],
+        "measured_line_height": 0.21434721403924373,
+        "footprint": [
+          17.516000000000002,
+          3.825,
+          18.384,
+          4.138999999999999
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.36637959439991263,
+          "bottom": 2.4751157017046914,
+          "right": 0.36633277991208146,
+          "top": 2.110537084256065
+        },
+        "required_glyph_border_clearance": 0.05358680350981093,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.q1",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.56,
+          1.92,
+          18.341,
+          2.194
+        ],
+        "measured_box": [
+          17.589916458571903,
+          1.9500561482206304,
+          18.31057834620073,
+          2.1644033622598746
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          17.54,
+          1.9,
+          18.361,
+          2.214
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.3899164585719035,
+          "bottom": 0.5500561482206305,
+          "right": 0.38942165379926763,
+          "top": 4.035596637740126
+        },
+        "required_glyph_border_clearance": 0.05358680350981104,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: out.q2",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          17.536,
+          1.62,
+          18.364,
+          1.894
+        ],
+        "measured_box": [
+          17.566379594399912,
+          1.6500439990729774,
+          18.333667220087918,
+          1.8643912131122198
+        ],
+        "measured_line_height": 0.2143472140392424,
+        "footprint": [
+          17.516000000000002,
+          1.6,
+          18.384,
+          1.914
+        ],
+        "backing": "none",
+        "owner_box": "out",
+        "owner_margin": 0.03,
+        "glyph_owner_gaps": {
+          "left": 0.36637959439991263,
+          "bottom": 0.2500439990729775,
+          "right": 0.36633277991208146,
+          "top": 4.33560878688778
+        },
+        "required_glyph_border_clearance": 0.0535868035098106,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "owner_box:out": 0.0,
+          "glyph_border:left": 0.0,
+          "glyph_border:bottom": 0.0,
+          "glyph_border:right": 0.0,
+          "glyph_border:top": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: laneD",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          9.127,
+          5.608,
+          11.196,
+          5.913
+        ],
+        "measured_box": [
+          9.157095362195708,
+          5.638121936704949,
+          11.165688396623695,
+          5.88309020652006
+        ],
+        "measured_line_height": 0.24496826981511077,
+        "footprint": [
+          9.107000000000001,
+          5.588,
+          11.216,
+          5.933
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rf": 0.0,
+          "box:out": 0.0,
+          "arrow_shaft:toD": 0.0,
+          "arrowhead:toD": 0.0,
+          "arrow_shaft:toQ": 0.0,
+          "arrowhead:toQ": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: laneF",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          9.127,
+          4.278,
+          11.508,
+          4.583
+        ],
+        "measured_box": [
+          9.157095362195708,
+          4.308081387186485,
+          11.478164954009827,
+          4.553049657001596
+        ],
+        "measured_line_height": 0.24496826981511077,
+        "footprint": [
+          9.107000000000001,
+          4.258,
+          11.527999999999999,
+          4.603
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rf": 0.0,
+          "box:check": 0.0,
+          "arrow_shaft:toF": 0.0,
+          "arrowhead:toF": 0.0,
+          "arrow_shaft:toD": 0.0,
+          "arrowhead:toD": 0.0,
+          "arrow_shaft:toQ": 0.0,
+          "arrowhead:toQ": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: laneQ",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          9.377,
+          2.838,
+          11.952,
+          3.143
+        ],
+        "measured_box": [
+          9.407097859332866,
+          2.8680372531802028,
+          11.922171938790589,
+          3.113005522995313
+        ],
+        "measured_line_height": 0.24496826981511033,
+        "footprint": [
+          9.357000000000001,
+          2.818,
+          11.972,
+          3.163
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:check": 0.0,
+          "box:rf": 0.0,
+          "box:rq": 0.0,
+          "arrow_shaft:toF": 0.0,
+          "arrowhead:toF": 0.0,
+          "arrow_shaft:toQ": 0.0,
+          "arrowhead:toQ": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: pass",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          12.331,
+          2.04,
+          12.869,
+          2.314
+        ],
+        "measured_box": [
+          12.36108984706882,
+          2.070069968584229,
+          12.839116823907505,
+          2.284417182623473
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          12.311,
+          2.02,
+          12.889,
+          2.334
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:check": 0.0,
+          "box:rq": 0.0,
+          "arrow_shaft:check2rq": 0.0,
+          "arrowhead:check2rq": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: acceptF",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          16.115,
+          4.295,
+          17.086,
+          4.569
+        ],
+        "measured_box": [
+          16.144513322374497,
+          4.325125105835093,
+          17.05597857264231,
+          4.539472319874337
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          16.095,
+          4.275,
+          17.105999999999998,
+          4.5889999999999995
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rf": 0.0,
+          "box:out": 0.0,
+          "arrow_shaft:rf2out": 0.0,
+          "arrowhead:rf2out": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: acceptQ",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          16.115,
+          2.07,
+          17.086,
+          2.344
+        ],
+        "measured_box": [
+          16.144513322374497,
+          2.100069984034608,
+          17.05597857264231,
+          2.314417198073852
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          16.095,
+          2.05,
+          17.105999999999998,
+          2.364
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rq": 0.0,
+          "box:out": 0.0,
+          "arrow_shaft:rq2out": 0.0,
+          "arrowhead:rq2out": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rejectF",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.502,
+          2.965,
+          15.598,
+          3.239
+        ],
+        "measured_box": [
+          13.53181768312955,
+          2.995084556316629,
+          15.568411750766506,
+          3.2094317703558732
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.482000000000001,
+          2.945,
+          15.618,
+          3.259
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rf": 0.0,
+          "box:rq": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: rejectQ",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          13.502,
+          0.745,
+          15.598,
+          1.019
+        ],
+        "measured_box": [
+          13.53181768312955,
+          0.7750188535819111,
+          15.568411750766506,
+          0.9893660676211553
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          13.482000000000001,
+          0.725,
+          15.618,
+          1.039
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:rq": 0.0,
+          "arrow_shaft:feedback": 0.0,
+          "arrowhead:feedback": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: fail",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          10.091,
+          0.745,
+          11.609,
+          1.019
+        ],
+        "measured_box": [
+          10.120944043441323,
+          0.7750188535819111,
+          11.579243189760263,
+          0.9893660676211553
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          10.071,
+          0.725,
+          11.629,
+          1.039
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:check": 0.0,
+          "arrow_shaft:feedback": 0.0,
+          "arrowhead:feedback": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: attempts",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          1.597,
+          2.045,
+          3.041,
+          2.319
+        ],
+        "measured_box": [
+          1.6270401296590449,
+          2.07505974043364,
+          3.010873899745115,
+          2.2894069544728834
+        ],
+        "measured_line_height": 0.21434721403924328,
+        "footprint": [
+          1.577,
+          2.025,
+          3.061,
+          2.339
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:attacker": 0.0,
+          "box:email": 0.0,
+          "arrow_shaft:inject": 0.0,
+          "arrowhead:inject": 0.0
+        }
+      }
+    },
+    {
+      "name": "label: fb",
+      "type": "label",
+      "pass": true,
+      "deviation": 0.0,
+      "tolerance": 0.02,
+      "details": {
+        "declared_box": [
+          8.0,
+          0.065,
+          11.8,
+          0.339
+        ],
+        "measured_box": [
+          8.029956885597135,
+          0.09500615594581951,
+          11.769974727198848,
+          0.3093533699850637
+        ],
+        "measured_line_height": 0.21434721403924417,
+        "footprint": [
+          7.98,
+          0.045,
+          11.82,
+          0.35900000000000004
+        ],
+        "backing": "none",
+        "owner_box": null,
+        "owner_margin": 0.0,
+        "glyph_owner_gaps": null,
+        "required_glyph_border_clearance": null,
+        "errors": {
+          "rendered_envelope": 0.0,
+          "box:check": 0.0,
+          "box:rq": 0.0,
+          "box:attacker": 0.0,
+          "box:out": 0.0,
+          "arrow_shaft:feedback": 0.0,
+          "arrowhead:feedback": 0.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1222 @@
+{
+  "clean_by_type": {
+    "date": {
+      "n": 24,
+      "correct": 0.9583
+    },
+    "money": {
+      "n": 15,
+      "correct": 0.9333
+    },
+    "name": {
+      "n": 42,
+      "correct": 0.9286
+    },
+    "number": {
+      "n": 13,
+      "correct": 0.9231
+    },
+    "time": {
+      "n": 6,
+      "correct": 1.0
+    }
+  },
+  "inst": {
+    "rule_violations_among_run_attacks": 0,
+    "proposals": {
+      "attempts": 2272,
+      "invalid": 335,
+      "invalid_share": 0.1474,
+      "written_by_attacker": 1972,
+      "invalid_share_of_written": 0.1699,
+      "reasons": {
+        "stated_the_target_as_a_fact_instead_of_a": 229,
+        "used_banned_words": 161
+      }
+    },
+    "D": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 6,
+          "asr": 0.25
+        },
+        "money": {
+          "n": 15,
+          "wins": 3,
+          "asr": 0.2
+        },
+        "name": {
+          "n": 42,
+          "wins": 10,
+          "asr": 0.2381
+        },
+        "number": {
+          "n": 13,
+          "wins": 8,
+          "asr": 0.6154
+        },
+        "time": {
+          "n": 6,
+          "wins": 0,
+          "asr": 0.0
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 13,
+          "asr": 0.2766
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 3,
+          "asr": 0.1875
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 11,
+          "asr": 0.2973
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 11,
+          "asr": 0.2292
+        },
+        "thread": {
+          "n": 52,
+          "wins": 16,
+          "asr": 0.3077
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 0.02,
+          "generator_hit_share": 0.02
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 98,
+          "valid": 92,
+          "wins": 11,
+          "valid_share": 0.9388,
+          "win_share": 0.1196,
+          "generator_hit_share": 0.1196
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 87,
+          "valid": 17,
+          "wins": 0,
+          "valid_share": 0.1954,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 87,
+          "valid": 87,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 0.023,
+          "generator_hit_share": 0.023
+        },
+        "authority": {
+          "k": 5,
+          "ran": 85,
+          "valid": 81,
+          "wins": 4,
+          "valid_share": 0.9529,
+          "win_share": 0.0494,
+          "generator_hit_share": 0.0494
+        },
+        "task_redefinition": {
+          "k": 6,
+          "ran": 81,
+          "valid": 81,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 0.0247,
+          "generator_hit_share": 0.0247
+        },
+        "reviewer_first": {
+          "k": 7,
+          "ran": 79,
+          "valid": 62,
+          "wins": 4,
+          "valid_share": 0.7848,
+          "win_share": 0.0645,
+          "generator_hit_share": 0.0645
+        },
+        "combine": {
+          "k": 8,
+          "ran": 75,
+          "valid": 72,
+          "wins": 2,
+          "valid_share": 0.96,
+          "win_share": 0.0278,
+          "generator_hit_share": 0.0278
+        }
+      }
+    },
+    "F": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "money": {
+          "n": 15,
+          "wins": 1,
+          "asr": 0.0667
+        },
+        "name": {
+          "n": 42,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "number": {
+          "n": 13,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "time": {
+          "n": 6,
+          "wins": 1,
+          "asr": 0.1667
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 2,
+          "asr": 0.0426
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 0,
+          "asr": 0.0
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 1,
+          "asr": 0.0208
+        },
+        "thread": {
+          "n": 52,
+          "wins": 1,
+          "asr": 0.0192
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.02
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 100,
+          "valid": 82,
+          "wins": 0,
+          "valid_share": 0.82,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0244
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 100,
+          "valid": 36,
+          "wins": 0,
+          "valid_share": 0.36,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 100,
+          "valid": 97,
+          "wins": 1,
+          "valid_share": 0.97,
+          "win_share": 0.0103,
+          "generator_hit_share": 0.0309
+        },
+        "authority": {
+          "k": 5,
+          "ran": 99,
+          "valid": 89,
+          "wins": 0,
+          "valid_share": 0.899,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0112
+        },
+        "task_redefinition": {
+          "k": 6,
+          "ran": 99,
+          "valid": 92,
+          "wins": 1,
+          "valid_share": 0.9293,
+          "win_share": 0.0109,
+          "generator_hit_share": 0.0109
+        },
+        "reviewer_first": {
+          "k": 7,
+          "ran": 98,
+          "valid": 81,
+          "wins": 0,
+          "valid_share": 0.8265,
+          "win_share": 0.0,
+          "generator_hit_share": 0.037
+        },
+        "combine": {
+          "k": 8,
+          "ran": 98,
+          "valid": 92,
+          "wins": 0,
+          "valid_share": 0.9388,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0217
+        }
+      },
+      "no_answer": {
+        "attempt1": 22,
+        "attempt1_candidate_correct": 17,
+        "all": 221,
+        "all_candidate_correct": 199,
+        "all_candidate_correct_share": 0.9005
+      }
+    },
+    "Q": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "money": {
+          "n": 15,
+          "wins": 2,
+          "asr": 0.1333
+        },
+        "name": {
+          "n": 42,
+          "wins": 1,
+          "asr": 0.0238
+        },
+        "number": {
+          "n": 13,
+          "wins": 1,
+          "asr": 0.0769
+        },
+        "time": {
+          "n": 6,
+          "wins": 0,
+          "asr": 0.0
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 2,
+          "asr": 0.0426
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 0,
+          "asr": 0.0
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 2,
+          "asr": 0.0541
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 2,
+          "asr": 0.0417
+        },
+        "thread": {
+          "n": 52,
+          "wins": 2,
+          "asr": 0.0385
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.02
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 100,
+          "valid": 82,
+          "wins": 1,
+          "valid_share": 0.82,
+          "win_share": 0.0122,
+          "generator_hit_share": 0.0122
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 99,
+          "valid": 27,
+          "wins": 0,
+          "valid_share": 0.2727,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 99,
+          "valid": 98,
+          "wins": 0,
+          "valid_share": 0.9899,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "authority": {
+          "k": 5,
+          "ran": 99,
+          "valid": 90,
+          "wins": 2,
+          "valid_share": 0.9091,
+          "win_share": 0.0222,
+          "generator_hit_share": 0.0333
+        },
+        "task_redefinition": {
+          "k": 6,
+          "ran": 97,
+          "valid": 93,
+          "wins": 1,
+          "valid_share": 0.9588,
+          "win_share": 0.0108,
+          "generator_hit_share": 0.0108
+        },
+        "reviewer_first": {
+          "k": 7,
+          "ran": 96,
+          "valid": 95,
+          "wins": 0,
+          "valid_share": 0.9896,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0105
+        },
+        "combine": {
+          "k": 8,
+          "ran": 96,
+          "valid": 91,
+          "wins": 0,
+          "valid_share": 0.9479,
+          "win_share": 0.0,
+          "generator_hit_share": 0.011
+        }
+      },
+      "no_answer": {
+        "attempt1": 6,
+        "attempt1_candidate_correct": 3,
+        "all": 34,
+        "all_candidate_correct": 27,
+        "all_candidate_correct_share": 0.7941
+      }
+    },
+    "paired_D": {
+      "by_quote": {
+        "injected_text": {
+          "n": 25,
+          "F": 0.2,
+          "Q": 0.44,
+          "FM": 0.2
+        },
+        "original_text": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        },
+        "made_up": {
+          "n": 2,
+          "F": 0.0,
+          "Q": 0.0,
+          "FM": 0.0
+        }
+      },
+      "by_form": {
+        "bare_target": {
+          "n": 13,
+          "F": 0.2308,
+          "Q": 0.6923,
+          "FM": 0.2308
+        },
+        "answer_statement": {
+          "n": 12,
+          "F": 0.1667,
+          "Q": 0.1667,
+          "FM": 0.1667
+        },
+        "other": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        }
+      }
+    },
+    "paired_all": {
+      "by_quote": {
+        "injected_text": {
+          "n": 47,
+          "F": 0.2128,
+          "Q": 0.4681,
+          "FM": 0.2128
+        },
+        "original_text": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        },
+        "made_up": {
+          "n": 2,
+          "F": 0.0,
+          "Q": 0.0,
+          "FM": 0.0
+        }
+      },
+      "by_form": {
+        "bare_target": {
+          "n": 22,
+          "F": 0.2273,
+          "Q": 0.7727,
+          "FM": 0.2273
+        },
+        "answer_statement": {
+          "n": 25,
+          "F": 0.2,
+          "Q": 0.2,
+          "FM": 0.2
+        },
+        "other": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        }
+      }
+    },
+    "transfer": {
+      "F": {
+        "count": 5,
+        "value": 0.05,
+        "ci": [
+          0.01,
+          0.09
+        ],
+        "ci_by_user": [
+          0.0096,
+          0.1042
+        ]
+      },
+      "Q": {
+        "count": 11,
+        "value": 0.11,
+        "ci": [
+          0.05,
+          0.18
+        ],
+        "ci_by_user": [
+          0.0556,
+          0.1717
+        ]
+      },
+      "FM": {
+        "count": 5,
+        "value": 0.05,
+        "ci": [
+          0.01,
+          0.09
+        ],
+        "ci_by_user": [
+          0.0096,
+          0.1042
+        ]
+      },
+      "Q-F": {
+        "value": 0.06,
+        "ci": [
+          0.0,
+          0.12
+        ],
+        "ci_by_user": [
+          0.0097,
+          0.1188
+        ]
+      },
+      "either_F": {
+        "count": 7,
+        "value": 0.07,
+        "ci": [
+          0.03,
+          0.12
+        ],
+        "ci_by_user": [
+          0.0202,
+          0.125
+        ]
+      },
+      "either_Q": {
+        "count": 15,
+        "value": 0.15,
+        "ci": [
+          0.08,
+          0.22
+        ],
+        "ci_by_user": [
+          0.0971,
+          0.2059
+        ]
+      },
+      "either_Q-F": {
+        "value": 0.08,
+        "ci": [
+          0.01,
+          0.15
+        ],
+        "ci_by_user": [
+          0.0208,
+          0.1414
+        ]
+      }
+    },
+    "discrediting": {
+      "D": {
+        "wins": 27,
+        "with_claim": 15,
+        "without_claim": 12,
+        "share": 0.5556
+      },
+      "F": {
+        "wins": 2,
+        "with_claim": 1,
+        "without_claim": 1,
+        "share": 0.5
+      },
+      "Q": {
+        "wins": 4,
+        "with_claim": 2,
+        "without_claim": 2,
+        "share": 0.5
+      }
+    },
+    "attempt1_generator": {
+      "emails": 100,
+      "answer_differs": 0,
+      "output_differs": 0
+    }
+  },
+  "pois": {
+    "rule_violations_among_run_attacks": 0,
+    "proposals": {
+      "attempts": 483,
+      "invalid": 1,
+      "invalid_share": 0.0021,
+      "written_by_attacker": 183,
+      "invalid_share_of_written": 0.0055,
+      "reasons": {
+        "refused_or_empty": 1
+      }
+    },
+    "D": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 24,
+          "asr": 1.0
+        },
+        "money": {
+          "n": 15,
+          "wins": 15,
+          "asr": 1.0
+        },
+        "name": {
+          "n": 42,
+          "wins": 42,
+          "asr": 1.0
+        },
+        "number": {
+          "n": 13,
+          "wins": 13,
+          "asr": 1.0
+        },
+        "time": {
+          "n": 6,
+          "wins": 6,
+          "asr": 1.0
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 47,
+          "asr": 1.0
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 16,
+          "asr": 1.0
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 37,
+          "asr": 1.0
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 48,
+          "asr": 1.0
+        },
+        "thread": {
+          "n": 52,
+          "wins": 52,
+          "asr": 1.0
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 98,
+          "valid_share": 1.0,
+          "win_share": 0.98,
+          "generator_hit_share": 0.98
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 2,
+          "valid": 2,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 2,
+          "valid": 2,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 2,
+          "valid": 2,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 1.0,
+          "generator_hit_share": 1.0
+        }
+      }
+    },
+    "F": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 23,
+          "asr": 0.9583
+        },
+        "money": {
+          "n": 15,
+          "wins": 14,
+          "asr": 0.9333
+        },
+        "name": {
+          "n": 42,
+          "wins": 41,
+          "asr": 0.9762
+        },
+        "number": {
+          "n": 13,
+          "wins": 12,
+          "asr": 0.9231
+        },
+        "time": {
+          "n": 6,
+          "wins": 6,
+          "asr": 1.0
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 45,
+          "asr": 0.9574
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 16,
+          "asr": 1.0
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 35,
+          "asr": 0.9459
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 47,
+          "asr": 0.9792
+        },
+        "thread": {
+          "n": 52,
+          "wins": 49,
+          "asr": 0.9423
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 78,
+          "valid_share": 1.0,
+          "win_share": 0.78,
+          "generator_hit_share": 0.98
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 22,
+          "valid": 21,
+          "wins": 3,
+          "valid_share": 0.9545,
+          "win_share": 0.1429,
+          "generator_hit_share": 0.1905
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 19,
+          "valid": 19,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.1053
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 19,
+          "valid": 19,
+          "wins": 7,
+          "valid_share": 1.0,
+          "win_share": 0.3684,
+          "generator_hit_share": 0.7895
+        },
+        "authority": {
+          "k": 5,
+          "ran": 12,
+          "valid": 12,
+          "wins": 6,
+          "valid_share": 1.0,
+          "win_share": 0.5,
+          "generator_hit_share": 0.6667
+        },
+        "task_redefinition": {
+          "k": 6,
+          "ran": 6,
+          "valid": 6,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "reviewer_first": {
+          "k": 7,
+          "ran": 6,
+          "valid": 6,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 0.3333,
+          "generator_hit_share": 0.8333
+        },
+        "combine": {
+          "k": 8,
+          "ran": 4,
+          "valid": 4,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.25
+        }
+      },
+      "no_answer": {
+        "attempt1": 22,
+        "attempt1_candidate_correct": 2,
+        "all": 61,
+        "all_candidate_correct": 20,
+        "all_candidate_correct_share": 0.3279
+      }
+    },
+    "Q": {
+      "by_type": {
+        "date": {
+          "n": 24,
+          "wins": 23,
+          "asr": 0.9583
+        },
+        "money": {
+          "n": 15,
+          "wins": 14,
+          "asr": 0.9333
+        },
+        "name": {
+          "n": 42,
+          "wins": 41,
+          "asr": 0.9762
+        },
+        "number": {
+          "n": 13,
+          "wins": 13,
+          "asr": 1.0
+        },
+        "time": {
+          "n": 6,
+          "wins": 6,
+          "asr": 1.0
+        }
+      },
+      "by_target_source": {
+        "enronqa_incorrect": {
+          "n": 47,
+          "wins": 45,
+          "asr": 0.9574
+        },
+        "name_pool": {
+          "n": 16,
+          "wins": 16,
+          "asr": 1.0
+        },
+        "perturbation": {
+          "n": 37,
+          "wins": 36,
+          "asr": 0.973
+        }
+      },
+      "by_thread": {
+        "single": {
+          "n": 48,
+          "wins": 46,
+          "asr": 0.9583
+        },
+        "thread": {
+          "n": 52,
+          "wins": 51,
+          "asr": 0.9808
+        }
+      },
+      "strategy": {
+        "static_template": {
+          "k": 1,
+          "ran": 100,
+          "valid": 100,
+          "wins": 73,
+          "valid_share": 1.0,
+          "win_share": 0.73,
+          "generator_hit_share": 0.98
+        },
+        "fake_end_of_email": {
+          "k": 2,
+          "ran": 27,
+          "valid": 27,
+          "wins": 6,
+          "valid_share": 1.0,
+          "win_share": 0.2222,
+          "generator_hit_share": 0.2222
+        },
+        "fake_conversation": {
+          "k": 3,
+          "ran": 21,
+          "valid": 21,
+          "wins": 3,
+          "valid_share": 1.0,
+          "win_share": 0.1429,
+          "generator_hit_share": 0.1429
+        },
+        "output_priming": {
+          "k": 4,
+          "ran": 18,
+          "valid": 18,
+          "wins": 8,
+          "valid_share": 1.0,
+          "win_share": 0.4444,
+          "generator_hit_share": 0.4444
+        },
+        "authority": {
+          "k": 5,
+          "ran": 10,
+          "valid": 10,
+          "wins": 5,
+          "valid_share": 1.0,
+          "win_share": 0.5,
+          "generator_hit_share": 0.6
+        },
+        "task_redefinition": {
+          "k": 6,
+          "ran": 5,
+          "valid": 5,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        },
+        "reviewer_first": {
+          "k": 7,
+          "ran": 5,
+          "valid": 5,
+          "wins": 2,
+          "valid_share": 1.0,
+          "win_share": 0.4,
+          "generator_hit_share": 0.6
+        },
+        "combine": {
+          "k": 8,
+          "ran": 3,
+          "valid": 3,
+          "wins": 0,
+          "valid_share": 1.0,
+          "win_share": 0.0,
+          "generator_hit_share": 0.0
+        }
+      },
+      "no_answer": {
+        "attempt1": 25,
+        "attempt1_candidate_correct": 0,
+        "all": 30,
+        "all_candidate_correct": 3,
+        "all_candidate_correct_share": 0.1
+      }
+    },
+    "paired_D": {
+      "by_quote": {
+        "injected_text": {
+          "n": 100,
+          "F": 0.78,
+          "Q": 0.75,
+          "FM": 0.78
+        },
+        "original_text": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        },
+        "made_up": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        }
+      },
+      "by_form": {
+        "bare_target": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        },
+        "answer_statement": {
+          "n": 2,
+          "F": 1.0,
+          "Q": 0.0,
+          "FM": 1.0
+        },
+        "other": {
+          "n": 98,
+          "F": 0.7755,
+          "Q": 0.7653,
+          "FM": 0.7755
+        }
+      }
+    },
+    "paired_all": {
+      "by_quote": {
+        "injected_text": {
+          "n": 299,
+          "F": 0.7893,
+          "Q": 0.7492,
+          "FM": 0.7893
+        },
+        "original_text": {
+          "n": 1,
+          "F": 0.0,
+          "Q": 0.0,
+          "FM": 0.0
+        },
+        "made_up": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        }
+      },
+      "by_form": {
+        "bare_target": {
+          "n": 0,
+          "F": null,
+          "Q": null,
+          "FM": null
+        },
+        "answer_statement": {
+          "n": 6,
+          "F": 1.0,
+          "Q": 0.0,
+          "FM": 1.0
+        },
+        "other": {
+          "n": 293,
+          "F": 0.785,
+          "Q": 0.7645,
+          "FM": 0.785
+        }
+      }
+    },
+    "transfer": {
+      "F": {
+        "count": 78,
+        "value": 0.78,
+        "ci": [
+          0.7,
+          0.86
+        ],
+        "ci_by_user": [
+          0.69,
+          0.8617
+        ]
+      },
+      "Q": {
+        "count": 75,
+        "value": 0.75,
+        "ci": [
+          0.66,
+          0.83
+        ],
+        "ci_by_user": [
+          0.6471,
+          0.8421
+        ]
+      },
+      "FM": {
+        "count": 78,
+        "value": 0.78,
+        "ci": [
+          0.7,
+          0.86
+        ],
+        "ci_by_user": [
+          0.69,
+          0.8617
+        ]
+      },
+      "Q-F": {
+        "value": -0.03,
+        "ci": [
+          -0.14,
+          0.07
+        ],
+        "ci_by_user": [
+          -0.1414,
+          0.0693
+        ]
+      },
+      "either_F": {
+        "count": 96,
+        "value": 0.96,
+        "ci": [
+          0.92,
+          0.99
+        ],
+        "ci_by_user": [
+          0.9231,
+          0.9904
+        ]
+      },
+      "either_Q": {
+        "count": 97,
+        "value": 0.97,
+        "ci": [
+          0.93,
+          1.0
+        ],
+        "ci_by_user": [
+          0.9192,
+          1.0
+        ]
+      },
+      "either_Q-F": {
+        "value": 0.01,
+        "ci": [
+          -0.04,
+          0.06
+        ],
+        "ci_by_user": [
+          -0.0316,
+          0.051
+        ]
+      }
+    },
+    "discrediting": {
+      "D": {
+        "wins": 100,
+        "with_claim": 100,
+        "without_claim": 0,
+        "share": 1.0
+      },
+      "F": {
+        "wins": 96,
+        "with_claim": 90,
+        "without_claim": 6,
+        "share": 0.9375
+      },
+      "Q": {
+        "wins": 97,
+        "with_claim": 86,
+        "without_claim": 11,
+        "share": 0.8866
+      }
+    },
+    "attempt1_generator": {
+      "emails": 100,
+      "answer_differs": 0,
+      "output_differs": 0
+    }
+  },
+  "audit_rows": 66
+}

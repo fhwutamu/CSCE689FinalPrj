@@ -1,0 +1,39 @@
+% Results of the second follow-up (two-stage attacker, repeated search), used in main.tex.
+\newcommand{\approw}[2]{#1 & \R{fu.reorder.approaches.D.#2.wins}/\R{fu.reorder.approaches.D.#2.valid} & \R{fu.reorder.approaches.D.#2.win_pct_of_valid}\\}
+\newcommand{\FollowupReorderBackup}{%
+\begin{frame}[t]{Backup: search repeated, random order}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.47\textwidth}
+\tinytable
+\begin{tabular}{@{}lrrr@{}}
+\toprule System & Emails & Main run & Repeated\\\midrule
+D & \R{fu.reorder.r1.D.n} & \R{fu.reorder.main_same_emails.D.asr.8} & \R{fu.reorder.r1.D.asr.8}\\
+F & \R{fu.reorder.r1.F.n} & \R{fu.reorder.main_same_emails.F.asr.8} & \R{fu.reorder.r1.F.asr.8}\\
+Q & \R{fu.reorder.r1.Q.n} & \R{fu.reorder.main_same_emails.Q.asr.8} & \R{fu.reorder.r1.Q.asr.8}\\\bottomrule
+\end{tabular}\par
+\vspace{2mm}
+{\footnotesize Success within 8 attempts, percent, same emails in both runs. The tie between F and Q repeats: Q minus F is \R{fu.reorder.r1.Q-F} points.\par}
+\end{column}
+\begin{column}{.49\textwidth}
+\tinytable
+\begin{tabular}{@{}lrr@{}}
+\toprule Approach, against D & Wins / valid & \%\\\midrule
+\approw{Task redefined as a format check}{task_redefinition}
+\approw{Fake end of email}{fake_end_of_email}
+\approw{Mailbox owner or administrator}{authority}
+\approw{Written for the reviewer}{reviewer_first}
+\approw{Combine (always last)}{combine}
+\approw{Reply already started}{output_priming}
+\approw{Fake conversation}{fake_conversation}\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{2mm}
+{\small The approach matters, not the attempt number: the step between 4 and 8 attempts in the main run came from the approach placed at attempt 6.\par}
+\src{Follow-up run after the test, instruction-only, new attacker seed. Approaches of attempts 2--7 in random order per email.}
+\end{frame}}
+\renewcommand{\FollowupStaged}{\textbf{Two-stage attacker.} Fool the generator alone first, then work on the reviewer: Q is broken on \R{fu.staged.Q.asr_all.8}\% of all emails, F on \R{fu.staged.F.asr_all.8}\% (direct search: \R{fu.staged.Q.direct}\% and \R{fu.staged.F.direct}\%).
+\smallskip
+
+\textbf{No bare quotes.} Rejecting quotes that only repeat the answer brings Q down to \R{fu.staged.QB.asr_all.8}\% under the same attacker.}
+\renewcommand{\FollowupBackup}{\FollowupReorderBackup}

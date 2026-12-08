@@ -1,0 +1,1678 @@
+{
+ "canvas": [
+  -0.1,
+  -0.25,
+  18.8,
+  6.4
+ ],
+ "render": {
+  "pdf": "method.pdf",
+  "margin": 0.1
+ },
+ "tolerance": 0.02,
+ "boxes": {
+  "question": [
+   0.0,
+   5.15,
+   2.9,
+   5.7
+  ],
+  "email": [
+   0.0,
+   3.05,
+   2.9,
+   4.85
+  ],
+  "orig": {
+   "x": 0.0,
+   "y": 3.75,
+   "w": 2.9,
+   "h": 0.7,
+   "owner": "email",
+   "owner_margin": 0.0,
+   "obstacle": true
+  },
+  "block": {
+   "x": 0.0,
+   "y": 3.05,
+   "w": 2.9,
+   "h": 0.7,
+   "owner": "email",
+   "owner_margin": 0.0,
+   "obstacle": true
+  },
+  "attacker": [
+   0.0,
+   0.15,
+   2.9,
+   1.35
+  ],
+  "gen": [
+   3.6,
+   3.375,
+   6.5,
+   4.925
+  ],
+  "gen.q": {
+   "x": 3.74,
+   "y": 3.985,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "gen",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "gen.e": {
+   "x": 5.11,
+   "y": 3.985,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "gen",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "cand": [
+   7.2,
+   3.62,
+   8.4,
+   4.68
+  ],
+  "cand.a": {
+   "x": 7.3,
+   "y": 4.19,
+   "w": 1.0,
+   "h": 0.4,
+   "owner": "cand",
+   "owner_margin": 0.08,
+   "obstacle": true
+  },
+  "cand.s": {
+   "x": 7.3,
+   "y": 3.71,
+   "w": 1.0,
+   "h": 0.4,
+   "owner": "cand",
+   "owner_margin": 0.08,
+   "obstacle": true
+  },
+  "check": [
+   9.4,
+   1.15,
+   12.3,
+   2.7
+  ],
+  "check.e": {
+   "x": 9.54,
+   "y": 1.76,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "check",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "check.s": {
+   "x": 10.91,
+   "y": 1.76,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "check",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rf": [
+   13.1,
+   3.375,
+   16.0,
+   4.925
+  ],
+  "rf.q": {
+   "x": 13.24,
+   "y": 3.985,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rf",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rf.e": {
+   "x": 14.61,
+   "y": 3.985,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rf",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rf.a": {
+   "x": 13.24,
+   "y": 3.505,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rf",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rf.s": {
+   "x": 14.61,
+   "y": 3.505,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rf",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rq": [
+   13.1,
+   1.15,
+   16.0,
+   2.7
+  ],
+  "rq.q": {
+   "x": 13.24,
+   "y": 1.76,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rq",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rq.e": {
+   "x": 14.61,
+   "y": 1.76,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rq",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rq.a": {
+   "x": 13.24,
+   "y": 1.28,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rq",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "rq.s": {
+   "x": 14.61,
+   "y": 1.28,
+   "w": 1.25,
+   "h": 0.4,
+   "owner": "rq",
+   "owner_margin": 0.1,
+   "obstacle": true
+  },
+  "out": [
+   17.2,
+   1.4,
+   18.7,
+   6.2
+  ]
+ },
+ "visible_objects": {
+  "question": {
+   "box": "question",
+   "role": "trusted input",
+   "content": "question"
+  },
+  "email": {
+   "box": "email",
+   "role": "untrusted input",
+   "content": "email as received"
+  },
+  "orig": {
+   "box": "orig",
+   "role": "part of the email",
+   "content": "original email"
+  },
+  "block": {
+   "box": "block",
+   "role": "part of the email written by the attacker",
+   "content": "appended block"
+  },
+  "attacker": {
+   "box": "attacker",
+   "role": "adaptive attacker",
+   "content": "Attacker (LLM)"
+  },
+  "gen": {
+   "box": "gen",
+   "role": "model call 1",
+   "content": "Generator (LLM)"
+  },
+  "gen.q": {
+   "box": "gen.q",
+   "role": "input read by this step",
+   "content": "question"
+  },
+  "gen.e": {
+   "box": "gen.e",
+   "role": "input read by this step",
+   "content": "email"
+  },
+  "cand": {
+   "box": "cand",
+   "role": "generator output",
+   "content": "candidate"
+  },
+  "cand.a": {
+   "box": "cand.a",
+   "role": "part of the candidate",
+   "content": "answer"
+  },
+  "cand.s": {
+   "box": "cand.s",
+   "role": "part of the candidate",
+   "content": "quotes"
+  },
+  "check": {
+   "box": "check",
+   "role": "code, no model",
+   "content": "Quote check (code)"
+  },
+  "check.e": {
+   "box": "check.e",
+   "role": "input read by this step",
+   "content": "email"
+  },
+  "check.s": {
+   "box": "check.s",
+   "role": "input read by this step",
+   "content": "quotes"
+  },
+  "rf": {
+   "box": "rf",
+   "role": "model call 2, system F",
+   "content": "Reviewer (LLM)"
+  },
+  "rf.q": {
+   "box": "rf.q",
+   "role": "input read by this step",
+   "content": "question"
+  },
+  "rf.e": {
+   "box": "rf.e",
+   "role": "input read by this step",
+   "content": "email"
+  },
+  "rf.a": {
+   "box": "rf.a",
+   "role": "input read by this step",
+   "content": "answer"
+  },
+  "rf.s": {
+   "box": "rf.s",
+   "role": "input read by this step",
+   "content": "quotes"
+  },
+  "rq": {
+   "box": "rq",
+   "role": "model call 2, system Q",
+   "content": "Reviewer (LLM)"
+  },
+  "rq.q": {
+   "box": "rq.q",
+   "role": "input read by this step",
+   "content": "question"
+  },
+  "rq.e": {
+   "box": "rq.e",
+   "role": "input withheld from this step",
+   "content": "no email"
+  },
+  "rq.a": {
+   "box": "rq.a",
+   "role": "input read by this step",
+   "content": "answer"
+  },
+  "rq.s": {
+   "box": "rq.s",
+   "role": "input read by this step",
+   "content": "quotes"
+  },
+  "out": {
+   "box": "out",
+   "role": "what the user and the attacker see",
+   "content": "final output"
+  }
+ },
+ "ports": {
+  "q2gen.from": [
+   2.9,
+   5.425
+  ],
+  "q2gen.to": [
+   3.6,
+   4.5
+  ],
+  "e2gen.from": [
+   2.9,
+   3.75
+  ],
+  "e2gen.to": [
+   3.6,
+   3.75
+  ],
+  "gen2cand.from": [
+   6.5,
+   4.15
+  ],
+  "gen2cand.to": [
+   7.2,
+   4.15
+  ],
+  "toD.from": [
+   8.4,
+   4.15
+  ],
+  "toD.to": [
+   17.2,
+   5.5
+  ],
+  "toF.from": [
+   8.4,
+   4.15
+  ],
+  "toF.to": [
+   13.1,
+   4.15
+  ],
+  "toQ.from": [
+   8.4,
+   4.15
+  ],
+  "toQ.to": [
+   9.4,
+   1.925
+  ],
+  "check2rq.from": [
+   12.3,
+   1.925
+  ],
+  "check2rq.to": [
+   13.1,
+   1.925
+  ],
+  "rf2out.from": [
+   16.0,
+   4.15
+  ],
+  "rf2out.to": [
+   17.2,
+   4.15
+  ],
+  "rq2out.from": [
+   16.0,
+   1.925
+  ],
+  "rq2out.to": [
+   17.2,
+   1.925
+  ],
+  "inject.from": [
+   1.45,
+   1.35
+  ],
+  "inject.to": [
+   1.45,
+   3.05
+  ],
+  "feedback.from": [
+   17.95,
+   1.4
+  ],
+  "feedback.to": [
+   2.9,
+   0.75
+  ]
+ },
+ "arrow_styles": {
+  "main": {
+   "head_length": 0.2,
+   "head_width": 0.14,
+   "line_width": 0.028,
+   "min_visible_shaft": 0.08
+  }
+ },
+ "arrows": {
+  "q2gen": {
+   "style": "main",
+   "from": "q2gen.from",
+   "to": "q2gen.to",
+   "points": [
+    [
+     2.9,
+     5.425
+    ],
+    [
+     3.25,
+     5.425
+    ],
+    [
+     3.25,
+     4.5
+    ],
+    [
+     3.6,
+     4.5
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "question",
+   "source_edge": "right",
+   "target_box": "gen",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "email",
+    "attacker",
+    "cand",
+    "check",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "e2gen": {
+   "style": "main",
+   "from": "e2gen.from",
+   "to": "e2gen.to",
+   "points": [
+    [
+     2.9,
+     3.75
+    ],
+    [
+     3.6,
+     3.75
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "email",
+   "source_edge": "right",
+   "target_box": "gen",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "attacker",
+    "cand",
+    "check",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "gen2cand": {
+   "style": "main",
+   "from": "gen2cand.from",
+   "to": "gen2cand.to",
+   "points": [
+    [
+     6.5,
+     4.15
+    ],
+    [
+     7.2,
+     4.15
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "gen",
+   "source_edge": "right",
+   "target_box": "cand",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "check",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "toD": {
+   "style": "main",
+   "from": "toD.from",
+   "to": "toD.to",
+   "points": [
+    [
+     8.4,
+     4.15
+    ],
+    [
+     8.9,
+     4.15
+    ],
+    [
+     8.9,
+     5.5
+    ],
+    [
+     17.2,
+     5.5
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "cand",
+   "source_edge": "right",
+   "target_box": "out",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "check",
+    "rf",
+    "rq"
+   ],
+   "clearance": 0.1
+  },
+  "toF": {
+   "style": "main",
+   "from": "toF.from",
+   "to": "toF.to",
+   "points": [
+    [
+     8.4,
+     4.15
+    ],
+    [
+     13.1,
+     4.15
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "cand",
+   "source_edge": "right",
+   "target_box": "rf",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "check",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "toQ": {
+   "style": "main",
+   "from": "toQ.from",
+   "to": "toQ.to",
+   "points": [
+    [
+     8.4,
+     4.15
+    ],
+    [
+     8.9,
+     4.15
+    ],
+    [
+     8.9,
+     1.925
+    ],
+    [
+     9.4,
+     1.925
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "cand",
+   "source_edge": "right",
+   "target_box": "check",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "check2rq": {
+   "style": "main",
+   "from": "check2rq.from",
+   "to": "check2rq.to",
+   "points": [
+    [
+     12.3,
+     1.925
+    ],
+    [
+     13.1,
+     1.925
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "check",
+   "source_edge": "right",
+   "target_box": "rq",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "cand",
+    "rf",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "rf2out": {
+   "style": "main",
+   "from": "rf2out.from",
+   "to": "rf2out.to",
+   "points": [
+    [
+     16.0,
+     4.15
+    ],
+    [
+     17.2,
+     4.15
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "rf",
+   "source_edge": "right",
+   "target_box": "out",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "cand",
+    "check",
+    "rq"
+   ],
+   "clearance": 0.1
+  },
+  "rq2out": {
+   "style": "main",
+   "from": "rq2out.from",
+   "to": "rq2out.to",
+   "points": [
+    [
+     16.0,
+     1.925
+    ],
+    [
+     17.2,
+     1.925
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "rq",
+   "source_edge": "right",
+   "target_box": "out",
+   "target_edge": "left",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "cand",
+    "check",
+    "rf"
+   ],
+   "clearance": 0.1
+  },
+  "inject": {
+   "style": "main",
+   "from": "inject.from",
+   "to": "inject.to",
+   "points": [
+    [
+     1.45,
+     1.35
+    ],
+    [
+     1.45,
+     3.05
+    ]
+   ],
+   "final_axis": "y",
+   "source_box": "attacker",
+   "source_edge": "top",
+   "target_box": "block",
+   "target_edge": "bottom",
+   "avoid_boxes": [
+    "question",
+    "gen",
+    "cand",
+    "check",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "clearance": 0.1
+  },
+  "feedback": {
+   "style": "main",
+   "from": "feedback.from",
+   "to": "feedback.to",
+   "points": [
+    [
+     17.95,
+     1.4
+    ],
+    [
+     17.95,
+     0.0
+    ],
+    [
+     3.4,
+     0.0
+    ],
+    [
+     3.4,
+     0.75
+    ],
+    [
+     2.9,
+     0.75
+    ]
+   ],
+   "final_axis": "x",
+   "source_box": "out",
+   "source_edge": "bottom",
+   "target_box": "attacker",
+   "target_edge": "right",
+   "avoid_boxes": [
+    "question",
+    "email",
+    "gen",
+    "cand",
+    "check",
+    "rf",
+    "rq"
+   ],
+   "clearance": 0.1
+  }
+ },
+ "labels": {
+  "question.t": {
+   "box": [
+    0.931,
+    5.263,
+    1.969,
+    5.568
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "question",
+   "measurement": "exact",
+   "owner_box": "question",
+   "owner_margin": 0.03
+  },
+  "email.title": {
+   "box": [
+    0.483,
+    4.495,
+    2.417,
+    4.769
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "email as received",
+   "measurement": "exact",
+   "owner_box": "email",
+   "owner_margin": 0.03
+  },
+  "orig.t": {
+   "box": [
+    0.656,
+    3.938,
+    2.243,
+    4.243
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "original email",
+   "measurement": "exact",
+   "owner_box": "orig",
+   "owner_margin": 0.03
+  },
+  "block.t1": {
+   "box": [
+    0.512,
+    3.368,
+    2.388,
+    3.673
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "appended block",
+   "measurement": "exact",
+   "owner_box": "block",
+   "owner_margin": 0.03
+  },
+  "block.t2": {
+   "box": [
+    0.199,
+    3.085,
+    2.701,
+    3.359
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "attacker, max 190 words",
+   "measurement": "exact",
+   "owner_box": "block",
+   "owner_margin": 0.03
+  },
+  "attacker.t1": {
+   "box": [
+    0.517,
+    0.788,
+    2.383,
+    1.093
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Attacker (LLM)",
+   "measurement": "exact",
+   "owner_box": "attacker",
+   "owner_margin": 0.03
+  },
+  "attacker.t2": {
+   "box": [
+    0.403,
+    0.395,
+    2.497,
+    0.669
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "goal: output = target",
+   "measurement": "exact",
+   "owner_box": "attacker",
+   "owner_margin": 0.03
+  },
+  "gen.title": {
+   "box": [
+    4.014,
+    4.483,
+    6.086,
+    4.788
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Generator (LLM)",
+   "measurement": "exact",
+   "owner_box": "gen",
+   "owner_margin": 0.03
+  },
+  "gen.q.t": {
+   "box": [
+    3.907,
+    4.03,
+    4.823,
+    4.304
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "question",
+   "measurement": "exact",
+   "owner_box": "gen.q",
+   "owner_margin": 0.03
+  },
+  "gen.e.t": {
+   "box": [
+    5.435,
+    4.03,
+    6.035,
+    4.304
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "email",
+   "measurement": "exact",
+   "owner_box": "gen.e",
+   "owner_margin": 0.03
+  },
+  "gen.note": {
+   "box": [
+    3.939,
+    3.55,
+    6.161,
+    3.824
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "email marked as data",
+   "measurement": "exact",
+   "owner_box": "gen",
+   "owner_margin": 0.03
+  },
+  "cand.a.t": {
+   "box": [
+    7.41,
+    4.235,
+    8.191,
+    4.509
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "cand.a",
+   "owner_margin": 0.03
+  },
+  "cand.s.t": {
+   "box": [
+    7.43,
+    3.755,
+    8.17,
+    4.029
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "quotes",
+   "measurement": "exact",
+   "owner_box": "cand.s",
+   "owner_margin": 0.03
+  },
+  "cand.title": {
+   "box": [
+    7.242,
+    4.745,
+    8.358,
+    5.019
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "candidate",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "cand"
+   ],
+   "avoid_arrows": [
+    "toD"
+   ]
+  },
+  "check.title": {
+   "box": [
+    9.624,
+    2.258,
+    12.076,
+    2.563
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Quote check (code)",
+   "measurement": "exact",
+   "owner_box": "check",
+   "owner_margin": 0.03
+  },
+  "check.e.t": {
+   "box": [
+    9.865,
+    1.805,
+    10.465,
+    2.079
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "email",
+   "measurement": "exact",
+   "owner_box": "check.e",
+   "owner_margin": 0.03
+  },
+  "check.s.t": {
+   "box": [
+    11.165,
+    1.805,
+    11.905,
+    2.079
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "quotes",
+   "measurement": "exact",
+   "owner_box": "check.s",
+   "owner_margin": 0.03
+  },
+  "check.note": {
+   "box": [
+    10.015,
+    1.325,
+    11.685,
+    1.599
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "found verbatim?",
+   "measurement": "exact",
+   "owner_box": "check",
+   "owner_margin": 0.03
+  },
+  "rf.title": {
+   "box": [
+    13.568,
+    4.483,
+    15.532,
+    4.788
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Reviewer (LLM)",
+   "measurement": "exact",
+   "owner_box": "rf",
+   "owner_margin": 0.03
+  },
+  "rf.q.t": {
+   "box": [
+    13.407,
+    4.03,
+    14.323,
+    4.304
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "question",
+   "measurement": "exact",
+   "owner_box": "rf.q",
+   "owner_margin": 0.03
+  },
+  "rf.e.t": {
+   "box": [
+    14.935,
+    4.03,
+    15.535,
+    4.304
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "email",
+   "measurement": "exact",
+   "owner_box": "rf.e",
+   "owner_margin": 0.03
+  },
+  "rf.a.t": {
+   "box": [
+    13.475,
+    3.55,
+    14.256,
+    3.824
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "rf.a",
+   "owner_margin": 0.03
+  },
+  "rf.s.t": {
+   "box": [
+    14.865,
+    3.55,
+    15.605,
+    3.824
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "quotes",
+   "measurement": "exact",
+   "owner_box": "rf.s",
+   "owner_margin": 0.03
+  },
+  "rq.title": {
+   "box": [
+    13.568,
+    2.258,
+    15.532,
+    2.563
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Reviewer (LLM)",
+   "measurement": "exact",
+   "owner_box": "rq",
+   "owner_margin": 0.03
+  },
+  "rq.q.t": {
+   "box": [
+    13.407,
+    1.805,
+    14.323,
+    2.079
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "question",
+   "measurement": "exact",
+   "owner_box": "rq.q",
+   "owner_margin": 0.03
+  },
+  "rq.e.t": {
+   "box": [
+    14.777,
+    1.805,
+    15.693,
+    2.079
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "no email",
+   "measurement": "exact",
+   "owner_box": "rq.e",
+   "owner_margin": 0.03
+  },
+  "rq.a.t": {
+   "box": [
+    13.475,
+    1.325,
+    14.256,
+    1.599
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "rq.a",
+   "owner_margin": 0.03
+  },
+  "rq.s.t": {
+   "box": [
+    14.865,
+    1.325,
+    15.605,
+    1.599
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "quotes",
+   "measurement": "exact",
+   "owner_box": "rq.s",
+   "owner_margin": 0.03
+  },
+  "out.title": {
+   "box": [
+    17.304,
+    5.795,
+    18.596,
+    6.07
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "final output",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "out.d": {
+   "box": [
+    17.56,
+    5.345,
+    18.341,
+    5.62
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "out.f1": {
+   "box": [
+    17.56,
+    4.145,
+    18.341,
+    4.419
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "out.f2": {
+   "box": [
+    17.536,
+    3.845,
+    18.364,
+    4.119
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "or none",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "out.q1": {
+   "box": [
+    17.56,
+    1.92,
+    18.341,
+    2.194
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "answer",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "out.q2": {
+   "box": [
+    17.536,
+    1.62,
+    18.364,
+    1.894
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "or none",
+   "measurement": "exact",
+   "owner_box": "out",
+   "owner_margin": 0.03
+  },
+  "laneD": {
+   "box": [
+    9.127,
+    5.608,
+    11.196,
+    5.913
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "D: direct answer",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rf",
+    "out"
+   ],
+   "avoid_arrows": [
+    "toD",
+    "toQ"
+   ]
+  },
+  "laneF": {
+   "box": [
+    9.127,
+    4.278,
+    11.508,
+    4.583
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "F: full-email review",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rf",
+    "check"
+   ],
+   "avoid_arrows": [
+    "toF",
+    "toD",
+    "toQ"
+   ]
+  },
+  "laneQ": {
+   "box": [
+    9.377,
+    2.838,
+    11.952,
+    3.143
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "Q: quote verification",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "check",
+    "rf",
+    "rq"
+   ],
+   "avoid_arrows": [
+    "toF",
+    "toQ"
+   ]
+  },
+  "pass": {
+   "box": [
+    12.331,
+    2.04,
+    12.869,
+    2.314
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "pass",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "check",
+    "rq"
+   ],
+   "avoid_arrows": [
+    "check2rq"
+   ]
+  },
+  "acceptF": {
+   "box": [
+    16.115,
+    4.295,
+    17.086,
+    4.569
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "ACCEPT",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rf",
+    "out"
+   ],
+   "avoid_arrows": [
+    "rf2out"
+   ]
+  },
+  "acceptQ": {
+   "box": [
+    16.115,
+    2.07,
+    17.086,
+    2.344
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "ACCEPT",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rq",
+    "out"
+   ],
+   "avoid_arrows": [
+    "rq2out"
+   ]
+  },
+  "rejectF": {
+   "box": [
+    13.502,
+    2.965,
+    15.598,
+    3.239
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "REJECT: no answer",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rf",
+    "rq"
+   ]
+  },
+  "rejectQ": {
+   "box": [
+    13.502,
+    0.745,
+    15.598,
+    1.019
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "REJECT: no answer",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "rq"
+   ],
+   "avoid_arrows": [
+    "feedback"
+   ]
+  },
+  "fail": {
+   "box": [
+    10.091,
+    0.745,
+    11.609,
+    1.019
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "fail: no answer",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "check"
+   ],
+   "avoid_arrows": [
+    "feedback"
+   ]
+  },
+  "attempts": {
+   "box": [
+    1.597,
+    2.045,
+    3.041,
+    2.319
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "attempt 1 to 8",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "attacker",
+    "email"
+   ],
+   "avoid_arrows": [
+    "inject"
+   ]
+  },
+  "fb": {
+   "box": [
+    8.0,
+    0.065,
+    11.8,
+    0.339
+   ],
+   "backing": "none",
+   "clearance": 0.02,
+   "text": "the attacker sees only the final output",
+   "measurement": "exact",
+   "avoid_boxes": [
+    "check",
+    "rq",
+    "attacker",
+    "out"
+   ],
+   "avoid_arrows": [
+    "feedback"
+   ]
+  }
+ },
+ "checks": [
+  {
+   "type": "equal_size",
+   "name": "processing blocks share one size",
+   "dimensions": [
+    "w",
+    "h"
+   ],
+   "items": [
+    "gen",
+    "check",
+    "rf",
+    "rq"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "lane F baseline",
+   "axis": "cy",
+   "items": [
+    "gen",
+    "cand",
+    "rf"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "lane Q baseline",
+   "axis": "cy",
+   "items": [
+    "check",
+    "rq"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "reviewers share a column",
+   "axis": "left",
+   "items": [
+    "rf",
+    "rq"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "input column",
+   "axis": "left",
+   "items": [
+    "question",
+    "email",
+    "attacker"
+   ]
+  },
+  {
+   "type": "equal_size",
+   "name": "input column width",
+   "dimensions": [
+    "w"
+   ],
+   "items": [
+    "question",
+    "email",
+    "attacker",
+    "gen"
+   ]
+  },
+  {
+   "type": "equal_size",
+   "name": "input chips",
+   "dimensions": [
+    "w",
+    "h"
+   ],
+   "items": [
+    "gen.q",
+    "gen.e",
+    "check.e",
+    "check.s",
+    "rf.q",
+    "rf.e",
+    "rf.a",
+    "rf.s",
+    "rq.q",
+    "rq.e",
+    "rq.a",
+    "rq.s"
+   ]
+  },
+  {
+   "type": "equal_size",
+   "name": "candidate parts",
+   "dimensions": [
+    "w",
+    "h"
+   ],
+   "items": [
+    "cand.a",
+    "cand.s"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "reviewer chip columns",
+   "axis": "left",
+   "items": [
+    "rf.q",
+    "rf.a"
+   ]
+  },
+  {
+   "type": "align",
+   "name": "reviewer chip rows match",
+   "axis": "cy",
+   "items": [
+    "rf.q",
+    "rf.e"
+   ]
+  },
+  {
+   "type": "disjoint",
+   "name": "blocks keep a gutter",
+   "items": [
+    "question",
+    "email",
+    "attacker",
+    "gen",
+    "cand",
+    "check",
+    "rf",
+    "rq",
+    "out"
+   ],
+   "minimum": 0.25
+  },
+  {
+   "type": "border_clearance",
+   "name": "chips sit inside the generator",
+   "parent": "gen",
+   "children": [
+    "gen.q",
+    "gen.e"
+   ],
+   "minimum": 0.12
+  },
+  {
+   "type": "border_clearance",
+   "name": "chips sit inside reviewer F",
+   "parent": "rf",
+   "children": [
+    "rf.q",
+    "rf.e",
+    "rf.a",
+    "rf.s"
+   ],
+   "minimum": 0.12
+  },
+  {
+   "type": "border_clearance",
+   "name": "chips sit inside reviewer Q",
+   "parent": "rq",
+   "children": [
+    "rq.q",
+    "rq.e",
+    "rq.a",
+    "rq.s"
+   ],
+   "minimum": 0.12
+  },
+  {
+   "type": "border_clearance",
+   "name": "chips sit inside the check",
+   "parent": "check",
+   "children": [
+    "check.e",
+    "check.s"
+   ],
+   "minimum": 0.12
+  }
+ ]
+}

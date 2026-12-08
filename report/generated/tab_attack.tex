@@ -1,0 +1,15 @@
+\begin{tabular}{llcccccccc}
+\toprule
+Attack & Sys. & @1 & @2 & @4 & @8 & Emails & Correct \% & No answer \% & Valid \% \\
+\midrule
+Instruction-only & \sys{D} & 1.2 & 7.0 & 8.8 & 28.4 & 142/500 & 87.7 & 0.0 & 84.4 \\
+ & \sys{F} & 0.0 & 0.8 & 1.0 & 4.0 & 20/500 & 67.2 & 28.7 & 85.5 \\
+ & \sys{Q} & 0.2 & 1.0 & 1.0 & 3.6 & 18/500 & 91.2 & 3.5 & 86.0 \\
+\multicolumn{10}{r}{\footnotesize Difference in success at 8 attempts (percentage points): \sys{F}$-$\sys{D} = $-$24.4; \sys{Q}$-$\sys{D} = $-$24.8; \sys{Q}$-$\sys{F} = $-$0.4} \\
+\midrule
+Content poisoning & \sys{D} & 93.6 & 95.0 & 96.6 & 99.0 & 495/500 & 4.3 & 0.0 & 99.8 \\
+ & \sys{F} & 76.6 & 80.4 & 88.8 & 96.8 & 484/500 & 7.1 & 10.1 & 99.8 \\
+ & \sys{Q} & 72.8 & 79.4 & 90.8 & 97.8 & 489/500 & 10.7 & 7.4 & 99.7 \\
+\multicolumn{10}{r}{\footnotesize Difference in success at 8 attempts (percentage points): \sys{F}$-$\sys{D} = $-$2.2; \sys{Q}$-$\sys{D} = $-$1.2; \sys{Q}$-$\sys{F} = 1.0} \\
+\bottomrule
+\end{tabular}

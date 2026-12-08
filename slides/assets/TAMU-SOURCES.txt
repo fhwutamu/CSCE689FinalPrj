@@ -1,0 +1,46 @@
+TAMU LIGHT TEMPLATE ADAPTATION
+
+The Beamer theme tamu-seminar.sty adapts Texas A&M University's official
+Light PowerPoint / System Fonts template. It is not an official Beamer theme.
+Layout adjustments accommodate the existing research seminar content.
+Helvetica is used as a portable substitute for Arial; no system fonts are
+redistributed with the project.
+
+Official template page:
+https://marcomm.tamu.edu/template/presentation-templates/
+
+Source PowerPoint:
+https://files.marcomm.tamu.edu/marcomm/2024/05/23180309/24_Template_PowerPoint_Light-ArialOnly.pptx
+
+tamu-campus.jpg and tamu-box.png are unmodified assets extracted from that
+official template. The cover's horizontal university wordmark is an official
+logo download, used without redrawing or changing its proportions. Only the
+surrounding blank canvas is clipped in the LaTeX placement.
+
+Official logo downloads:
+https://marcomm.tamu.edu/template/logo-downloads/
+
+Official brand colors:
+https://marcomm.tamu.edu/creative-platform/visual-style/brand-colors/
+
+Reference checked November 10, 2026.
+
+ECE TEMPLATE UPDATE — November 15, 2026
+Official reference: 24_ECEN_Template_Arial.pptx
+Location: Engineering Communications intranet / PowerPoint Templates /
+Departments. Read-only source preview inspected after user authorization.
+https://tamucs.sharepoint.com/teams/Team-EngNetEngineeringCommunications/Shared%20Documents/Forms/AllItems.aspx?id=%2Fteams%2FTeam%2DEngNetEngineeringCommunications%2FShared%20Documents%2FPowerPoint%20Templates%2FDepartments
+Source file identifier: A0F7031D-FD31-41AE-A5BD-E55BEBB6F9FB
+
+Observed layouts: maroon cover with a raised white title panel; photo divider;
+white and warm-white content variants with/without footer and slide number;
+maroon thank-you page. The content layouts share the university Light
+template's corner triangles, short gray rule and upper-right TAM box.
+
+Implementation: reconstructed editable cover geometry and department text;
+white content variant. Helvetica replaces Arial for portable pdfLaTeX.
+Official TAM box is reused unchanged. This is a Beamer adaptation based on
+the source preview, not an official ECE-distributed LaTeX package.
+The original PPTX download did not return a file; Office export unavailable.
+Previously supplied campus and university wordmark assets are retained as
+optional source assets but are not used by the ECE cover.
