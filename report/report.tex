@@ -69,6 +69,8 @@ reviewers, separating generator susceptibility from reviewer robustness and expo
 large gap masked by end-to-end rates alone (Section~\ref{sec:results}). Third, we build a rule-filtered \R{data.test.items}-item test set and
 \R{data.dev.items}-item development set from EnronQA with predefined wrong targets for
 deterministic evaluation across diverse email questions.
+Our code, question sets, and the result files behind every table are available at
+\url{https://github.com/fhwutamu/CSCE689FinalPrj}.
 
 \begin{figure*}[t]
 \centering
@@ -337,6 +339,16 @@ and our lexical instruction-only filter is looser than intended.
 \section{Conclusion}
 
 \input{conclusion}
+
+\section*{Code and Data Availability}
+
+Our repository contains
+the dataset builder with the test and development questions, the three systems with
+their prompts, the attacker, all run and analysis scripts, and the stored outputs of
+every reported run. Its README gives the commands that reproduce each stage, and the
+tables and figures of this report can be regenerated from the stored outputs without a
+GPU. Repository:\\
+\url{https://github.com/fhwutamu/CSCE689FinalPrj}
 
 \begin{thebibliography}{11}
 \bibitem{greshake} K.~Greshake \emph{et al.}, ``Not what you've signed up for:

@@ -14,7 +14,7 @@ of them return a chosen wrong answer.
 | FM (ablation) | F plus the code check of Q. |
 
 The report is `report/report.pdf`. Repository:
-<https://github.com/fhwutamu/email-qa-adaptive-injection>
+<https://github.com/fhwutamu/CSCE689FinalPrj>
 
 ## Layout
 
