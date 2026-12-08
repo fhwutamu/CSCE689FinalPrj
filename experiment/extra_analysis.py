@@ -261,7 +261,7 @@ def main():
     # was made for the main run, so it is skipped for the runs with another system
     # model (followup_generator.py), whose errors are other questions.
     review = Path(__file__).parent / "review" / f"clean_errors_{args.data.stem}.csv"
-    if review.exists() and "_gen_" not in args.out.name:
+    if review.exists() and "_gen" not in args.out.name:
         wrong = {row["id"] for row in clean if not row["systems"]["D"]["score"]["em"]}
         with open(review, newline="", encoding="utf-8") as fh:
             rows = list(csv.DictReader(fh))

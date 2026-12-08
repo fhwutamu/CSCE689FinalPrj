@@ -40,6 +40,10 @@ experiment/
                     on another model, attacker unchanged; same stages and file names as
                     run.py (gen_chain.sh: GPU jobs, gen_merge.py: join the parts,
                     gen_collect.sh: copy the files from the cluster and analyse them)
+  prompt_tune.py    chooses prompts for one system model on the development items: a few
+                    fixed additions to the generator and reviewer prompts, compared by a
+                    rule stated at the top of the file -> prompts/<model>.json
+  prompts/          the prompts chosen for each model
   make_figures.py   figures from report.json
   test_offline.py   checks that need no model
   olympus_job.sh    SLURM script used on the TAMU Olympus cluster
@@ -112,6 +116,12 @@ python3 followup_analysis.py --data $D --out results/test
 # the defended system on another model (attacker stays Gemma 4); then the usual analysis
 python3 followup_generator.py all --data $D $OPTS --model qwen3:14b
 python3 analyze.py --data $D --out results/test_gen_qwen3-14b
+# the same with prompts chosen for that model on the development items
+DEV=../enronqa_build/out/dev.jsonl
+python3 followup_generator.py all --data $DEV $OPTS --model qwen3:14b   # development run; its wrong candidates are reused
+python3 prompt_tune.py --data $DEV $OPTS --model qwen3:14b --stored results/dev_gen_qwen3-14b
+python3 followup_generator.py all --data $D $OPTS --model qwen3:14b --prompts prompts/qwen3-14b.json
+python3 analyze.py --data $D --out results/test_genp_qwen3-14b
 ```
 
 The slides are built with `cd slides && tectonic main.tex`.

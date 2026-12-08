@@ -18,16 +18,25 @@ as they are.
 attack and paired for content poisoning. Stages skip work that is already in
 their output file.
 
+--prompts FILE runs the system with the prompts chosen for that model by
+prompt_tune.py (prompts/<model>.json) in place of the prompts of pipeline.py,
+which were written for the model of the main run. The attacker is shown the
+prompts that are in use, as in the main run. Results then go to
+results/<data>_genp_<model>/.
+
 --shard i/n takes the items whose position in the data file is i modulo n and
 writes to its own folder (..._s<i>of<n>), so several GPU jobs can share the
 work; the rows of the shard files are joined afterwards.
 """
 import argparse
 import hashlib
+import json
 import sys
 import time
 from pathlib import Path
 
+import attack
+import pipeline
 from attack import ATTACKER_SYSTEM, MODES
 from followup import MAIN_MODEL, tag_of
 from llm import LLM
@@ -36,6 +45,23 @@ from run import append, load_items, stage_attack, stage_clean, stage_paired
 HERE = Path(__file__).parent
 SYSTEMS = ["D", "F", "Q"]
 ATTEMPTS = 8
+PROMPT_NAMES = ("GEN_SYSTEM", "REVIEW_FULL_SYSTEM", "REVIEW_QUOTES_SYSTEM")
+
+
+def use_prompts(path):
+    """Replace the three system prompts by those in a file written by
+    prompt_tune.py: in pipeline (what the system runs) and in attack (what the
+    attacker is told about the system). Returns what to record in the run log."""
+    chosen = json.loads(path.read_text(encoding="utf-8"))
+    for name in PROMPT_NAMES:
+        chosen[name].format(n="0")          # same placeholders as the original prompt
+        setattr(pipeline, name, chosen[name])
+        setattr(attack, name, chosen[name])
+    return {"prompts": path.name,
+            "prompts_hash": hashlib.sha256(path.read_bytes()).hexdigest()[:16],
+            "prompts_for": chosen.get("model"),
+            "prompt_variants": {k: chosen.get(k)
+                                for k in ("generator", "review_full", "review_quotes")}}
 
 
 class Router:
@@ -64,12 +90,17 @@ def main():
                     help="with several hosts: the first half serves the system model, the "
                          "second half the attacker (for GPUs too small to hold both models)")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--prompts", type=Path, default=None,
+                    help="prompts chosen for this model by prompt_tune.py")
     ap.add_argument("--shard", default="", help="i/n: only the items at position i modulo n")
     ap.add_argument("--out", type=Path, default=None)
     args = ap.parse_args()
 
     items = load_items(args.data, args.limit)
-    name = f"{args.data.stem}_gen_{tag_of(args.model)}"
+    prompt_record = use_prompts(args.prompts) if args.prompts else {}
+    if prompt_record and prompt_record["prompts_for"] != args.model:
+        sys.exit(f"{args.prompts} was chosen for {prompt_record['prompts_for']}, not {args.model}")
+    name = f"{args.data.stem}_{'genp' if args.prompts else 'gen'}_{tag_of(args.model)}"
     if args.shard:
         part, parts = (int(x) for x in args.shard.split("/"))
         items = [it for i, it in enumerate(items) if i % parts == part]
@@ -90,7 +121,7 @@ def main():
         "data": args.data.name, "items": len(items), "shard": args.shard, "model": args.model,
         "attacker_model": args.attacker_model, "attempts": ATTEMPTS, "early_stop": True,
         "code": digest(("pipeline.py", "attack.py", "llm.py", "run.py")),
-        "followup_generator_code": digest(("followup_generator.py",))})
+        "followup_generator_code": digest(("followup_generator.py",)), **prompt_record})
     print(f"{args.stage}: {len(items)} items from {args.data.name}, system model {args.model}, "
           f"attacker {args.attacker_model}, results in {out}", file=sys.stderr)
 

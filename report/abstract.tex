@@ -9,7 +9,7 @@ misleading: on identical compromised candidates, the quote-only reviewer accepts
 \R{pinst.by_source.D.Q}\% versus \R{pinst.by_source.D.F}\% for full-email review,
 because fooled generators quote the injected text---passing the verbatim check while
 hiding contradicting context. On more susceptible generators (Qwen3~14B and Mistral
-Small~3.2~24B), this gap appears directly end-to-end. Full-email review instead trades
-security for frequent refusals under attack, and neither defense resists content
+Small~3.2~24B), this gap appears directly end-to-end. Full-email review, in turn, pays
+for its robustness with frequent refusals under attack, and neither defense resists content
 poisoning. Quote verification is cheaper and preserves availability, but verifying that
 a quote appears in an untrusted email does not make it trustworthy.

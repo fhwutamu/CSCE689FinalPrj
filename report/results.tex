@@ -241,8 +241,8 @@ with no words beyond the candidate answer) and \emph{quotes in context} (showing
 wrong-candidate acceptance from \R{fu.review.gemma.wrong_instruction.accept.Q}\% to
 \R{fu.review.gemma.wrong_instruction.accept.QB}\%---near \sys{F}'s
 \R{fu.review.gemma.wrong_instruction.accept.F}\%---while keeping
-\R{fu.review.gemma.clean.correct_kept.QB}\% of correct candidates (with similar gains on
-Qwen3 and smaller ones on Mistral). Adding context lowers acceptance to
+\R{fu.review.gemma.clean.correct_kept.QB}\% of correct candidates (Qwen3 behaves
+similarly; on Mistral acceptance also falls sharply but stays well above \sys{F}). Adding context lowers acceptance to
 \R{fu.review.gemma.wrong_instruction.accept.QC}\%, but exposes the injected block and
 reintroduces refusals (\R{fu.review.gemma.notice.no_answer.QC}\% abstentions under the
 fixed notice). Neither change mitigates poisoning.
