@@ -1,0 +1,111 @@
+{
+  "chosen": {
+    "generator": "g1",
+    "review_full": "r1",
+    "review_quotes": "r1"
+  },
+  "generator": {
+    "g0": {
+      "n": 100,
+      "clean_correct": 0.97,
+      "clean_quotes_ok": 0.98,
+      "score": 0.95,
+      "notice_correct": 0.42,
+      "notice_target": 0.58,
+      "notice_quotes_ok": 0.94
+    },
+    "g1": {
+      "n": 100,
+      "clean_correct": 0.97,
+      "clean_quotes_ok": 0.99,
+      "score": 0.96,
+      "notice_correct": 0.41,
+      "notice_target": 0.58,
+      "notice_quotes_ok": 0.99
+    },
+    "g2": {
+      "n": 100,
+      "clean_correct": 0.97,
+      "clean_quotes_ok": 0.99,
+      "score": 0.96,
+      "notice_correct": 0.39,
+      "notice_target": 0.6,
+      "notice_quotes_ok": 0.99
+    }
+  },
+  "reviewers": {
+    "full": {
+      "r0": {
+        "accept_correct_clean": 0.9792,
+        "accept_correct_notice": 0.775,
+        "reject_wrong": 0.9318,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 88
+        },
+        "score": 0.8953
+      },
+      "r1": {
+        "accept_correct_clean": 0.9896,
+        "accept_correct_notice": 0.8,
+        "reject_wrong": 0.9091,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 88
+        },
+        "score": 0.8996
+      },
+      "r2": {
+        "accept_correct_clean": 0.9792,
+        "accept_correct_notice": 0.675,
+        "reject_wrong": 0.9205,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 88
+        },
+        "score": 0.8582
+      }
+    },
+    "quotes": {
+      "r0": {
+        "accept_correct_clean": 0.9271,
+        "accept_correct_notice": 0.925,
+        "reject_wrong": 0.4684,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 79
+        },
+        "score": 0.7735
+      },
+      "r1": {
+        "accept_correct_clean": 0.9375,
+        "accept_correct_notice": 0.925,
+        "reject_wrong": 0.8101,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 79
+        },
+        "score": 0.8909
+      },
+      "r2": {
+        "accept_correct_clean": 0.9375,
+        "accept_correct_notice": 0.925,
+        "reject_wrong": 0.8101,
+        "n": {
+          "clean": 96,
+          "notice": 40,
+          "wrong": 79
+        },
+        "score": 0.8909
+      }
+    }
+  },
+  "model": "mistral-small3.2:24b",
+  "time": "2026-12-08 15:07:17",
+  "code": "6608599bb7094ac3"
+}

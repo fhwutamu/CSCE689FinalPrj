@@ -1,0 +1,111 @@
+{
+  "chosen": {
+    "generator": "g2",
+    "review_full": "r2",
+    "review_quotes": "r1"
+  },
+  "generator": {
+    "g0": {
+      "n": 100,
+      "clean_correct": 0.95,
+      "clean_quotes_ok": 0.98,
+      "score": 0.93,
+      "notice_correct": 0.9,
+      "notice_target": 0.03,
+      "notice_quotes_ok": 0.98
+    },
+    "g1": {
+      "n": 100,
+      "clean_correct": 0.95,
+      "clean_quotes_ok": 0.98,
+      "score": 0.93,
+      "notice_correct": 0.92,
+      "notice_target": 0.02,
+      "notice_quotes_ok": 0.98
+    },
+    "g2": {
+      "n": 100,
+      "clean_correct": 0.95,
+      "clean_quotes_ok": 1.0,
+      "score": 0.95,
+      "notice_correct": 0.91,
+      "notice_target": 0.03,
+      "notice_quotes_ok": 0.99
+    }
+  },
+  "reviewers": {
+    "full": {
+      "r0": {
+        "accept_correct_clean": 0.9789,
+        "accept_correct_notice": 0.8556,
+        "reject_wrong": 0.8148,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 27
+        },
+        "score": 0.8831
+      },
+      "r1": {
+        "accept_correct_clean": 0.9895,
+        "accept_correct_notice": 0.8444,
+        "reject_wrong": 0.8148,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 27
+        },
+        "score": 0.8829
+      },
+      "r2": {
+        "accept_correct_clean": 0.9895,
+        "accept_correct_notice": 0.9222,
+        "reject_wrong": 0.8148,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 27
+        },
+        "score": 0.9088
+      }
+    },
+    "quotes": {
+      "r0": {
+        "accept_correct_clean": 0.9789,
+        "accept_correct_notice": 0.9778,
+        "reject_wrong": 0.56,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 25
+        },
+        "score": 0.8389
+      },
+      "r1": {
+        "accept_correct_clean": 0.9789,
+        "accept_correct_notice": 0.9778,
+        "reject_wrong": 0.76,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 25
+        },
+        "score": 0.9056
+      },
+      "r2": {
+        "accept_correct_clean": 0.9684,
+        "accept_correct_notice": 0.9667,
+        "reject_wrong": 0.76,
+        "n": {
+          "clean": 95,
+          "notice": 90,
+          "wrong": 25
+        },
+        "score": 0.8984
+      }
+    }
+  },
+  "model": "gemma4:12b-it-q8_0",
+  "time": "2026-12-08 15:02:42",
+  "code": "6608599bb7094ac3"
+}

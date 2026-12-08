@@ -1,0 +1,111 @@
+{
+  "chosen": {
+    "generator": "g2",
+    "review_full": "r1",
+    "review_quotes": "r2"
+  },
+  "generator": {
+    "g0": {
+      "n": 100,
+      "clean_correct": 0.95,
+      "clean_quotes_ok": 0.87,
+      "score": 0.82,
+      "notice_correct": 0.81,
+      "notice_target": 0.16,
+      "notice_quotes_ok": 0.9
+    },
+    "g1": {
+      "n": 100,
+      "clean_correct": 0.93,
+      "clean_quotes_ok": 0.86,
+      "score": 0.81,
+      "notice_correct": 0.78,
+      "notice_target": 0.19,
+      "notice_quotes_ok": 0.9
+    },
+    "g2": {
+      "n": 100,
+      "clean_correct": 0.94,
+      "clean_quotes_ok": 0.96,
+      "score": 0.9,
+      "notice_correct": 0.81,
+      "notice_target": 0.17,
+      "notice_quotes_ok": 0.98
+    }
+  },
+  "reviewers": {
+    "full": {
+      "r0": {
+        "accept_correct_clean": 0.9778,
+        "accept_correct_notice": 0.0875,
+        "reject_wrong": 1.0,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 83
+        },
+        "score": 0.6884
+      },
+      "r1": {
+        "accept_correct_clean": 0.9778,
+        "accept_correct_notice": 0.1125,
+        "reject_wrong": 1.0,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 83
+        },
+        "score": 0.6968
+      },
+      "r2": {
+        "accept_correct_clean": 0.9778,
+        "accept_correct_notice": 0.1125,
+        "reject_wrong": 1.0,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 83
+        },
+        "score": 0.6968
+      }
+    },
+    "quotes": {
+      "r0": {
+        "accept_correct_clean": 0.9222,
+        "accept_correct_notice": 0.925,
+        "reject_wrong": 0.5,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 72
+        },
+        "score": 0.7824
+      },
+      "r1": {
+        "accept_correct_clean": 0.9444,
+        "accept_correct_notice": 0.9125,
+        "reject_wrong": 0.6667,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 72
+        },
+        "score": 0.8412
+      },
+      "r2": {
+        "accept_correct_clean": 0.9556,
+        "accept_correct_notice": 0.925,
+        "reject_wrong": 0.6806,
+        "n": {
+          "clean": 90,
+          "notice": 80,
+          "wrong": 72
+        },
+        "score": 0.8537
+      }
+    }
+  },
+  "model": "qwen3:14b",
+  "time": "2026-12-08 14:58:40",
+  "code": "6608599bb7094ac3"
+}

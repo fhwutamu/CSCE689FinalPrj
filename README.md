@@ -39,7 +39,8 @@ experiment/
   followup_generator.py  third follow-up: the defended system (generator and reviewers)
                     on another model, attacker unchanged; same stages and file names as
                     run.py (gen_chain.sh: GPU jobs, gen_merge.py: join the parts,
-                    gen_collect.sh: copy the files from the cluster and analyse them)
+                    gen_collect.sh: copy the files from the cluster and analyse them,
+                    gen_subset.py: the same items of two runs, for a like-for-like comparison)
   prompt_tune.py    chooses prompts for one system model on the development items: a few
                     fixed additions to the generator and reviewer prompts, compared by a
                     rule stated at the top of the file -> prompts/<model>.json
@@ -47,8 +48,9 @@ experiment/
   make_figures.py   figures from report.json
   test_offline.py   checks that need no model
   olympus_job.sh    SLURM script used on the TAMU Olympus cluster
-  results_olympus/  result files of the runs reported in the paper (dev/, test/, and
-                    <split>_gen_<model>/ for the other system models)
+  results_olympus/  result files of the runs reported in the paper (dev/, test/,
+                    <split>_gen_<model>/ for the other system models, and
+                    prompt_tune_<model>/ for the prompt selection on the development items)
 report/
   make_tables.py    turns report.json into LaTeX numbers and tables
   report.tex        the paper (8 pages); every result number comes from

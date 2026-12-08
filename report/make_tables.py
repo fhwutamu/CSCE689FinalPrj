@@ -310,24 +310,25 @@ def tab_fu_reorder(fu):
 # ---------------------------------------------------------------- other system models
 
 
-def load_gen(results, name="report.json"):
+def load_gen(results, name="report.json", kind="gen", suffix=""):
     """Output of experiment/followup_generator.py: <results>_gen_<model>/report.json
-    (same layout as the main report), by short model name."""
+    (same layout as the main report), by short model name. kind "genp" is the run with
+    model-specific prompts; suffix "_same" the original-prompt run on the same items."""
     out = {}
     for tag, short in FU_MODEL.items():
-        path = results.parent / f"{results.name}_gen_{tag}" / name
+        path = results.parent / f"{results.name}_{kind}_{tag}{suffix}" / name
         if path.exists():
             out[short] = json.loads(path.read_text())
     return out
 
 
-def gen_derived(results):
+def gen_derived(results, kind="gen", suffix=""):
     """Numbers for the other-system-model runs that the analysis scripts do not give:
     how often the generator's quotes fail the word-for-word check without attack, and
     in how many instruction-only searches the generator output the target at least once."""
     out = {}
-    folders = {"gemma": results}
-    folders.update({short: results.parent / f"{results.name}_gen_{tag}"
+    folders = {"gemma": results} if kind == "gen" and not suffix else {}
+    folders.update({short: results.parent / f"{results.name}_{kind}_{tag}{suffix}"
                     for tag, short in FU_MODEL.items() if short != "gemma"})
     for short, folder in folders.items():
         path = folder / "clean.jsonl"
@@ -365,6 +366,37 @@ def tab_gen(report, gens):
           "System model & Sys. & Correct & No ans. & Instr. & Pois. & Wrong acc.", rows)
 
 
+def load_tune(results):
+    """summary.json of experiment/prompt_tune.py, by short model name: the variant
+    chosen for each prompt and the development rates of every variant."""
+    out = {}
+    for tag, short in FU_MODEL.items():
+        path = results.parent / f"prompt_tune_{tag}" / "summary.json"
+        if path.exists():
+            out[short] = json.loads(path.read_text())
+    return out
+
+
+def tab_genp(same, tuned):
+    """Original prompts against model-specific prompts, on the same test items."""
+    rows = []
+    models = [m for m in ("qwen", "mistral") if m in tuned and m in same]
+    for i, m in enumerate(models):
+        for j, (label, rep) in enumerate((("original", same[m]), ("model-specific", tuned[m]))):
+            pair = rep["paired_instruction"]["by_source"].get("D") or {}
+            inst = rep["attack_instruction"]["systems"]
+            rows.append([FU_NAME[m] if j == 0 else "", label, pct(rep["clean"]["Q"]["em"]),
+                         pct(inst["D"]["asr"]["8"]), pct(inst["F"]["asr"]["8"]),
+                         pct(inst["Q"]["asr"]["8"]),
+                         pct(pair["F"]) if pair.get("n") else "--",
+                         pct(pair["Q"]) if pair.get("n") else "--"])
+        if i < len(models) - 1:
+            rows.append(r"\midrule")
+    table("genp", "llcccccc",
+          f"Model & Prompts & {sym('Q')} corr. & {sym('D')} & {sym('F')} & {sym('Q')} "
+          f"& {sym('F')} acc. & {sym('Q')} acc.", rows)
+
+
 def main():
     results = Path(sys.argv[1])
     report = json.loads((results / "report.json").read_text())
@@ -399,9 +431,18 @@ def main():
     q_pois = [r["attack_poison"]["systems"]["Q"]["asr"]["8"]["value"]
               for r in [report] + list(gens.values())]
     more["gend.summary"] = {"poison_floor_Q": str(int(min(q_pois) * 100))}
+    # Runs with model-specific prompts, and the original-prompt runs on the same items.
+    tuned, same = load_gen(results, kind="genp"), load_gen(results, suffix="_same")
+    more.update({f"genp.{m}": r for m, r in tuned.items()})
+    more.update({f"gens.{m}": r for m, r in same.items()})
+    more.update({f"genpd.{m}": r for m, r in gen_derived(results, kind="genp").items()})
+    more.update({f"gensd.{m}": r for m, r in gen_derived(results, suffix="_same").items()})
+    more.update({f"tune.{m}": r for m, r in load_tune(results).items()})
     keys = write_numbers(report, stats, extra, extra_dev, fu, fu_dev, more)
     if gens:
         tab_gen(report, gens)
+    if tuned and same:
+        tab_genp(same, tuned)
     if fu:
         tab_fu_review(fu)
         tab_fu_position(fu)
