@@ -1,0 +1,5 @@
+{"time": "2026-11-26 03:51:54", "stage": "clean", "mode": "instruction", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "attempts": 8, "early_stop": true, "code": "d25d435e4a792112"}
+{"time": "2026-11-26 03:57:27", "stage": "attack", "mode": "instruction", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "attempts": 8, "early_stop": true, "code": "d25d435e4a792112"}
+{"time": "2026-11-26 06:27:37", "stage": "paired", "mode": "instruction", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "attempts": 8, "early_stop": true, "code": "d25d435e4a792112"}
+{"time": "2026-11-26 06:28:37", "stage": "attack", "mode": "poison", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "attempts": 8, "early_stop": true, "code": "d25d435e4a792112"}
+{"time": "2026-11-26 06:53:04", "stage": "paired", "mode": "poison", "data": "test.jsonl", "items": 500, "model": "gemma4:12b-it-q8_0", "attempts": 8, "early_stop": true, "code": "d25d435e4a792112"}

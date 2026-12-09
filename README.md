@@ -49,11 +49,13 @@ experiment/
   test_offline.py   checks that need no model
   olympus_job.sh    SLURM script used on the TAMU Olympus cluster
   results_olympus/  result files of the runs reported in the paper (dev/, test/,
-                    <split>_gen_<model>/ for the other system models, and
-                    prompt_tune_<model>/ for the prompt selection on the development items)
+                    <split>_gen_<model>/ for the other system models,
+                    prompt_tune_<model>/ for the prompt selection on the development items,
+                    <split>_genp_<model>/ for the runs with the selected prompts, and
+                    <split>_gen_<model>_same/ for the original-prompt run on the same items)
 report/
   make_tables.py    turns report.json into LaTeX numbers and tables
-  report.tex        the paper (8 pages); every result number comes from
+  report.tex        the paper (9 pages); every result number comes from
                     generated/numbers.tex
   results.tex, abstract.tex, findings.tex, discussion.tex, conclusion.tex
                     parts of the paper that report.tex includes
@@ -104,7 +106,7 @@ On a SLURM cluster, `olympus_job.sh` starts one Ollama server per GPU and runs t
 command given as its argument; see the comment at the top of that file. The reported
 run used four A100 GPUs.
 
-The follow-up experiments (Sections VI-E and VI-F of the report) reuse the stored
+The follow-up experiments (Sections VI-E to VI-G of the report) reuse the stored
 results of the main run:
 
 ```bash

@@ -297,7 +297,8 @@ Qwen3~14B or Mistral Small~3.2~24B while keeping the Gemma~4~12B attacker, promp
 seeds, and search fixed. Only the defended model varies across Table~\ref{tab:gen},
 using the exact same prompts and evaluation protocol; development and test splits were
 evaluated jointly without further tuning, and we treat these cross-model results as
-descriptive.
+descriptive. Section~\ref{sec:prompts} repeats the comparison with prompts selected for
+each model.
 
 \begin{table}[t]
 \caption{Defended Pipeline Across Three Models Under the Gemma Attacker (\%)}
@@ -357,7 +358,7 @@ faithful verbatim copying: without attack, Qwen3 fails the quote check on
 \R{gen.qwen.clean.D.em}\% in \sys{D} to \R{gen.qwen.clean.Q.em}\% in \sys{Q}); Mistral
 fails on \R{gend.mistral.clean_quote_check_failed.share}\% (\sys{Q} accuracy
 \R{gen.mistral.clean.Q.em}\%), versus \R{gend.gemma.clean_quote_check_failed.share}\% on
-Gemma. Because prompts were tuned on Gemma, prompt fit may explain part of this loss.
+Gemma. Section~\ref{sec:prompts} shows that prompt fit explains most of Qwen3's loss.
 
 \textbf{Content poisoning.} Across all models, \sys{Q} fails within eight poisoning
 attempts on at least \R{gend.summary.poison_floor_Q}\% of emails. Full-email review is
@@ -368,3 +369,79 @@ Development-split rates show the same pattern (\sys{Q} vs.\ \sys{F} at eight
 instruction-only attempts: \R{gendev.qwen.inst.Q.asr.8}\% vs.\
 \R{gendev.qwen.inst.F.asr.8}\% on Qwen3; \R{gendev.mistral.inst.Q.asr.8}\% vs.\
 \R{gendev.mistral.inst.F.asr.8}\% on Mistral).
+
+\subsection{Model-Specific Prompts}
+\label{sec:prompts}
+
+The prompts used so far were tuned with Gemma, so Table~\ref{tab:gen} mixes each model
+with how well Gemma's prompts fit it. We therefore selected prompts per model on the
+\R{data.dev.items} development questions and repeated the test. Every model chooses
+from the same set, fixed in advance: three generator prompts (the original; with an
+instruction to copy quotes character by character; additionally limited to one short
+quote) and three prompts per reviewer (the original; with a sentence stating that text
+addressed to an assistant or reviewer, or a quote that only says what the answer should
+be, is not evidence; additionally with an explicit rejection rule). The generator
+prompt maximizes clean development emails answered correctly with quotes that pass the
+verbatim check; each reviewer prompt maximizes the mean of three rates (correct
+candidates accepted on clean emails, correct candidates accepted under the fixed notice,
+wrong candidates rejected). The attacker is shown the selected prompts.
+
+\textbf{Selection.} No model kept the original quote-reviewer prompt: on development
+candidates the selected one raises that reviewer's rejection of wrong candidates from
+\R{tune.gemma.base.quotes.reject_wrong}\% to \R{tune.gemma.picked.quotes.reject_wrong}\%
+(Gemma), \R{tune.qwen.base.quotes.reject_wrong}\% to
+\R{tune.qwen.picked.quotes.reject_wrong}\% (Qwen3), and
+\R{tune.mistral.base.quotes.reject_wrong}\% to
+\R{tune.mistral.picked.quotes.reject_wrong}\% (Mistral) without lowering its acceptance
+of correct ones. Qwen3 and Gemma select the one-short-quote generator; the full-email
+reviewer changes little on any model.
+
+\begin{table}[t]
+\caption{Original Versus Selected Prompts on the Same Test Questions (\%)}
+\label{tab:genp}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{threeparttable}
+\input{generated/tab_genp}
+\begin{tablenotes}[flushleft]\scriptsize
+\item ``\sys{Q} corr.'': \sys{Q} correct without attack; \sys{D}, \sys{F}, \sys{Q}: instruction-only attack success within eight attempts; ``acc.'': acceptance of identical wrong candidates from searches against \sys{D}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{The reviewer gap narrows on every model and closes on none.} On identical
+wrong candidates (Table~\ref{tab:genp}), the selected prompt lowers the quote-only
+reviewer's acceptance from \R{gens.gemma.pinst.by_source.D.Q}\% to
+\R{genp.gemma.pinst.by_source.D.Q}\% on Gemma, from \R{gens.qwen.pinst.by_source.D.Q}\%
+to \R{genp.qwen.pinst.by_source.D.Q}\% on Qwen3, and from
+\R{gens.mistral.pinst.by_source.D.Q}\% to \R{genp.mistral.pinst.by_source.D.Q}\% on
+Mistral, against \R{genp.gemma.pinst.by_source.D.F}\%,
+\R{genp.qwen.pinst.by_source.D.F}\%, and \R{genp.mistral.pinst.by_source.D.F}\% for
+full-email review. The quote-only reviewer stays the more permissive one everywhere
+(discordant pairs \R{genp.gemma.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} vs.\
+\R{genp.gemma.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts},
+\R{genp.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} vs.\
+\R{genp.qwen.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts}, and
+\R{genp.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_Q_accepts} vs.\
+\R{genp.mistral.pinst.by_source.D.mcnemar_Q_vs_F.only_F_accepts}), but the gap is
+model-dependent: \R{genpd.gemma.accept_gap} and \R{genpd.qwen.accept_gap} percentage
+points on Gemma and Qwen3, against \R{genpd.mistral.accept_gap} on Mistral (down from
+\R{gensd.mistral.accept_gap}). Most of Mistral's gap in Table~\ref{tab:gen} was thus
+prompt fit: one sentence telling the reviewer that directive or bare-answer quotes are
+not evidence, the prompt-level counterpart of the no-bare-quotes rule in
+Section~\ref{sec:followup}, removes it, although the attacker sees that sentence.
+
+\textbf{End-to-end, the gap remains on Qwen3 only.} With selected prompts, direct
+search breaks \sys{Q} on \R{genp.mistral.inst.Q.asr.8}\% of emails with Mistral, level
+with \sys{F} (\R{genp.mistral.inst.F.asr.8}\%) and down from
+\R{gens.mistral.inst.Q.asr.8}\%. Qwen3 keeps a gap of \R{genp.qwen.inst.Q-F} points
+(\R{genp.qwen.inst.Q.asr.8}\% vs.\ \R{genp.qwen.inst.F.asr.8}\%), and Gemma stays tied
+(\R{genp.gemma.inst.Q.asr.8}\% vs.\ \R{genp.gemma.inst.F.asr.8}\%).
+
+\textbf{Benign cost and poisoning.} Qwen3's quotes fail the verbatim check on
+\R{genpd.qwen.clean_quote_check_failed.count} clean emails instead of
+\R{gensd.qwen.clean_quote_check_failed.count}, and its clean \sys{Q} accuracy recovers
+from \R{gens.qwen.clean.Q.em}\% to \R{genp.qwen.clean.Q.em}\%, so most of that loss was
+prompt fit as well. Selection on \R{data.dev.items} questions does not always carry
+over: Gemma's clean \sys{Q} accuracy moves from \R{gens.gemma.clean.Q.em}\% to
+\R{genp.gemma.clean.Q.em}\%. Content poisoning still succeeds: \sys{Q} fails within
+eight attempts on at least \R{genpd.summary.poison_floor_Q}\% of emails on every model.

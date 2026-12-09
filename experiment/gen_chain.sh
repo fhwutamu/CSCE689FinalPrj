@@ -6,13 +6,30 @@
 # With MODEL_PROMPTS=1 each model runs with its own prompts (prompts/<model>.json,
 # written by prompt_tune.py) and the tasks are tracked separately. A model for
 # which prompt_tune.py kept the original prompts is skipped: its run exists.
+#
+# With UNLOAD=1 the servers of the system model (the first half of the hosts, see
+# --split-hosts) are emptied before each task. This is needed on GPUs that cannot
+# hold two models (V100, 32 GB): a model left loaded by the job script or by the
+# previous task would otherwise push part of the next one to the CPU.
 D=../enronqa_build/out/test.jsonl
 L=results/gen${MODEL_PROMPTS:+p}_locks
 mkdir -p $L
+unload() {
+  [ -n "$UNLOAD" ] || return 0
+  IFS=, read -ra H <<< "$(echo "$RUN_OPTS" | sed 's/.*--host \([^ ]*\).*/\1/')"
+  for h in "${H[@]:0:$((${#H[@]} / 2))}"; do
+    for m in $(curl -s -m 20 $h/api/ps | python -c "import json, sys
+print(' '.join(x['name'] for x in json.load(sys.stdin).get('models', [])))"); do
+      curl -s -m 60 $h/api/generate -d "{\"model\": \"$m\", \"keep_alive\": 0}" > /dev/null
+      echo "unloaded $m from $h"
+    done
+  done
+}
 task() {
   name=$1; shift
   if mkdir $L/$name 2>/dev/null; then
     echo "TASK $name start $(date)"
+    unload
     "$@"; status=$?
     [ $status -eq 0 ] && touch $L/$name/done
     echo "TASK $name end $(date) status $status"
@@ -35,3 +52,10 @@ for s in 0 1 2 3; do
   run qwen    qwen3:14b            qwen3-14b            $s
   run mistral mistral-small3.2:24b mistral-small3-2-24b $s
 done
+# The model of the main run with the prompts chosen for it by the same procedure
+# (only with MODEL_PROMPTS=1: with the original prompts this is the main run itself).
+if [ -n "$MODEL_PROMPTS" ]; then
+  for s in 0 1 2 3; do
+    run gemma gemma4:12b-it-q8_0 gemma4-12b-it-q8-0 $s
+  done
+fi

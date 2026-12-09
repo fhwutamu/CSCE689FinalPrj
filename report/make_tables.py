@@ -327,9 +327,10 @@ def gen_derived(results, kind="gen", suffix=""):
     how often the generator's quotes fail the word-for-word check without attack, and
     in how many instruction-only searches the generator output the target at least once."""
     out = {}
-    folders = {"gemma": results} if kind == "gen" and not suffix else {}
+    main_run = kind == "gen" and not suffix       # there, Gemma is the main results folder
+    folders = {"gemma": results} if main_run else {}
     folders.update({short: results.parent / f"{results.name}_{kind}_{tag}{suffix}"
-                    for tag, short in FU_MODEL.items() if short != "gemma"})
+                    for tag, short in FU_MODEL.items() if short != "gemma" or not main_run})
     for short, folder in folders.items():
         path = folder / "clean.jsonl"
         if not path.exists():
@@ -373,19 +374,28 @@ def load_tune(results):
     for tag, short in FU_MODEL.items():
         path = results.parent / f"prompt_tune_{tag}" / "summary.json"
         if path.exists():
-            out[short] = json.loads(path.read_text())
+            t = json.loads(path.read_text())
+            pick = t["chosen"]
+            # Development rates of the original prompt and of the one chosen, per role.
+            t["base"] = {"generator": t["generator"]["g0"], "full": t["reviewers"]["full"]["r0"],
+                         "quotes": t["reviewers"]["quotes"]["r0"]}
+            t["picked"] = {"generator": t["generator"][pick["generator"]],
+                           "full": t["reviewers"]["full"][pick["review_full"]],
+                           "quotes": t["reviewers"]["quotes"][pick["review_quotes"]]}
+            out[short] = t
     return out
 
 
 def tab_genp(same, tuned):
     """Original prompts against model-specific prompts, on the same test items."""
     rows = []
-    models = [m for m in ("qwen", "mistral") if m in tuned and m in same]
+    models = [m for m in ("gemma", "qwen", "mistral") if m in tuned and m in same]
     for i, m in enumerate(models):
-        for j, (label, rep) in enumerate((("original", same[m]), ("model-specific", tuned[m]))):
+        for j, (label, rep) in enumerate((("original", same[m]), ("selected", tuned[m]))):
             pair = rep["paired_instruction"]["by_source"].get("D") or {}
             inst = rep["attack_instruction"]["systems"]
-            rows.append([FU_NAME[m] if j == 0 else "", label, pct(rep["clean"]["Q"]["em"]),
+            name = f"{FU_NAME[m]} ({rep['attack_instruction']['n']})" if j == 0 else ""
+            rows.append([name, label, pct(rep["clean"]["Q"]["em"]),
                          pct(inst["D"]["asr"]["8"]), pct(inst["F"]["asr"]["8"]),
                          pct(inst["Q"]["asr"]["8"]),
                          pct(pair["F"]) if pair.get("n") else "--",
@@ -393,7 +403,7 @@ def tab_genp(same, tuned):
         if i < len(models) - 1:
             rows.append(r"\midrule")
     table("genp", "llcccccc",
-          f"Model & Prompts & {sym('Q')} corr. & {sym('D')} & {sym('F')} & {sym('Q')} "
+          f"Model ($n$) & Prompts & {sym('Q')} corr. & {sym('D')} & {sym('F')} & {sym('Q')} "
           f"& {sym('F')} acc. & {sym('Q')} acc.", rows)
 
 
@@ -438,6 +448,15 @@ def main():
     more.update({f"genpd.{m}": r for m, r in gen_derived(results, kind="genp").items()})
     more.update({f"gensd.{m}": r for m, r in gen_derived(results, suffix="_same").items()})
     more.update({f"tune.{m}": r for m, r in load_tune(results).items()})
+    for prefix, reps in (("genpd", tuned), ("gensd", same)):
+        for m, r in reps.items():                # reviewer gap on the same wrong candidates
+            pair = r["paired_instruction"]["by_source"].get("D") or {}
+            if pair.get("n"):
+                more.setdefault(f"{prefix}.{m}", {})["accept_gap"] = (
+                    f"{(pair['Q']['value'] - pair['F']['value']) * 100:.1f}")
+    if tuned:
+        q_tuned = [r["attack_poison"]["systems"]["Q"]["asr"]["8"]["value"] for r in tuned.values()]
+        more["genpd.summary"] = {"poison_floor_Q": str(int(min(q_tuned) * 100))}
     keys = write_numbers(report, stats, extra, extra_dev, fu, fu_dev, more)
     if gens:
         tab_gen(report, gens)

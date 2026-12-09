@@ -58,7 +58,11 @@ Mistral Small~3.2~24B against the same attacker (Section~\ref{sec:generator}), t
 generators fail far more often and the end-to-end tie breaks: direct search compromises
 quote verification on \R{gen.qwen.inst.Q.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\% of
 emails, versus \R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\% for
-full-email review.
+full-email review. Because those prompts were tuned on Gemma, we repeat the comparison
+with prompts selected for each model (Section~\ref{sec:prompts}): the quote-only
+reviewer remains the more permissive one on all three models, but its gap shrinks to
+\R{genpd.mistral.accept_gap} percentage points on Mistral, where the end-to-end
+difference disappears, while it persists on Qwen3.
 
 In summary, this work makes three contributions. First, we conduct a controlled adaptive
 evaluation in which all three systems face the same output-only attacker over up to
@@ -325,9 +329,11 @@ generator answers differed on \R{x.pois.attempt1_generator.answer_differs} of
 \subsection{Limitations}
 
 \textbf{Single attacker, task scope, and prompt tuning.} Every run uses Gemma~4~12B as
-the attacker on short single-email factual questions with appended injections. Although
-we test three defended models, all prompts were tuned on Gemma, mixing intrinsic model
-differences with prompt fit.
+the attacker on short single-email factual questions with appended injections. The
+model-specific prompts of Section~\ref{sec:prompts} come from three fixed variants per
+role, selected on \R{data.dev.items} development questions; they separate model
+differences from prompt fit only within that set, and broader per-model prompt
+engineering could shift the results further.
 
 \textbf{Bounded attacker strength.} Because our attacker is a 12B model restricted to
 seven strategies whereas human adversaries invent new ones~\cite{yu}, these success
@@ -342,13 +348,9 @@ and our lexical instruction-only filter is looser than intended.
 
 \section*{Code and Data Availability}
 
-Our repository contains
-the dataset builder with the test and development questions, the three systems with
-their prompts, the attacker, all run and analysis scripts, and the stored outputs of
-every reported run. Its README gives the commands that reproduce each stage, and the
-tables and figures of this report can be regenerated from the stored outputs without a
-GPU. Repository:\\
-\url{https://github.com/fhwutamu/CSCE689FinalPrj}
+Code, question sets, prompts, and the stored outputs of every reported run, with the
+commands that reproduce each stage and regenerate all tables and figures, are at
+\url{https://github.com/fhwutamu/CSCE689FinalPrj}.
 
 \begin{thebibliography}{11}
 \bibitem{greshake} K.~Greshake \emph{et al.}, ``Not what you've signed up for:

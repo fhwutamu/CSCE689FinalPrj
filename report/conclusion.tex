@@ -9,5 +9,8 @@ direct-search tie on Gemma does not generalize: on Qwen3~14B and Mistral Small~3
 whose generators fail far more often, direct search compromises quote verification on
 \R{gen.qwen.inst.Q.asr.8}\% and \R{gen.mistral.inst.Q.asr.8}\% of emails versus
 \R{gen.qwen.inst.F.asr.8}\% and \R{gen.mistral.inst.F.asr.8}\% for full-email review.
+Prompt fit explains part of this: with prompts selected per model, the end-to-end gap
+closes on Mistral and remains on Qwen3, while the quote-only reviewer still accepts more
+wrong candidates than full-email review on all three models.
 For evaluation, layered defenses should be tested stage by stage on controlled inputs,
 since a bounded attacker can make unequal second stages appear tied end-to-end.

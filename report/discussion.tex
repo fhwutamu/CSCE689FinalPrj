@@ -1,6 +1,7 @@
 \textbf{Answering the research question.} Quote verification does not admit fewer
 attacker-chosen answers than full-email review. On Gemma, both tie near 4\% under direct
-search; on Qwen3 and Mistral, quote verification admits far more attacks. Its real
+search; on Qwen3 and Mistral, quote verification admits far more attacks under the
+original prompts, and still does on Qwen3 once each model runs prompts selected for it. Its real
 advantages are lower cost (about a third fewer prompt tokens) and availability: it keeps
 answering correctly while an email carries injected instructions.
 
@@ -41,5 +42,7 @@ each quote, and (3)~warning users of detected injections rather than silently
 abstaining. Section~\ref{sec:followup} tests the first two: rejecting bare quotes closes
 most of the Gemma gap cheaply and holds against a rule-aware staged attacker (though
 leaving a larger residual gap on Mistral, which frequently accepts directive quotes),
-while adding context closes more at the cost of reintroducing refusals. Explicit user warnings remain future
-work.
+while adding context closes more at the cost of reintroducing refusals. Stating the
+rule in the reviewer prompt alone already helps (Section~\ref{sec:prompts}): it removes
+most of the gap on Mistral and part of it on Gemma and Qwen3. Explicit user warnings
+remain future work.

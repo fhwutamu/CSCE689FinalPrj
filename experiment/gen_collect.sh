@@ -6,6 +6,7 @@
 #   bash gen_collect.sh dev
 #   bash gen_collect.sh test
 #   bash gen_collect.sh test genp 0 1     # runs with model-specific prompts, shards 0 and 1
+#   MODELS=qwen3-14b bash gen_collect.sh test genp 0 1 2     # one model only
 #
 # For genp, the run with the original prompts is also analysed on the same items
 # (results_olympus/<split>_gen_<model>_same/), so the two can be compared.
@@ -16,7 +17,7 @@ shards="${@:3}"
 H=olympus.ece.tamu.edu
 P=/mnt/shared-scratch/Hu_J/fhwu/_course/CSCE689/experiment
 D=../enronqa_build/out/$split.jsonl
-for tag in qwen3-14b mistral-small3-2-24b; do
+for tag in ${MODELS:-qwen3-14b mistral-small3-2-24b}; do
   dir=results/${split}_${kind}_$tag
   ssh -o BatchMode=yes $H "cd $P && export PATH=/mnt/shared-scratch/Hu_J/fhwu/tools/anaconda3/bin:\$PATH && \
     if ls -d ${dir}_s*of* >/dev/null 2>&1; then python gen_merge.py $dir $shards; fi" | grep rows || true
